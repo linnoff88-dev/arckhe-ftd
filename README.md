@@ -1,8 +1,8 @@
 # ê°Å¸Å¡â¬ FTD - FORMAêâ¡êÆO DA TRANSFORMAêâ¡êÆO DIGITAL
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 ### Plataforma Completa de EducaêÂ§êÂ£o em InteligêÂªncia Artificial e Tecnologias Emergentes
@@ -348,6 +348,6 @@ ConteêÂºdo proprietêÂ¡rio - Uso comercial restrito.
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

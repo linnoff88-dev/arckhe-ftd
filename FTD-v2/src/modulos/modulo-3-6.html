@@ -214,7 +214,35 @@
 <figure class="svg-frame rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
 <svg aria-label="Fluxo da injeçêo indireta: o atacante planta uma instruçêo escondida numa página, e-mail ou documento; o usuário, sem saber, pede ao agente que leia esse conteúdo; o modelo recebe o pedido do usuário e a instruçêo escondida no mesmo contexto; o agente executa uma ferramenta, como enviar e-mail, a mando do atacante." class="w-full h-auto" role="img" viewBox="0 0 900 320">
 <defs>
-<style>@keyframes m36dash{to{stroke-dashoffset:-24}} .m36-flow{stroke-dasharray:6 6;animation:m36dash 1.6s linear infinite}</style>
+<style>@keyframes m36dash{to{stroke-dashoffset:-24}} .m36-flow{stroke-dasharray:6 6;animation:m36dash 1.6s linear infinite}
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </defs>
 <rect fill="url(#m36-grid)" height="320" width="900"></rect>
 <g font-family="Inter,sans-serif">

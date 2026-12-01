@@ -54,7 +54,7 @@ Dica/destaque: `primary` (`bg-primary/10 border-primary/30 text-primary`). **Nun
 11. Tamanho do arquivo: **≥450 linhas** (o padrêo-ouro tem ~520). Profundidade real, nêo enchimento.
 
 ## Conteúdo
-- **Fonte**: o módulo original em `~/projetos/FTD/FTD-Base/modulos/modulo-X-Y.html` (só leia; nêo altere).
+- **Fonte**: o módulo original em `~/projetos/arckhe-ftd/FTD-Base/modulos/modulo-X-Y.html` (só leia; nêo altere).
   Mantenha o TEMA e o título do módulo; o conteúdo é **reescrito, aprofundado e atualizado para outubro de 2026**.
   O original tem estatísticas sem fonte ("85% das empresas…", "40% mais produtivos") — **nêo copie números sem fonte**.
 - **Sem estatística inventada.** Número só se for fato estabelecido (ex.: datas históricas, "o Transformer é de 2017").
@@ -70,7 +70,7 @@ Dica/destaque: `primary` (`bg-primary/10 border-primary/30 text-primary`). **Nun
 
 ## Como validar e ver
 ```bash
-cd ~/projetos/FTD/FTD-v2
+cd ~/projetos/arckhe-ftd/FTD-v2
 python3 scripts/validar.py X-Y            # tem que dar "0 erros"
 python3 scripts/build.py X-Y              # monta curso/trilhaX/modulo-X-Y.html
 BASE_URL=http://127.0.0.1:8941 node scripts/shot.cjs <pasta-saida> curso/trilhaX/modulo-X-Y.html

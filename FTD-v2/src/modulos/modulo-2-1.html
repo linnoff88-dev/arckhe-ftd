@@ -314,7 +314,35 @@ print("tokens de saída:  ", resp.usage.completion_tokens)</pre>
 <figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
 <svg aria-label="Duas linhas do tempo com a mesma duraçêo total. Na chamada sem streaming, a tela fica vazia até o fim e o texto aparece de uma vez. Na chamada com streaming, o primeiro token aparece logo no começo e o texto vai surgindo em pedaços até o fim." class="w-full h-auto" role="img" viewBox="0 0 900 260">
 <defs>
-<style>@keyframes m21pulse{0%,100%{opacity:.35}50%{opacity:1}} .m21-tok{animation:m21pulse 2.4s ease-in-out infinite}</style>
+<style>@keyframes m21pulse{0%,100%{opacity:.35}50%{opacity:1}} .m21-tok{animation:m21pulse 2.4s ease-in-out infinite}
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </defs>
 <rect fill="url(#m21-grid)" height="260" width="900"></rect>
 <g font-family="Inter,sans-serif">

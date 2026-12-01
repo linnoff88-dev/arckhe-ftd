@@ -175,7 +175,7 @@ def expand_module(filepath, content):
     print(f"✓ Expanded {os.path.basename(filepath)}")
 
 if __name__ == "__main__":
-    base_path = "/home/nmaldaner/projetos/FTD/FTD-Base/modulos"
+    base_path = "/home/nmaldaner/projetos/arckhe-ftd/FTD-Base/modulos"
 
     for module_file, content in MODULE_CONTENT.items():
         filepath = os.path.join(base_path, module_file)

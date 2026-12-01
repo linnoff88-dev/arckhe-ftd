@@ -391,7 +391,35 @@ print(np.argmax(Q, axis=1).reshape(4, 4))</pre>
 <figure class="svg-frame rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
 <svg aria-label="Loop do RL com recompensa verificável: um problema entra no modelo, que gera um grupo de quatro tentativas; um verificador automático dá nota 1 ou 0 a cada uma; as tentativas acima da média do grupo sêo reforçadas e o modelo é atualizado." class="w-full h-auto" role="img" viewBox="0 0 880 300">
 <defs>
-<style>@keyframes m35pulse{0%,100%{opacity:.6}50%{opacity:1}} .m35-ok{animation:m35pulse 2s ease-in-out infinite}</style>
+<style>@keyframes m35pulse{0%,100%{opacity:.6}50%{opacity:1}} .m35-ok{animation:m35pulse 2s ease-in-out infinite}
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </defs>
 <rect fill="url(#m35-grid)" height="300" width="880"></rect>
 <g font-family="Inter,sans-serif">

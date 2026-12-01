@@ -369,7 +369,35 @@ print("imagem salva em detectado.jpg")</pre>
 <figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
 <svg aria-label="Arquitetura de um VLM: a imagem é dividida em patches, passa por um codificador de imagem e uma projeçêo que gera tokens visuais; esses tokens se juntam aos tokens do texto da pergunta no modelo de linguagem, que devolve a resposta em JSON." class="w-full h-auto" role="img" viewBox="0 0 860 300">
 <defs>
-<style>@keyframes m26dash{to{stroke-dashoffset:-24}} .m26-flow{stroke-dasharray:6 6;animation:m26dash 1.6s linear infinite}</style>
+<style>@keyframes m26dash{to{stroke-dashoffset:-24}} .m26-flow{stroke-dasharray:6 6;animation:m26dash 1.6s linear infinite}
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </defs>
 <rect fill="url(#m26-grid)" height="300" width="860"></rect>
 <g font-family="Inter,sans-serif">

@@ -320,7 +320,35 @@ Termine com: PARAR / SEGUNDA PASSADA / TERCEIRA PASSADA e o motivo.</pre>
 <figure class="svg-frame rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
 <svg aria-label="Gráfico ilustrativo: três curvas de pontuaçêo de benchmarks sobem ao longo do tempo até encostar numa linha tracejada de teto. Uma seta marca a contaminaçêo, quando perguntas do teste vazam para os dados de treino. Uma faixa lateral lembra que perto do teto as diferenças viram ruído." class="w-full h-auto" role="img" viewBox="0 0 860 320">
 <defs>
-<style>@keyframes m34draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}} .m34-curve{stroke-dasharray:900;animation:m34draw 3.5s ease-out infinite alternate}</style>
+<style>@keyframes m34draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}} .m34-curve{stroke-dasharray:900;animation:m34draw 3.5s ease-out infinite alternate}
+/* === ARCKHÉ Responsive === */
+@media (max-width: 768px) {
+    body { font-size: 15px; }
+    .wrap, .container, .maxw { padding: 0 1rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .nav, .menu { flex-wrap: wrap; }
+    .btn, .cta { width: 100%; text-align: center; }
+    .hero, .banner { padding: 2rem 1rem; }
+    table { display: block; overflow-x: auto; }
+    pre { font-size: 0.8rem; overflow-x: auto; }
+    img, video { max-width: 100%; height: auto; }
+}
+@media (max-width: 480px) {
+    body { font-size: 14px; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.2rem; }
+    .grid, .cols { grid-template-columns: 1fr; }
+    .btn, .cta { padding: 0.7rem 1rem; }
+}
+@media (min-width: 1200px) {
+    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+}
+/* Viewport meta (se não existir) */
+
+</style>
 </defs>
 <rect fill="url(#m34-grid)" height="320" width="860"></rect>
 <g font-family="Inter,sans-serif">
