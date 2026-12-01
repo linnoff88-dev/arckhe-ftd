@@ -66,30 +66,30 @@ def head(title, desc, rel):
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = {{ darkMode: 'class', theme: {{ extend: {{ colors: {{ primary: '#FACC15', dark: {{ 900: '#0c0c10', 800: '#16161e', 700: '#1e1e28', 600: '#272730', 500: '#33333f' }} }}, fontFamily: {{ sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] }} }} }} }}
+    tailwind.config = {{ darkMode: 'class', theme: {{ extend: {{ colors: {{ primary: '#FACC15', dark: {{ 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' }} }}, fontFamily: {{ sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] }} }} }} }}
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
     body {{ font-family: 'Inter', sans-serif; }}
     h1, h2, h3, h4, .font-display {{ font-family: 'Sora', 'Inter', sans-serif; }}
-    .dark body {{ background-color: #0c0c10; }}
-    .dark .text-neutral-100 {{ color: #e9e9ee; }}
+    .dark body {{ background-color: #0a0a14; }}
+    .dark .text-neutral-100 {{ color: #e8e6e0; }}
     .topic-explanation {{ display: none; }}
     .topic-explanation.active {{ display: block; }}
     pre {{ white-space: pre-wrap; word-break: break-word; }}
     pre, code, .font-mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace; }}
 
     /* Light mode — Parte 1: base */
-    html:not(.dark) body {{ background-color: #f6f7f9; }}
+    html:not(.dark) body {{ background-color: #0a0a14; }}
     html:not(.dark) .bg-dark-900 {{ background-color: #ffffff; }}
     html:not(.dark) .bg-dark-800 {{ background-color: #ffffff; }}
-    html:not(.dark) .bg-dark-800\\/50 {{ background-color: #f6f7f9; }}
-    html:not(.dark) .bg-dark-700 {{ background-color: #eceef2; }}
+    html:not(.dark) .bg-dark-800\\/50 {{ background-color: #0a0a14; }}
+    html:not(.dark) .bg-dark-700 {{ background-color: #14141f; }}
     html:not(.dark) .bg-dark-700\\/50 {{ background-color: #f1f2f5; }}
     html:not(.dark) .bg-dark-700\\/30 {{ background-color: #f4f5f7; }}
     html:not(.dark) .bg-dark-600 {{ background-color: #e1e3ea; }}
     html:not(.dark) .hover\\:bg-dark-600:hover {{ background-color: #d6d9e1; }}
-    html:not(.dark) .hover\\:bg-dark-700\\/50:hover {{ background-color: #eceef2; }}
+    html:not(.dark) .hover\\:bg-dark-700\\/50:hover {{ background-color: #14141f; }}
     html:not(.dark) .text-neutral-100 {{ color: #1a1a22; }}
     html:not(.dark) .text-neutral-200 {{ color: #26262f; }}
     html:not(.dark) .text-neutral-300 {{ color: #3f3f4a; }}
@@ -99,7 +99,7 @@ def head(title, desc, rel):
     html:not(.dark) .border-dark-700 {{ border-color: #e8e9ee; }}
     html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) {{ border-color: #e1e3ea; }}
     html:not(.dark) .bg-black\\/40 {{ background-color: #f1f2f5; }}
-    html:not(.dark) pre.code-dark {{ background-color: #1a1a22; color: #e9e9ee; }}
+    html:not(.dark) pre.code-dark {{ background-color: #1a1a22; color: #e8e6e0; }}
 
     /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
 {light_css()}
@@ -114,7 +114,7 @@ def head(title, desc, rel):
     html:not(.dark) .text-red-400 {{ color: #b91c1c; }}
     html:not(.dark) .bg-red-900\\/20 {{ background-color: rgba(185,28,28,0.07); }}
     html:not(.dark) .border-red-500\\/30 {{ border-color: rgba(185,28,28,0.25); }}
-    html:not(.dark) .text-sky-400 {{ color: #0369a1; }}
+    html:not(.dark) .text-sky-400 {{ color: #697B93; }}
     html:not(.dark) .hover\\:text-sky-300:hover {{ color: #075985; }}
     html:not(.dark) .bg-sky-900\\/20 {{ background-color: rgba(3,105,161,0.07); }}
     html:not(.dark) .border-sky-500\\/30 {{ border-color: rgba(3,105,161,0.25); }}

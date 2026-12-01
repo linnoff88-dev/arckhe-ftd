@@ -2,6 +2,7 @@
 
 <html class="dark" lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="ftd-v2-en" name="ARCKHÉ-course"/>
@@ -268,30 +269,30 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#0c0c10', 800: '#16161e', 700: '#1e1e28', 600: '#272730', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
     body { font-family: 'Inter', sans-serif; }
     h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0c0c10; }
-    .dark .text-neutral-100 { color: #e9e9ee; }
+    .dark body { background-color: #0a0a14; }
+    .dark .text-neutral-100 { color: #e8e6e0; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
     pre { white-space: pre-wrap; word-break: break-word; }
     pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f6f7f9; }
+    html:not(.dark) body { background-color: #0a0a14; }
     html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
     html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #f6f7f9; }
-    html:not(.dark) .bg-dark-700 { background-color: #eceef2; }
+    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
+    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
     html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
     html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
     html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
     html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #eceef2; }
+    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
     html:not(.dark) .text-neutral-100 { color: #1a1a22; }
     html:not(.dark) .text-neutral-200 { color: #26262f; }
     html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
@@ -301,7 +302,7 @@
     html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
     html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
     html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e9e9ee; }
+    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
 
     /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
     html:not(.dark) .text-emerald-400 { color: #047857; }
@@ -340,15 +341,15 @@
 
     /* Light mode — Parte 3: gradientes + especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #854d0e; }
-    html:not(.dark) .text-yellow-400 { color: #854d0e; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
     html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #FEF9C3; }
-    html:not(.dark) .border-primary\/30 { border-color: #EAB308; }
+    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
+    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
     html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
     html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
     html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
@@ -365,7 +366,7 @@
     @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -395,7 +396,7 @@
 </a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
 <!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha1/modulo-1-2.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-1-2.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#1a1206;background:#FACC15">EN</a><a href="../../../es/curso/trilha1/modulo-1-2.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
+<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha1/modulo-1-2.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-1-2.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha1/modulo-1-2.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span class="hidden md:inline">My journey</span>
 <span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
@@ -553,7 +554,7 @@
 <path d="M430,190 L110,190"></path><path d="M430,190 L750,190"></path>
 <path d="M430,190 L170,310"></path><path d="M430,190 L690,310"></path>
 </g>
-<circle class="m12-ring" cx="430" cy="190" fill="#0e1b26" filter="url(#m12-glow)" r="92" stroke="#38bdf8" stroke-width="3"></circle>
+<circle class="m12-ring" cx="430" cy="190" fill="#0e1b26" filter="url(#m12-glow)" r="92" stroke="#697B93" stroke-width="3"></circle>
 <g font-family="Inter,sans-serif" text-anchor="middle">
 <text fill="#7dd3fc" font-size="17" font-weight="700" x="430" y="180">General-purpose assistant</text>
 <text fill="#e0f2fe" font-size="12" x="430" y="202">ChatGPT · Claude · Gemini</text>
@@ -720,19 +721,19 @@ Sample material (no real names): &lt;paste 2 or 3 typical messages&gt;
 <g fill="none" filter="url(#m12-glow)">
 <circle cx="300" cy="165" r="148" stroke="#10b981" stroke-opacity="0.5" stroke-width="2"></circle>
 <circle cx="300" cy="165" r="114" stroke="#34d399" stroke-opacity="0.7" stroke-width="2"></circle>
-<circle cx="300" cy="165" r="80" stroke="#38bdf8" stroke-opacity="0.8" stroke-width="2"></circle>
-<circle cx="300" cy="165" r="46" stroke="#38bdf8" stroke-width="3"></circle>
+<circle cx="300" cy="165" r="80" stroke="#697B93" stroke-opacity="0.8" stroke-width="2"></circle>
+<circle cx="300" cy="165" r="46" stroke="#697B93" stroke-width="3"></circle>
 </g>
 <g font-family="Inter,sans-serif">
 <text fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle" x="300" y="162">your account</text>
 <text fill="#bae6fd" font-size="11" text-anchor="middle" x="300" y="178">conversations</text>
 <circle cx="300" cy="17" fill="#10b981" r="5"></circle>
 <circle cx="300" cy="51" fill="#34d399" r="5"></circle>
-<circle cx="300" cy="85" fill="#38bdf8" r="5"></circle>
+<circle cx="300" cy="85" fill="#697B93" r="5"></circle>
 <circle cx="300" cy="119" fill="#7dd3fc" r="5"></circle>
 <path d="M306,17 L520,63" fill="none" stroke="#10b981" stroke-dasharray="3 4" stroke-opacity="0.7"></path>
 <path d="M306,51 L520,118" fill="none" stroke="#34d399" stroke-dasharray="3 4" stroke-opacity="0.7"></path>
-<path d="M306,85 L520,173" fill="none" stroke="#38bdf8" stroke-dasharray="3 4" stroke-opacity="0.7"></path>
+<path d="M306,85 L520,173" fill="none" stroke="#697B93" stroke-dasharray="3 4" stroke-opacity="0.7"></path>
 <path d="M306,119 L520,228" fill="none" stroke="#7dd3fc" stroke-dasharray="3 4" stroke-opacity="0.7"></path>
 <text fill="#e0f2fe" font-size="14" font-weight="700" x="530" y="68">1 · Unique password</text>
 <text fill="#bae6fd" font-size="11" x="530" y="85">generated by the password manager</text>
@@ -868,14 +869,14 @@ Sample material (no real names): &lt;paste 2 or 3 typical messages&gt;
 <g font-family="Inter,sans-serif">
 <rect fill="#0b1712" height="250" rx="40" stroke="#334155" stroke-width="2" width="90" x="30" y="25"></rect>
 <circle cx="75" cy="70" fill="#22c55e" filter="url(#m12-glow)" r="26"></circle>
-<circle cx="75" cy="150" fill="#facc15" filter="url(#m12-glow)" r="26"></circle>
+<circle cx="75" cy="150" fill="#6c67bd" filter="url(#m12-glow)" r="26"></circle>
 <circle cx="75" cy="230" fill="#ef4444" filter="url(#m12-glow)" r="26"></circle>
 <rect fill="#0f1f18" height="66" rx="12" stroke="#22c55e" stroke-width="2" width="690" x="150" y="37"></rect>
 <text fill="#bbf7d0" font-size="15" font-weight="700" x="170" y="62">GREEN · okay to paste</text>
 <text fill="#dcfce7" font-size="12" x="170" y="85">public texts, your drafts, ideas, general questions, content from your website</text>
-<rect fill="#1c1a0b" height="66" rx="12" stroke="#facc15" stroke-width="2" width="690" x="150" y="117"></rect>
+<rect fill="#1c1a0b" height="66" rx="12" stroke="#6c67bd" stroke-width="2" width="690" x="150" y="117"></rect>
 <text fill="#fef08a" font-size="15" font-weight="700" x="170" y="142">YELLOW · only anonymized or on a plan with a contract</text>
-<text fill="#fef9c3" font-size="12" x="170" y="165">client messages, internal spreadsheets, contracts, business figures</text>
+<text fill="#6c67bd" font-size="12" x="170" y="165">client messages, internal spreadsheets, contracts, business figures</text>
 <rect fill="#1f0f10" height="66" rx="12" stroke="#ef4444" stroke-width="2" width="690" x="150" y="197"></rect>
 <text fill="#fecaca" font-size="15" font-weight="700" x="170" y="222">RED · never in a regular chat</text>
 <text fill="#fee2e2" font-size="12" x="170" y="245">passwords, card data, medical records, CPF with a name, identity documents</text>
@@ -958,22 +959,22 @@ called from (11) 90000-0000 to complain about the delay on order 4471."
 <figure class="svg-frame rounded-2xl border border-emerald-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
 <svg aria-label="A funnel with four filters for the AI’s answer: 1. original source, 2. numbers and names, 3. consistency with what you know, 4. second opinion. The answer ready to use comes out at the bottom." class="w-full h-auto" role="img" viewbox="0 0 860 320">
 <defs>
-<marker id="m12-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"></path></marker>
+<marker id="m12-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
 <style>@keyframes m12drop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(250px);opacity:0}} .m12-drop{animation:m12drop 3.2s linear infinite}</style>
 </defs>
 <rect fill="url(#m12-grid)" height="320" width="860"></rect>
 <g font-family="Inter,sans-serif">
-<path d="M200,20 L660,20 L560,250 L300,250 Z" fill="#0e1b26" fill-opacity="0.6" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2"></path>
+<path d="M200,20 L660,20 L560,250 L300,250 Z" fill="#0e1b26" fill-opacity="0.6" stroke="#697B93" stroke-opacity="0.5" stroke-width="2"></path>
 <circle class="m12-drop" cx="430" cy="20" fill="#7dd3fc" r="5"></circle>
 <rect fill="#0f1f18" height="38" rx="9" stroke="#34d399" stroke-width="2" width="400" x="230" y="32"></rect>
 <text fill="#ecfdf5" font-size="13" font-weight="700" x="248" y="56">1 · Original source</text><text fill="#a7f3d0" font-size="11" x="420" y="56">does it exist, and does it really say that?</text>
 <rect fill="#0f1f18" height="38" rx="9" stroke="#34d399" stroke-width="2" width="350" x="255" y="85"></rect>
 <text fill="#ecfdf5" font-size="13" font-weight="700" x="272" y="109">2 · Numbers and names</text><text fill="#a7f3d0" font-size="11" x="458" y="109">check them one by one</text>
-<rect fill="#0e1b26" height="38" rx="9" stroke="#38bdf8" stroke-width="2" width="300" x="280" y="138"></rect>
+<rect fill="#0e1b26" height="38" rx="9" stroke="#697B93" stroke-width="2" width="300" x="280" y="138"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" x="296" y="162">3 · Consistency</text><text fill="#bae6fd" font-size="11" x="410" y="162">does it make sense to you?</text>
-<rect fill="#0e1b26" height="38" rx="9" stroke="#38bdf8" stroke-width="2" width="250" x="305" y="191"></rect>
+<rect fill="#0e1b26" height="38" rx="9" stroke="#697B93" stroke-width="2" width="250" x="305" y="191"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" x="320" y="215">4 · Second opinion</text><text fill="#bae6fd" font-size="11" x="468" y="215">another AI</text>
-<path d="M430,252 L430,282" fill="none" marker-end="url(#m12-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path d="M430,252 L430,282" fill="none" marker-end="url(#m12-ahc)" stroke="#697B93" stroke-width="2.5"></path>
 <text fill="#7dd3fc" font-size="13" font-weight="700" text-anchor="middle" x="430" y="304">answer ready to use</text>
 <text fill="#a7f3d0" font-size="12" x="680" y="60">internal email:</text><text fill="#a7f3d0" font-size="12" x="680" y="78">filter 3 is enough</text>
 <text fill="#bae6fd" font-size="12" x="680" y="190">contract, health,</text><text fill="#bae6fd" font-size="12" x="680" y="208">money: all four</text>

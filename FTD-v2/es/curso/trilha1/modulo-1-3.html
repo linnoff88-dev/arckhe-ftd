@@ -2,6 +2,7 @@
 
 <html class="dark" lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="ftd-v2-es" name="ARCKHÉ-course"/>
@@ -268,30 +269,30 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#0c0c10', 800: '#16161e', 700: '#1e1e28', 600: '#272730', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
     body { font-family: 'Inter', sans-serif; }
     h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0c0c10; }
-    .dark .text-neutral-100 { color: #e9e9ee; }
+    .dark body { background-color: #0a0a14; }
+    .dark .text-neutral-100 { color: #e8e6e0; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
     pre { white-space: pre-wrap; word-break: break-word; }
     pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f6f7f9; }
+    html:not(.dark) body { background-color: #0a0a14; }
     html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
     html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #f6f7f9; }
-    html:not(.dark) .bg-dark-700 { background-color: #eceef2; }
+    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
+    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
     html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
     html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
     html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
     html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #eceef2; }
+    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
     html:not(.dark) .text-neutral-100 { color: #1a1a22; }
     html:not(.dark) .text-neutral-200 { color: #26262f; }
     html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
@@ -301,7 +302,7 @@
     html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
     html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
     html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e9e9ee; }
+    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
 
     /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
     html:not(.dark) .text-emerald-400 { color: #047857; }
@@ -340,15 +341,15 @@
 
     /* Light mode — Parte 3: gradientes + especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #854d0e; }
-    html:not(.dark) .text-yellow-400 { color: #854d0e; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
     html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #FEF9C3; }
-    html:not(.dark) .border-primary\/30 { border-color: #EAB308; }
+    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
+    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
     html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
     html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
     html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
@@ -365,7 +366,7 @@
     @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -395,7 +396,7 @@
 </a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
 <!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha1/modulo-1-3.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-3.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-3.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#1a1206;background:#FACC15">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
+<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha1/modulo-1-3.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha1/modulo-1-3.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-1-3.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span class="hidden md:inline">Mi recorrido</span>
 <span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
@@ -574,9 +575,9 @@
 <g fill="none" stroke="#34d399" stroke-opacity="0.8" stroke-width="2">
 <path d="M322,260 L612,252"></path><path d="M322,260 L612,260"></path><path d="M322,260 L612,268"></path>
 </g>
-<circle cx="640" cy="260" fill="none" filter="url(#m13-glow)" r="34" stroke="#38bdf8" stroke-width="2"></circle>
-<circle cx="640" cy="260" fill="none" r="20" stroke="#38bdf8" stroke-width="2"></circle>
-<circle cx="640" cy="260" fill="#38bdf8" r="7"></circle>
+<circle cx="640" cy="260" fill="none" filter="url(#m13-glow)" r="34" stroke="#697B93" stroke-width="2"></circle>
+<circle cx="640" cy="260" fill="none" r="20" stroke="#697B93" stroke-width="2"></circle>
+<circle cx="640" cy="260" fill="#697B93" r="7"></circle>
 <text fill="#7dd3fc" font-size="13" font-weight="700" x="690" y="255">la respuesta que</text>
 <text fill="#7dd3fc" font-size="13" font-weight="700" x="690" y="273">querías</text>
 </g>
@@ -647,7 +648,7 @@
 <text fill="#6ee7b7" font-size="14" font-weight="700" x="48" y="49">1 · PAPEL</text><text fill="#d1fae5" font-size="12" x="190" y="49">"Eres un asesor de atención al cliente..."</text>
 <rect fill="#0f1f18" height="46" rx="10" stroke="#34d399" stroke-width="2.5" width="520" x="30" y="76"></rect>
 <text fill="#6ee7b7" font-size="14" font-weight="700" x="48" y="105">2 · CONTEXTO</text><text fill="#d1fae5" font-size="12" x="190" y="105">"Tengo una tienda en línea de ropa infantil..."</text>
-<rect fill="#0e1b26" height="46" rx="10" stroke="#38bdf8" stroke-width="2.5" width="520" x="30" y="132"></rect>
+<rect fill="#0e1b26" height="46" rx="10" stroke="#697B93" stroke-width="2.5" width="520" x="30" y="132"></rect>
 <text fill="#7dd3fc" font-size="14" font-weight="700" x="48" y="161">3 · TAREA</text><text fill="#e0f2fe" font-size="12" x="190" y="161">"Escribe 3 respuestas para esta queja"</text>
 <rect fill="#0f1f18" height="46" rx="10" stroke="#34d399" stroke-width="2" width="520" x="30" y="188"></rect>
 <text fill="#6ee7b7" font-size="14" font-weight="700" x="48" y="217">4 · EJEMPLOS</text><text fill="#d1fae5" font-size="12" x="190" y="217">"Mira cómo respondimos una vez: ..."</text>
@@ -655,9 +656,9 @@
 <text fill="#6ee7b7" font-size="14" font-weight="700" x="48" y="273">5 · FORMATO</text><text fill="#d1fae5" font-size="12" x="190" y="273">"Cada una con hasta 60 palabras, numeradas"</text>
 <rect fill="#0f1f18" height="46" rx="10" stroke="#34d399" stroke-width="2" width="520" x="30" y="300"></rect>
 <text fill="#6ee7b7" font-size="14" font-weight="700" x="48" y="329">6 · RESTRICCIONES</text><text fill="#d1fae5" font-size="12" x="190" y="329">"No prometas un reembolso; usa un tono sereno"</text>
-<path d="M570,20 L590,20 L590,346 L570,346" fill="none" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2"></path>
-<path d="M590,183 L615,183" fill="none" stroke="#38bdf8" stroke-width="2"></path>
-<rect fill="#0e1b26" filter="url(#m13-glow)" height="90" rx="14" stroke="#38bdf8" stroke-width="2.5" width="220" x="620" y="138"></rect>
+<path d="M570,20 L590,20 L590,346 L570,346" fill="none" stroke="#697B93" stroke-opacity="0.7" stroke-width="2"></path>
+<path d="M590,183 L615,183" fill="none" stroke="#697B93" stroke-width="2"></path>
+<rect fill="#0e1b26" filter="url(#m13-glow)" height="90" rx="14" stroke="#697B93" stroke-width="2.5" width="220" x="620" y="138"></rect>
 <text fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="middle" x="730" y="170">prompt completo</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="730" y="192">poca duda sobre</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="730" y="210">lo que quieres</text>
@@ -890,7 +891,7 @@ Ahora clasifica:
 <text fill="#ecfdf5" font-size="14" font-weight="700" text-anchor="middle" x="430" y="291">3 · Devolución</text><text fill="#a7f3d0" font-size="11" text-anchor="middle" x="430" y="310">qué y dónde cambiar</text>
 <rect fill="#0f1f18" height="56" rx="12" stroke="#34d399" stroke-width="2" width="170" x="125" y="155"></rect>
 <text fill="#ecfdf5" font-size="14" font-weight="700" text-anchor="middle" x="210" y="178">4 · Nueva versión</text><text fill="#a7f3d0" font-size="11" text-anchor="middle" x="210" y="197">conservando lo que estaba bien</text>
-<circle cx="430" cy="183" fill="#0e1b26" filter="url(#m13-glow)" r="62" stroke="#38bdf8" stroke-width="2.5"></circle>
+<circle cx="430" cy="183" fill="#0e1b26" filter="url(#m13-glow)" r="62" stroke="#697B93" stroke-width="2.5"></circle>
 <text fill="#bae6fd" font-size="11" text-anchor="middle" x="430" y="170">borrador</text>
 <text fill="#7dd3fc" font-size="16" font-weight="700" text-anchor="middle" x="430" y="190">↓</text>
 <text fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle" x="430" y="210">versión final</text>

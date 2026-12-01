@@ -2,6 +2,7 @@
 
 <html class="dark" lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="ftd-v2-es" name="ARCKHÉ-course"/>
@@ -268,30 +269,30 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#0c0c10', 800: '#16161e', 700: '#1e1e28', 600: '#272730', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
     body { font-family: 'Inter', sans-serif; }
     h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0c0c10; }
-    .dark .text-neutral-100 { color: #e9e9ee; }
+    .dark body { background-color: #0a0a14; }
+    .dark .text-neutral-100 { color: #e8e6e0; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
     pre { white-space: pre-wrap; word-break: break-word; }
     pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f6f7f9; }
+    html:not(.dark) body { background-color: #0a0a14; }
     html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
     html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #f6f7f9; }
-    html:not(.dark) .bg-dark-700 { background-color: #eceef2; }
+    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
+    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
     html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
     html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
     html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
     html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #eceef2; }
+    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
     html:not(.dark) .text-neutral-100 { color: #1a1a22; }
     html:not(.dark) .text-neutral-200 { color: #26262f; }
     html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
@@ -301,7 +302,7 @@
     html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
     html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
     html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e9e9ee; }
+    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
 
     /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
     html:not(.dark) .text-emerald-400 { color: #047857; }
@@ -340,15 +341,15 @@
 
     /* Light mode — Parte 3: gradientes + especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #854d0e; }
-    html:not(.dark) .text-yellow-400 { color: #854d0e; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
     html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #FEF9C3; }
-    html:not(.dark) .border-primary\/30 { border-color: #EAB308; }
+    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
+    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
     html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
     html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
     html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
@@ -365,7 +366,7 @@
     @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -395,7 +396,7 @@
 </a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
 <!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha1/modulo-1-8.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-8.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-8.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#1a1206;background:#FACC15">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
+<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha1/modulo-1-8.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha1/modulo-1-8.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-1-8.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span class="hidden md:inline">Mi recorrido</span>
 <span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
@@ -549,7 +550,7 @@
 <filter height="160%" id="m18-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="2.5"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 <pattern height="28" id="m18-grid" patternunits="userSpaceOnUse" width="28"><circle cx="1.2" cy="1.2" fill="#10b981" opacity="0.13" r="1.2"></circle></pattern>
 <marker id="m18-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-<marker id="m18-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"></path></marker>
+<marker id="m18-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
 <style>@keyframes m18pulse{0%,100%{stroke-opacity:.55}50%{stroke-opacity:1}} .m18-win{animation:m18pulse 2.4s ease-in-out infinite} @keyframes m18dash{to{stroke-dashoffset:-24}} .m18-flow{stroke-dasharray:6 6;animation:m18dash 1.6s linear infinite}</style>
 </defs>
 <rect fill="url(#m18-grid)" height="260" width="900"></rect>
@@ -566,11 +567,11 @@
 <text fill="#ecfdf5" font-size="13" text-anchor="middle" x="492" y="145">mensaje 4</text>
 <rect fill="#0f1f18" height="56" rx="8" stroke="#34d399" stroke-width="1.5" width="95" x="550" y="112"></rect>
 <text fill="#ecfdf5" font-size="13" text-anchor="middle" x="597" y="145">reglas</text>
-<rect fill="#0e1b26" height="56" rx="8" stroke="#38bdf8" stroke-width="1.5" width="95" x="655" y="112"></rect>
+<rect fill="#0e1b26" height="56" rx="8" stroke="#697B93" stroke-width="1.5" width="95" x="655" y="112"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle" x="702" y="145">pregunta</text>
-<rect fill="#0e1b26" height="56" rx="8" stroke="#38bdf8" stroke-width="1.5" width="95" x="760" y="112"></rect>
+<rect fill="#0e1b26" height="56" rx="8" stroke="#697B93" stroke-width="1.5" width="95" x="760" y="112"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle" x="807" y="145">respuesta</text>
-<rect class="m18-win" fill="none" filter="url(#m18-glow)" height="84" rx="14" stroke="#38bdf8" stroke-width="3" width="636" x="226" y="98"></rect>
+<rect class="m18-win" fill="none" filter="url(#m18-glow)" height="84" rx="14" stroke="#697B93" stroke-width="3" width="636" x="226" y="98"></rect>
 <text fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="middle" x="544" y="84">ventana de contexto: lo que el modelo ve ahora</text>
 <text fill="#fca5a5" font-size="13" text-anchor="middle" x="120" y="210">fuera de la ventana: «olvidado»</text>
 <text fill="#a7f3d0" font-size="13" text-anchor="middle" x="544" y="210">dentro: se lee completo con cada mensaje nuevo</text>
@@ -673,15 +674,15 @@ Tema de la conversación: &lt;resúmelo en una línea&gt;</pre>
 <text fill="#a7f3d0" font-size="12" text-anchor="middle" x="110" y="234">«¿plazo de cambio?»</text>
 <path class="m18-flow" d="M448,90 L500,124" fill="none" marker-end="url(#m18-ah)" stroke="#34d399" stroke-width="2.5"></path>
 <path class="m18-flow" d="M202,218 L500,168" fill="none" marker-end="url(#m18-ah)" stroke="#34d399" stroke-width="2.5"></path>
-<rect fill="#0e1b26" height="64" rx="12" stroke="#38bdf8" stroke-width="2.5" width="170" x="506" y="114"></rect>
+<rect fill="#0e1b26" height="64" rx="12" stroke="#697B93" stroke-width="2.5" width="170" x="506" y="114"></rect>
 <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="591" y="141">búsqueda</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="591" y="162">separa lo relevante</text>
-<path class="m18-flow" d="M678,146 L712,146" fill="none" marker-end="url(#m18-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<rect fill="#0e1b26" height="64" rx="12" stroke="#38bdf8" stroke-width="2.5" width="162" x="718" y="114"></rect>
+<path class="m18-flow" d="M678,146 L712,146" fill="none" marker-end="url(#m18-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<rect fill="#0e1b26" height="64" rx="12" stroke="#697B93" stroke-width="2.5" width="162" x="718" y="114"></rect>
 <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="799" y="141">modelo</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="799" y="162">lee solo esos fragmentos</text>
-<path class="m18-flow" d="M799,180 L799,206" fill="none" marker-end="url(#m18-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<rect fill="#0e1b26" filter="url(#m18-glow)" height="52" rx="12" stroke="#38bdf8" stroke-width="2.5" width="230" x="650" y="212"></rect>
+<path class="m18-flow" d="M799,180 L799,206" fill="none" marker-end="url(#m18-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<rect fill="#0e1b26" filter="url(#m18-glow)" height="52" rx="12" stroke="#697B93" stroke-width="2.5" width="230" x="650" y="212"></rect>
 <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="765" y="235">respuesta + fuente</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="765" y="253">«Política de cambios, apartado 3»</text>
 </g>
@@ -761,7 +762,7 @@ Mis preguntas:
 <ellipse cx="185" cy="122" rx="95" ry="60" stroke="#34d399" stroke-opacity="0.6"></ellipse>
 <ellipse cx="475" cy="225" rx="100" ry="50" stroke="#34d399" stroke-opacity="0.6"></ellipse>
 <ellipse cx="730" cy="110" rx="95" ry="55" stroke="#34d399" stroke-opacity="0.6"></ellipse>
-<path class="m18-flow" d="M322,147 L286,128" stroke="#38bdf8"></path>
+<path class="m18-flow" d="M322,147 L286,128" stroke="#697B93"></path>
 </g>
 <g font-family="Inter,sans-serif" font-size="14">
 <circle cx="150" cy="90" fill="#34d399" r="5"></circle><text fill="#ecfdf5" x="160" y="95">perro</text>
@@ -773,7 +774,7 @@ Mis preguntas:
 <circle cx="690" cy="85" fill="#34d399" r="5"></circle><text fill="#ecfdf5" x="700" y="90">viaje</text>
 <circle cx="750" cy="115" fill="#34d399" r="5"></circle><text fill="#ecfdf5" x="760" y="120">playa</text>
 <circle cx="690" cy="140" fill="#34d399" r="5"></circle><text fill="#ecfdf5" x="700" y="145">vacaciones</text>
-<circle cx="330" cy="150" fill="#38bdf8" filter="url(#m18-glow)" r="8"></circle>
+<circle cx="330" cy="150" fill="#697B93" filter="url(#m18-glow)" r="8"></circle>
 <text fill="#7dd3fc" font-weight="700" x="345" y="155">búsqueda: «mascota»</text>
 <text fill="#a7f3d0" font-size="12" text-anchor="middle" x="185" y="48">animales</text>
 <text fill="#a7f3d0" font-size="12" text-anchor="middle" x="625" y="230">pagos</text>
@@ -837,21 +838,21 @@ Mis preguntas:
 <text fill="#a7f3d0" font-size="13" font-weight="500" x="450" y="60">modo rápido: responde directamente</text>
 <rect fill="#0f1f18" height="44" rx="10" stroke="#34d399" stroke-width="2" width="140" x="740" y="50"></rect>
 <text fill="#ecfdf5" x="810" y="77">respuesta</text>
-<rect fill="#0e1b26" height="44" rx="10" stroke="#38bdf8" stroke-width="2" width="140" x="20" y="160"></rect>
+<rect fill="#0e1b26" height="44" rx="10" stroke="#697B93" stroke-width="2" width="140" x="20" y="160"></rect>
 <text fill="#e0f2fe" x="90" y="187">pregunta</text>
-<rect fill="#0e1b26" height="44" rx="10" stroke="#38bdf8" stroke-width="2" width="140" x="200" y="160"></rect>
+<rect fill="#0e1b26" height="44" rx="10" stroke="#697B93" stroke-width="2" width="140" x="200" y="160"></rect>
 <text fill="#e0f2fe" x="270" y="187">planifica</text>
-<rect fill="#0e1b26" height="44" rx="10" stroke="#38bdf8" stroke-width="2" width="140" x="380" y="160"></rect>
+<rect fill="#0e1b26" height="44" rx="10" stroke="#697B93" stroke-width="2" width="140" x="380" y="160"></rect>
 <text fill="#e0f2fe" x="450" y="187">intenta</text>
-<rect fill="#0e1b26" height="44" rx="10" stroke="#38bdf8" stroke-width="2" width="140" x="560" y="160"></rect>
+<rect fill="#0e1b26" height="44" rx="10" stroke="#697B93" stroke-width="2" width="140" x="560" y="160"></rect>
 <text fill="#e0f2fe" x="630" y="187">verifica</text>
-<rect fill="#0e1b26" filter="url(#m18-glow)" height="44" rx="10" stroke="#38bdf8" stroke-width="2.5" width="140" x="740" y="160"></rect>
+<rect fill="#0e1b26" filter="url(#m18-glow)" height="44" rx="10" stroke="#697B93" stroke-width="2.5" width="140" x="740" y="160"></rect>
 <text fill="#e0f2fe" x="810" y="187">respuesta</text>
-<path d="M162,182 L194,182" fill="none" marker-end="url(#m18-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<path d="M342,182 L374,182" fill="none" marker-end="url(#m18-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<path d="M522,182 L554,182" fill="none" marker-end="url(#m18-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<path d="M702,182 L734,182" fill="none" marker-end="url(#m18-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<path class="m18-flow" d="M630,158 C630,124 450,124 450,156" fill="none" marker-end="url(#m18-ahc)" stroke="#38bdf8" stroke-width="2"></path>
+<path d="M162,182 L194,182" fill="none" marker-end="url(#m18-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<path d="M342,182 L374,182" fill="none" marker-end="url(#m18-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<path d="M522,182 L554,182" fill="none" marker-end="url(#m18-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<path d="M702,182 L734,182" fill="none" marker-end="url(#m18-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<path class="m18-flow" d="M630,158 C630,124 450,124 450,156" fill="none" marker-end="url(#m18-ahc)" stroke="#697B93" stroke-width="2"></path>
 <text fill="#7dd3fc" font-size="12" font-weight="500" x="540" y="118">encontró un error: vuelve y corrige</text>
 <text fill="#bae6fd" font-size="13" font-weight="500" x="450" y="236">modo de razonamiento: piensa por etapas (más lento y más costoso)</text>
 </g>
@@ -998,13 +999,13 @@ Categoría de gasto que quiero usar: &lt;p. ej., alimentación, material de ofic
 <svg aria-label="Comparación lado a lado. A la izquierda, IA en la nube: el texto sale de tu computadora, pasa por internet y llega al servidor de la empresa, donde se ejecuta un modelo grande. A la derecha, IA local: el modelo más pequeño se ejecuta dentro de tu computadora y los datos no salen del equipo." class="w-full h-auto" role="img" viewbox="0 0 900 250">
 <rect fill="url(#m18-grid)" height="250" width="900"></rect>
 <g font-family="Inter,sans-serif" text-anchor="middle">
-<rect fill="none" height="170" rx="16" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="2" width="400" x="20" y="40"></rect>
+<rect fill="none" height="170" rx="16" stroke="#697B93" stroke-opacity="0.6" stroke-width="2" width="400" x="20" y="40"></rect>
 <text fill="#7dd3fc" font-size="15" font-weight="700" x="220" y="70">Nube (ChatGPT, Claude, Gemini)</text>
-<rect fill="#0e1b26" height="50" rx="10" stroke="#38bdf8" stroke-width="2" width="110" x="40" y="100"></rect>
+<rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="2" width="110" x="40" y="100"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" x="95" y="130">tu PC</text>
-<path class="m18-flow" d="M152,125 L276,125" fill="none" marker-end="url(#m18-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path class="m18-flow" d="M152,125 L276,125" fill="none" marker-end="url(#m18-ahc)" stroke="#697B93" stroke-width="2.5"></path>
 <text fill="#bae6fd" font-size="12" x="214" y="114">internet</text>
-<rect fill="#0e1b26" filter="url(#m18-glow)" height="50" rx="10" stroke="#38bdf8" stroke-width="2.5" width="120" x="282" y="100"></rect>
+<rect fill="#0e1b26" filter="url(#m18-glow)" height="50" rx="10" stroke="#697B93" stroke-width="2.5" width="120" x="282" y="100"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" x="342" y="122">servidor</text>
 <text fill="#bae6fd" font-size="11" x="342" y="139">modelo grande</text>
 <text fill="#bae6fd" font-size="12" x="220" y="190">más potente · depende de internet y de los términos del servicio</text>

@@ -5,13 +5,13 @@ Uso: python3 scripts/render-locales.py"""
 from localization import *
 from bs4 import NavigableString
 import os,posixpath
-BASE='https://linnoff88-dev.github.io/
+BASE='https://linnoff88-dev.github.io/arckhe-ftd/
 LANGS={'pt':'pt-BR','en':'en','es':'es'}
 COURSE_PAGES={p.relative_to(ROOT).as_posix() for p in pages()}
 SEL_STYLE_NAV='display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif'
 SEL_STYLE='position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)'
 A_ON='padding:5px 5px;border-radius:7px;text-decoration:none;color:#1a1206;background:#FACC15'
-A_OFF='padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee'
+A_OFF='padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0'
 
 def url_rel(rel):return '' if rel=='index.html' else rel
 def lang_ui(soup,rel,lang):

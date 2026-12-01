@@ -2,6 +2,7 @@
 
 <html class="dark" lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="ftd-v2" name="ARCKHÉ-course"/>
@@ -268,30 +269,30 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#0c0c10', 800: '#16161e', 700: '#1e1e28', 600: '#272730', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
     body { font-family: 'Inter', sans-serif; }
     h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0c0c10; }
-    .dark .text-neutral-100 { color: #e9e9ee; }
+    .dark body { background-color: #0a0a14; }
+    .dark .text-neutral-100 { color: #e8e6e0; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
     pre { white-space: pre-wrap; word-break: break-word; }
     pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f6f7f9; }
+    html:not(.dark) body { background-color: #0a0a14; }
     html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
     html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #f6f7f9; }
-    html:not(.dark) .bg-dark-700 { background-color: #eceef2; }
+    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
+    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
     html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
     html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
     html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
     html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #eceef2; }
+    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
     html:not(.dark) .text-neutral-100 { color: #1a1a22; }
     html:not(.dark) .text-neutral-200 { color: #26262f; }
     html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
@@ -301,7 +302,7 @@
     html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
     html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
     html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e9e9ee; }
+    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
 
     /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
     html:not(.dark) .text-emerald-400 { color: #047857; }
@@ -340,15 +341,15 @@
 
     /* Light mode — Parte 3: gradientes + especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #854d0e; }
-    html:not(.dark) .text-yellow-400 { color: #854d0e; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
     html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #FEF9C3; }
-    html:not(.dark) .border-primary\/30 { border-color: #EAB308; }
+    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
+    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
     html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
     html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
     html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
@@ -365,7 +366,7 @@
     @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
   </style>
 <link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -395,7 +396,7 @@
 </a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
 <!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="modulo-2-6.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#1a1206;background:#FACC15">PT</a><a href="../../en/curso/trilha2/modulo-2-6.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha2/modulo-2-6.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
+<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="modulo-2-6.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha2/modulo-2-6.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha2/modulo-2-6.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span class="hidden md:inline">Minha jornada</span>
 <span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
@@ -561,7 +562,7 @@
 <rect fill="#0b1220" height="180" rx="12" stroke="#60a5fa" stroke-width="2" width="190" x="225" y="20"></rect>
 <rect fill="#1e293b" height="34" rx="8" width="90" x="250" y="130"></rect><circle cx="268" cy="166" fill="#334155" r="9"></circle><circle cx="322" cy="166" fill="#334155" r="9"></circle>
 <circle cx="370" cy="105" fill="#334155" r="10"></circle><rect fill="#334155" height="50" rx="6" width="18" x="361" y="117"></rect>
-<rect class="m26-pulse" fill="none" height="58" stroke="#38bdf8" stroke-width="2.5" width="104" x="243" y="120"></rect>
+<rect class="m26-pulse" fill="none" height="58" stroke="#697B93" stroke-width="2.5" width="104" x="243" y="120"></rect>
 <text fill="#7dd3fc" font-size="11" font-weight="700" x="245" y="114">carro</text>
 <rect class="m26-pulse" fill="none" height="80" stroke="#93c5fd" stroke-width="2.5" width="36" x="352" y="90"></rect>
 <text fill="#bfdbfe" font-size="11" font-weight="700" x="342" y="84">pessoa</text>
@@ -569,12 +570,12 @@
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="320" y="247">o que e onde?</text>
 <!-- painel 3 -->
 <rect fill="#0b1220" height="180" rx="12" stroke="#60a5fa" stroke-width="2" width="190" x="435" y="20"></rect>
-<rect fill="#38bdf8" fill-opacity="0.75" height="34" rx="8" width="90" x="460" y="130"></rect><circle cx="478" cy="166" fill="#38bdf8" fill-opacity="0.75" r="9"></circle><circle cx="532" cy="166" fill="#38bdf8" fill-opacity="0.75" r="9"></circle>
+<rect fill="#697B93" fill-opacity="0.75" height="34" rx="8" width="90" x="460" y="130"></rect><circle cx="478" cy="166" fill="#697B93" fill-opacity="0.75" r="9"></circle><circle cx="532" cy="166" fill="#697B93" fill-opacity="0.75" r="9"></circle>
 <circle cx="580" cy="105" fill="#60a5fa" fill-opacity="0.85" r="10"></circle><rect fill="#60a5fa" fill-opacity="0.85" height="50" rx="6" width="18" x="571" y="117"></rect>
 <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="530" y="228">Segmentaçêo</text>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="530" y="247">quais pixels?</text>
 <!-- painel 4 -->
-<rect fill="#0b1220" height="180" rx="12" stroke="#38bdf8" stroke-width="2.5" width="200" x="645" y="20"></rect>
+<rect fill="#0b1220" height="180" rx="12" stroke="#697B93" stroke-width="2.5" width="200" x="645" y="20"></rect>
 <text fill="#94a3b8" font-size="12" x="660" y="48">pergunta:</text>
 <text fill="#e0f2fe" font-size="12" x="660" y="68">"A pessoa está na</text>
 <text fill="#e0f2fe" font-size="12" x="660" y="86">faixa de pedestre?"</text>
@@ -644,7 +645,7 @@
 <g font-family="Inter,sans-serif">
 <text fill="#eff6ff" font-size="15" font-weight="700" x="30" y="36">IoU = interseçêo ÷ uniêo</text>
 <rect fill="#60a5fa" fill-opacity="0.18" height="130" stroke="#60a5fa" stroke-width="2.5" width="170" x="40" y="70"></rect>
-<rect fill="#38bdf8" fill-opacity="0.18" height="130" stroke="#38bdf8" stroke-width="2.5" width="170" x="120" y="110"></rect>
+<rect fill="#697B93" fill-opacity="0.18" height="130" stroke="#697B93" stroke-width="2.5" width="170" x="120" y="110"></rect>
 <rect class="m26-pulse" fill="#e0f2fe" fill-opacity="0.45" height="90" width="90" x="120" y="110"></rect>
 <text fill="#bfdbfe" font-size="12" x="44" y="64">caixa prevista</text>
 <text fill="#bae6fd" font-size="12" x="200" y="258">caixa correta</text>
@@ -655,7 +656,7 @@
 <rect fill="#1e293b" height="120" rx="10" width="120" x="500" y="100"></rect>
 <rect fill="none" height="136" stroke="#93c5fd" stroke-dasharray="5 4" stroke-opacity="0.7" stroke-width="2" width="140" x="488" y="92"></rect>
 <rect fill="none" height="126" stroke="#94a3b8" stroke-dasharray="5 4" stroke-opacity="0.6" stroke-width="2" width="150" x="476" y="88"></rect>
-<rect fill="none" filter="url(#m26-glow)" height="128" stroke="#38bdf8" stroke-width="3" width="130" x="495" y="96"></rect>
+<rect fill="none" filter="url(#m26-glow)" height="128" stroke="#697B93" stroke-width="3" width="130" x="495" y="96"></rect>
 <text fill="#7dd3fc" font-size="13" font-weight="700" x="660" y="110">0,92 → mantém</text>
 <text fill="#93c5fd" font-size="13" x="660" y="150">0,81 → descarta</text>
 <text fill="#94a3b8" font-size="13" x="660" y="190">0,40 → descarta</text>
@@ -858,16 +859,16 @@ print("imagem salva em detectado.jpg")</pre>
 <rect fill="#1d4ed8" fill-opacity="0.5" height="22" rx="4" stroke="#93c5fd" width="22" x="447" y="89"></rect>
 <rect fill="#1d4ed8" fill-opacity="0.5" height="22" rx="4" stroke="#93c5fd" width="22" x="474" y="89"></rect>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="458" y="80">tokens visuais</text>
-<rect fill="#0e1b26" height="52" rx="10" stroke="#38bdf8" stroke-width="2" width="250" x="20" y="222"></rect>
+<rect fill="#0e1b26" height="52" rx="10" stroke="#697B93" stroke-width="2" width="250" x="20" y="222"></rect>
 <text fill="#e0f2fe" font-size="13" text-anchor="middle" x="145" y="245">"Extraia data e total</text>
 <text fill="#e0f2fe" font-size="13" text-anchor="middle" x="145" y="263">em JSON"</text>
-<path class="m26-flow" d="M272,248 C460,248 570,230 583,160" fill="none" marker-end="url(#m26-ah)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path class="m26-flow" d="M272,248 C460,248 570,230 583,160" fill="none" marker-end="url(#m26-ah)" stroke="#697B93" stroke-width="2.5"></path>
 <text fill="#bae6fd" font-size="12" x="290" y="278">tokens de texto</text>
-<rect fill="#0e1b26" filter="url(#m26-glow)" height="110" rx="14" stroke="#38bdf8" stroke-width="2.5" width="130" x="520" y="45"></rect>
+<rect fill="#0e1b26" filter="url(#m26-glow)" height="110" rx="14" stroke="#697B93" stroke-width="2.5" width="130" x="520" y="45"></rect>
 <text fill="#e0f2fe" font-size="16" font-weight="700" text-anchor="middle" x="585" y="96">LLM</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="585" y="116">lê tudo junto</text>
 <path d="M500,100 L516,100" fill="none" marker-end="url(#m26-ah)" stroke="#60a5fa" stroke-width="2.5"></path>
-<path class="m26-flow" d="M652,100 L696,100" fill="none" marker-end="url(#m26-ah)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path class="m26-flow" d="M652,100 L696,100" fill="none" marker-end="url(#m26-ah)" stroke="#697B93" stroke-width="2.5"></path>
 <rect fill="#0b1220" height="96" rx="10" stroke="#93c5fd" stroke-width="2" width="140" x="700" y="52"></rect>
 <text fill="#93c5fd" font-size="12" x="712" y="76">{</text>
 <text fill="#e0f2fe" font-size="12" x="722" y="94">"data": "…",</text>
@@ -1043,7 +1044,7 @@ yolo detect train data=meu_dataset.yaml model=yolo11n.pt epochs=50 imgsz=640</pr
 <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="90" y="86">Câmera</text>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="90" y="105">quadros</text>
 <path class="m26-flow" d="M162,90 L206,90" fill="none" marker-end="url(#m26-ah)" stroke="#60a5fa" stroke-width="2.5"></path>
-<rect fill="#0e1b26" filter="url(#m26-glow)" height="60" rx="12" stroke="#38bdf8" stroke-width="2.5" width="160" x="210" y="60"></rect>
+<rect fill="#0e1b26" filter="url(#m26-glow)" height="60" rx="12" stroke="#697B93" stroke-width="2.5" width="160" x="210" y="60"></rect>
 <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="290" y="86">Modelo na borda</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="290" y="105">detecta + rastreia</text>
 <path class="m26-flow" d="M372,90 L416,90" fill="none" marker-end="url(#m26-ah)" stroke="#60a5fa" stroke-width="2.5"></path>
@@ -1055,16 +1056,16 @@ yolo detect train data=meu_dataset.yaml model=yolo11n.pt epochs=50 imgsz=640</pr
 <rect fill="#0d1729" height="60" rx="12" stroke="#93c5fd" stroke-width="2" width="180" x="650" y="60"></rect>
 <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="740" y="86">Decisêo</text>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="740" y="105">alerta, registro</text>
-<path class="m26-flow" d="M500,122 L500,176" fill="none" marker-end="url(#m26-ah)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path class="m26-flow" d="M500,122 L500,176" fill="none" marker-end="url(#m26-ah)" stroke="#697B93" stroke-width="2.5"></path>
 <text fill="#bae6fd" font-size="11" x="510" y="152">confiança baixa</text>
-<rect fill="#0e1b26" height="56" rx="12" stroke="#38bdf8" stroke-width="2" width="160" x="420" y="180"></rect>
+<rect fill="#0e1b26" height="56" rx="12" stroke="#697B93" stroke-width="2" width="160" x="420" y="180"></rect>
 <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="500" y="204">Revisêo humana</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="500" y="223">decide e corrige</text>
-<path class="m26-flow" d="M418,208 L254,208" fill="none" marker-end="url(#m26-ah)" stroke="#38bdf8" stroke-width="2.5"></path>
-<rect fill="#0e1b26" height="56" rx="12" stroke="#38bdf8" stroke-width="2" width="200" x="50" y="180"></rect>
+<path class="m26-flow" d="M418,208 L254,208" fill="none" marker-end="url(#m26-ah)" stroke="#697B93" stroke-width="2.5"></path>
+<rect fill="#0e1b26" height="56" rx="12" stroke="#697B93" stroke-width="2" width="200" x="50" y="180"></rect>
 <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="150" y="204">Anotar + retreinar</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="150" y="223">amostra da produçêo</text>
-<path class="m26-flow" d="M200,178 C230,150 250,140 270,124" fill="none" marker-end="url(#m26-ah)" stroke="#38bdf8" stroke-width="2"></path>
+<path class="m26-flow" d="M200,178 C230,150 250,140 270,124" fill="none" marker-end="url(#m26-ah)" stroke="#697B93" stroke-width="2"></path>
 <text fill="#94a3b8" font-size="12" text-anchor="middle" x="430" y="280">o ciclo de baixo é o que segura a precisêo quando o mundo muda (drift)</text>
 </g>
 </svg>

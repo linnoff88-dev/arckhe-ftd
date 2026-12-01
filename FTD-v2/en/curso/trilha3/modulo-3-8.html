@@ -2,6 +2,7 @@
 
 <html class="dark" lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="ftd-v2-en" name="ARCKHÉ-course"/>
@@ -268,30 +269,30 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#0c0c10', 800: '#16161e', 700: '#1e1e28', 600: '#272730', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
     body { font-family: 'Inter', sans-serif; }
     h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0c0c10; }
-    .dark .text-neutral-100 { color: #e9e9ee; }
+    .dark body { background-color: #0a0a14; }
+    .dark .text-neutral-100 { color: #e8e6e0; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
     pre { white-space: pre-wrap; word-break: break-word; }
     pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f6f7f9; }
+    html:not(.dark) body { background-color: #0a0a14; }
     html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
     html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #f6f7f9; }
-    html:not(.dark) .bg-dark-700 { background-color: #eceef2; }
+    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
+    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
     html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
     html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
     html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
     html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #eceef2; }
+    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
     html:not(.dark) .text-neutral-100 { color: #1a1a22; }
     html:not(.dark) .text-neutral-200 { color: #26262f; }
     html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
@@ -301,7 +302,7 @@
     html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
     html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
     html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e9e9ee; }
+    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
 
     /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
     html:not(.dark) .text-emerald-400 { color: #047857; }
@@ -340,15 +341,15 @@
 
     /* Light mode — Parte 3: gradientes + especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #854d0e; }
-    html:not(.dark) .text-yellow-400 { color: #854d0e; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
     html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #FEF9C3; }
-    html:not(.dark) .border-primary\/30 { border-color: #EAB308; }
+    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
+    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
     html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
     html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
     html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
@@ -365,7 +366,7 @@
     @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -395,7 +396,7 @@
 </a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
 <!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha3/modulo-3-8.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="modulo-3-8.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#1a1206;background:#FACC15">EN</a><a href="../../../es/curso/trilha3/modulo-3-8.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
+<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha3/modulo-3-8.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="modulo-3-8.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">EN</a><a href="../../../es/curso/trilha3/modulo-3-8.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span class="hidden md:inline">My journey</span>
 <span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
@@ -555,8 +556,8 @@
 <rect fill="#1a1030" height="84" rx="12" stroke="#c084fc" stroke-width="2" width="150" x="20" y="50"></rect>
 <rect fill="#1a1030" height="84" rx="12" stroke="#c084fc" stroke-width="2" width="150" x="196" y="50"></rect>
 <rect fill="#1a1030" height="84" rx="12" stroke="#c084fc" stroke-width="2" width="150" x="372" y="50"></rect>
-<rect fill="#0e1b26" height="84" rx="12" stroke="#38bdf8" stroke-width="2" width="150" x="548" y="50"></rect>
-<rect fill="#0e1b26" height="84" rx="12" stroke="#38bdf8" stroke-width="2.5" width="150" x="724" y="50"></rect>
+<rect fill="#0e1b26" height="84" rx="12" stroke="#697B93" stroke-width="2" width="150" x="548" y="50"></rect>
+<rect fill="#0e1b26" height="84" rx="12" stroke="#697B93" stroke-width="2.5" width="150" x="724" y="50"></rect>
 </g>
 <text fill="#f3e8ff" font-size="14" font-weight="700" text-anchor="middle" x="95" y="78">Goal</text>
 <text fill="#d8b4fe" font-size="12" text-anchor="middle" x="95" y="100">retain</text>
@@ -638,8 +639,8 @@
 <rect fill="url(#m38-grid)" height="360" width="900"></rect>
 <g font-family="Inter,sans-serif">
 <rect fill="#a855f7" fill-opacity="0.06" height="135" width="350" x="120" y="30"></rect>
-<rect fill="#38bdf8" fill-opacity="0.10" height="135" width="350" x="470" y="30"></rect>
-<rect fill="#38bdf8" fill-opacity="0.05" height="135" width="350" x="470" y="165"></rect>
+<rect fill="#697B93" fill-opacity="0.10" height="135" width="350" x="470" y="30"></rect>
+<rect fill="#697B93" fill-opacity="0.05" height="135" width="350" x="470" y="165"></rect>
 <rect fill="#ffffff" fill-opacity="0.02" height="135" width="350" x="120" y="165"></rect>
 <path d="M120,30 L120,300 L820,300" fill="none" stroke="#c084fc" stroke-width="2"></path>
 <path d="M470,30 L470,300 M120,165 L820,165" fill="none" stroke="#c084fc" stroke-dasharray="4 6" stroke-opacity="0.5" stroke-width="1.5"></path>
@@ -651,9 +652,9 @@
 <text fill="#7dd3fc" font-size="14" font-weight="700" text-anchor="end" x="806" y="290">Quick wins</text>
 <circle cx="300" cy="115" fill="#a855f7" fill-opacity="0.5" r="24" stroke="#c084fc" stroke-width="2"></circle>
 <text fill="#f3e8ff" font-size="12" text-anchor="middle" x="300" y="155">demand forecasting</text>
-<circle cx="650" cy="100" fill="#38bdf8" fill-opacity="0.5" filter="url(#m38-glow)" r="18" stroke="#7dd3fc" stroke-width="2"></circle>
+<circle cx="650" cy="100" fill="#697B93" fill-opacity="0.5" filter="url(#m38-glow)" r="18" stroke="#7dd3fc" stroke-width="2"></circle>
 <text fill="#e0f2fe" font-size="12" text-anchor="middle" x="650" y="135">ticket triage</text>
-<circle cx="640" cy="215" fill="#38bdf8" fill-opacity="0.4" r="11" stroke="#7dd3fc" stroke-width="2"></circle>
+<circle cx="640" cy="215" fill="#697B93" fill-opacity="0.4" r="11" stroke="#7dd3fc" stroke-width="2"></circle>
 <text fill="#e0f2fe" font-size="12" text-anchor="middle" x="640" y="244">meeting summaries</text>
 <circle cx="290" cy="220" fill="#737373" fill-opacity="0.4" r="15" stroke="#a3a3a3" stroke-width="2"></circle>
 <text fill="#d4d4d4" font-size="12" text-anchor="middle" x="290" y="252">generic website chatbot</text>
@@ -803,15 +804,15 @@ Baseline: &lt;current metrics, with date and source&gt;
 <figure class="svg-frame rounded-2xl border border-purple-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
 <svg aria-label="A horizontal spectrum with five positions: buy SaaS, configure a platform, build on an API, fine-tune an open model, and train from scratch. From left to right, control, cost, and the team required increase; speed decreases." class="w-full h-auto" role="img" viewbox="0 0 900 250">
 <defs>
-<lineargradient id="m38-spec" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#38bdf8"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
+<lineargradient id="m38-spec" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#697B93"></stop><stop offset="1" stop-color="#a855f7"></stop></lineargradient>
 </defs>
 <rect fill="url(#m38-grid)" height="250" width="900"></rect>
 <g font-family="Inter,sans-serif">
 <text fill="#7dd3fc" font-size="12" x="40" y="40">faster, less control</text>
 <text fill="#d8b4fe" font-size="12" text-anchor="end" x="860" y="40">more control, more cost and staff</text>
 <rect fill="url(#m38-spec)" filter="url(#m38-glow)" height="6" rx="3" width="800" x="50" y="137"></rect>
-<circle cx="110" cy="140" fill="#0e1b26" r="11" stroke="#38bdf8" stroke-width="3"></circle>
-<circle cx="280" cy="140" fill="#0e1b26" r="11" stroke="#38bdf8" stroke-width="3"></circle>
+<circle cx="110" cy="140" fill="#0e1b26" r="11" stroke="#697B93" stroke-width="3"></circle>
+<circle cx="280" cy="140" fill="#0e1b26" r="11" stroke="#697B93" stroke-width="3"></circle>
 <circle cx="450" cy="140" fill="#1a1030" r="13" stroke="#e0f2fe" stroke-width="3"></circle>
 <circle cx="620" cy="140" fill="#1a1030" r="11" stroke="#c084fc" stroke-width="3"></circle>
 <circle cx="790" cy="140" fill="#1a1030" r="11" stroke="#a855f7" stroke-width="3"></circle>
@@ -985,8 +986,8 @@ Date: &lt;yyyy-mm-dd&gt;    Status: proposed | accepted | superseded by ADR-&lt;
 <rect fill="#1a1030" height="56" rx="10" stroke="#c084fc" stroke-width="2" width="160" x="20" y="190"></rect>
 <rect fill="#1a1030" height="56" rx="10" stroke="#c084fc" stroke-width="2" width="160" x="196" y="150"></rect>
 <rect fill="#1a1030" height="56" rx="10" stroke="#c084fc" stroke-width="2" width="160" x="372" y="110"></rect>
-<rect fill="#0e1b26" height="56" rx="10" stroke="#38bdf8" stroke-width="2" width="160" x="548" y="70"></rect>
-<rect fill="#0e1b26" filter="url(#m38-glow)" height="56" rx="10" stroke="#38bdf8" stroke-width="2.5" width="160" x="724" y="30"></rect>
+<rect fill="#0e1b26" height="56" rx="10" stroke="#697B93" stroke-width="2" width="160" x="548" y="70"></rect>
+<rect fill="#0e1b26" filter="url(#m38-glow)" height="56" rx="10" stroke="#697B93" stroke-width="2.5" width="160" x="724" y="30"></rect>
 <text fill="#f3e8ff" font-size="14" font-weight="700" x="34" y="213">A · Awareness</text>
 <text fill="#d8b4fe" font-size="12" x="34" y="232">why change</text>
 <text fill="#f3e8ff" font-size="14" font-weight="700" x="210" y="173">D · Desire</text>

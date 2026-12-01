@@ -2,6 +2,7 @@
 
 <html class="dark" lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="ftd-v2-es" name="ARCKHÉ-course"/>
@@ -268,30 +269,30 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#0c0c10', 800: '#16161e', 700: '#1e1e28', 600: '#272730', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
     body { font-family: 'Inter', sans-serif; }
     h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0c0c10; }
-    .dark .text-neutral-100 { color: #e9e9ee; }
+    .dark body { background-color: #0a0a14; }
+    .dark .text-neutral-100 { color: #e8e6e0; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
     pre { white-space: pre-wrap; word-break: break-word; }
     pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f6f7f9; }
+    html:not(.dark) body { background-color: #0a0a14; }
     html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
     html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #f6f7f9; }
-    html:not(.dark) .bg-dark-700 { background-color: #eceef2; }
+    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
+    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
     html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
     html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
     html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
     html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #eceef2; }
+    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
     html:not(.dark) .text-neutral-100 { color: #1a1a22; }
     html:not(.dark) .text-neutral-200 { color: #26262f; }
     html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
@@ -301,7 +302,7 @@
     html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
     html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
     html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e9e9ee; }
+    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
 
     /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
     html:not(.dark) .text-emerald-400 { color: #047857; }
@@ -340,15 +341,15 @@
 
     /* Light mode — Parte 3: gradientes + especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #854d0e; }
-    html:not(.dark) .text-yellow-400 { color: #854d0e; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
     html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #FEF9C3; }
-    html:not(.dark) .border-primary\/30 { border-color: #EAB308; }
+    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
+    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
     html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
     html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
     html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
@@ -365,7 +366,7 @@
     @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -395,7 +396,7 @@
 </a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
 <!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha1/modulo-1-5.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha1/modulo-1-5.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-1-5.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#1a1206;background:#FACC15">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
+<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha1/modulo-1-5.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha1/modulo-1-5.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-1-5.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span class="hidden md:inline">Mi recorrido</span>
 <span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
@@ -550,14 +551,14 @@
 <filter height="200%" id="m15-blur" width="200%" x="-50%" y="-50%"><fegaussianblur stddeviation="9"></fegaussianblur></filter>
 <pattern height="28" id="m15-grid" patternunits="userSpaceOnUse" width="28"><circle cx="1.2" cy="1.2" fill="#10b981" opacity="0.13" r="1.2"></circle></pattern>
 <marker id="m15-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#34d399"></path></marker>
-<marker id="m15-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"></path></marker>
+<marker id="m15-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
 <style>@keyframes m15dash{to{stroke-dashoffset:-24}} .m15-flow{stroke-dasharray:6 6;animation:m15dash 1.6s linear infinite}</style>
 </defs>
 <rect fill="url(#m15-grid)" height="270" width="900"></rect>
 <g font-family="Inter,sans-serif">
-<rect fill="#0e1b26" height="34" rx="10" stroke="#38bdf8" stroke-width="2" width="840" x="30" y="12"></rect>
+<rect fill="#0e1b26" height="34" rx="10" stroke="#697B93" stroke-width="2" width="840" x="30" y="12"></rect>
 <text fill="#e0f2fe" font-size="14" text-anchor="middle" x="450" y="34">prompt: «montañas al atardecer, estilo de póster, colores cálidos»</text>
-<path d="M110,46 L110,64 M330,46 L330,64 M550,46 L550,64 M770,46 L770,64" stroke="#38bdf8" stroke-dasharray="3 4" stroke-opacity="0.6" stroke-width="1.5"></path>
+<path d="M110,46 L110,64 M330,46 L330,64 M550,46 L550,64 M770,46 L770,64" stroke="#697B93" stroke-dasharray="3 4" stroke-opacity="0.6" stroke-width="1.5"></path>
 <!-- quadro 1: ruído -->
 <rect fill="#0b1410" height="140" rx="10" stroke="#34d399" stroke-width="2" width="160" x="30" y="66"></rect>
 <g fill="#a7f3d0" fill-opacity="0.55">
@@ -565,30 +566,30 @@
 <rect height="6" width="6" x="52" y="122"></rect><rect height="6" width="6" x="84" y="140"></rect><rect height="6" width="6" x="114" y="128"></rect><rect height="6" width="6" x="146" y="150"></rect><rect height="6" width="6" x="172" y="126"></rect>
 <rect height="6" width="6" x="40" y="168"></rect><rect height="6" width="6" x="72" y="184"></rect><rect height="6" width="6" x="104" y="170"></rect><rect height="6" width="6" x="136" y="188"></rect><rect height="6" width="6" x="166" y="176"></rect>
 </g>
-<g fill="#38bdf8" fill-opacity="0.5">
+<g fill="#697B93" fill-opacity="0.5">
 <rect height="5" width="5" x="60" y="108"></rect><rect height="5" width="5" x="132" y="82"></rect><rect height="5" width="5" x="94" y="158"></rect><rect height="5" width="5" x="154" y="114"></rect><rect height="5" width="5" x="48" y="146"></rect><rect height="5" width="5" x="120" y="192"></rect>
 </g>
 <path class="m15-flow" d="M194,136 L244,136" fill="none" marker-end="url(#m15-ah)" stroke="#34d399" stroke-width="2.5"></path>
 <!-- quadro 2: manchas -->
 <rect fill="#0b1410" height="140" rx="10" stroke="#34d399" stroke-width="2" width="160" x="250" y="66"></rect>
 <g filter="url(#m15-blur)">
-<circle cx="360" cy="110" fill="#fbbf24" fill-opacity="0.5" r="22"></circle>
+<circle cx="360" cy="110" fill="#AA85B1" fill-opacity="0.5" r="22"></circle>
 <ellipse cx="310" cy="170" fill="#34d399" fill-opacity="0.45" rx="50" ry="22"></ellipse>
-<ellipse cx="370" cy="175" fill="#38bdf8" fill-opacity="0.4" rx="34" ry="18"></ellipse>
+<ellipse cx="370" cy="175" fill="#697B93" fill-opacity="0.4" rx="34" ry="18"></ellipse>
 </g>
 <path class="m15-flow" d="M414,136 L464,136" fill="none" marker-end="url(#m15-ah)" stroke="#34d399" stroke-width="2.5"></path>
 <!-- quadro 3: formas -->
-<rect fill="#0b1410" height="140" rx="10" stroke="#38bdf8" stroke-width="2" width="160" x="470" y="66"></rect>
-<circle cx="582" cy="108" fill="#fbbf24" fill-opacity="0.55" r="18"></circle>
+<rect fill="#0b1410" height="140" rx="10" stroke="#697B93" stroke-width="2" width="160" x="470" y="66"></rect>
+<circle cx="582" cy="108" fill="#AA85B1" fill-opacity="0.55" r="18"></circle>
 <polygon fill="#34d399" fill-opacity="0.45" points="480,196 530,130 570,176 600,146 622,196"></polygon>
 <g fill="#a7f3d0" fill-opacity="0.35"><rect height="4" width="4" x="490" y="90"></rect><rect height="4" width="4" x="540" y="100"></rect><rect height="4" width="4" x="610" y="170"></rect><rect height="4" width="4" x="500" y="150"></rect></g>
-<path class="m15-flow" d="M634,136 L684,136" fill="none" marker-end="url(#m15-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path class="m15-flow" d="M634,136 L684,136" fill="none" marker-end="url(#m15-ahc)" stroke="#697B93" stroke-width="2.5"></path>
 <!-- quadro 4: imagem -->
-<rect fill="#1a1020" filter="url(#m15-glow)" height="140" rx="10" stroke="#38bdf8" stroke-width="2.5" width="160" x="690" y="66"></rect>
-<circle cx="800" cy="110" fill="#fbbf24" r="18"></circle>
+<rect fill="#1a1020" filter="url(#m15-glow)" height="140" rx="10" stroke="#697B93" stroke-width="2.5" width="160" x="690" y="66"></rect>
+<circle cx="800" cy="110" fill="#AA85B1" r="18"></circle>
 <polygon fill="#10b981" points="700,196 748,124 786,172 816,140 842,196"></polygon>
 <polygon fill="#ecfdf5" fill-opacity="0.85" points="740,136 748,124 756,136"></polygon>
-<line stroke="#38bdf8" stroke-width="2" x1="700" x2="842" y1="196" y2="196"></line>
+<line stroke="#697B93" stroke-width="2" x1="700" x2="842" y1="196" y2="196"></line>
 <text fill="#a7f3d0" font-size="13" font-weight="700" text-anchor="middle" x="110" y="230">1 · solo ruido</text>
 <text fill="#a7f3d0" font-size="13" font-weight="700" text-anchor="middle" x="330" y="230">2 · manchas de color</text>
 <text fill="#bae6fd" font-size="13" font-weight="700" text-anchor="middle" x="550" y="230">3 · aparecen las formas</text>
@@ -655,7 +656,7 @@
 <svg aria-label="Seis capas apiladas de un prompt visual, cada una con un ejemplo: tema, escenario, estilo y medio, luz, composición, formato y límites. La flecha lateral indica que las primeras capas son las más importantes." class="w-full h-auto" role="img" viewbox="0 0 900 350">
 <rect fill="url(#m15-grid)" height="350" width="900"></rect>
 <g font-family="Inter,sans-serif">
-<path d="M40,22 L40,316" fill="none" marker-end="url(#m15-ahc)" stroke="#38bdf8" stroke-width="2"></path>
+<path d="M40,22 L40,316" fill="none" marker-end="url(#m15-ahc)" stroke="#697B93" stroke-width="2"></path>
 <text fill="#7dd3fc" font-size="12" text-anchor="middle" transform="rotate(-90 26 170)" x="26" y="170">de lo esencial al acabado</text>
 <rect fill="#0f1f18" height="38" rx="8" stroke="#34d399" stroke-width="2" width="190" x="62" y="16"></rect><text fill="#ecfdf5" font-size="14" font-weight="700" x="76" y="40">1 · Tema</text>
 <text fill="#d1fae5" font-size="13" x="272" y="40">una ceramista de 60 años moldeando un cuenco de barro</text>
@@ -663,11 +664,11 @@
 <text fill="#d1fae5" font-size="13" x="272" y="90">taller pequeño, estantes de madera con piezas secándose</text>
 <rect fill="#0f1f18" height="38" rx="8" stroke="#34d399" stroke-width="2" width="190" x="62" y="116"></rect><text fill="#ecfdf5" font-size="14" font-weight="700" x="76" y="140">3 · Estilo y medio</text>
 <text fill="#d1fae5" font-size="13" x="272" y="140">fotografía documental, colores naturales, grano ligero</text>
-<rect fill="#0e1b26" height="38" rx="8" stroke="#38bdf8" stroke-width="2" width="190" x="62" y="166"></rect><text fill="#e0f2fe" font-size="14" font-weight="700" x="76" y="190">4 · Luz</text>
+<rect fill="#0e1b26" height="38" rx="8" stroke="#697B93" stroke-width="2" width="190" x="62" y="166"></rect><text fill="#e0f2fe" font-size="14" font-weight="700" x="76" y="190">4 · Luz</text>
 <text fill="#e0f2fe" font-size="13" x="272" y="190">luz suave de la mañana entrando por una ventana a la izquierda</text>
-<rect fill="#0e1b26" height="38" rx="8" stroke="#38bdf8" stroke-width="2" width="190" x="62" y="216"></rect><text fill="#e0f2fe" font-size="14" font-weight="700" x="76" y="240">5 · Composición</text>
+<rect fill="#0e1b26" height="38" rx="8" stroke="#697B93" stroke-width="2" width="190" x="62" y="216"></rect><text fill="#e0f2fe" font-size="14" font-weight="700" x="76" y="240">5 · Composición</text>
 <text fill="#e0f2fe" font-size="13" x="272" y="240">plano medio, cámara a la altura de las manos, fondo desenfocado</text>
-<rect fill="#0e1b26" height="38" rx="8" stroke="#38bdf8" stroke-width="2.5" width="190" x="62" y="266"></rect><text fill="#e0f2fe" font-size="14" font-weight="700" x="76" y="290">6 · Formato y límites</text>
+<rect fill="#0e1b26" height="38" rx="8" stroke="#697B93" stroke-width="2.5" width="190" x="62" y="266"></rect><text fill="#e0f2fe" font-size="14" font-weight="700" x="76" y="290">6 · Formato y límites</text>
 <text fill="#e0f2fe" font-size="13" x="272" y="290">proporción 4:5, sin texto, sin logotipos, sin marca de agua</text>
 <text fill="#a7f3d0" font-size="12" x="272" y="334">Consejo: escribe con frases simples; las comas separan bien las capas</text>
 </g>
@@ -798,18 +799,18 @@ Mi idea, tal como se me ocurrió: &lt;descríbela en una o dos frases&gt;
 <g font-family="Inter,sans-serif">
 <path class="m15-flow" d="M492,52 Q620,60 650,122" fill="none" marker-end="url(#m15-ah)" stroke="#34d399" stroke-width="2"></path>
 <path class="m15-flow" d="M650,178 Q620,248 494,252" fill="none" marker-end="url(#m15-ah)" stroke="#34d399" stroke-width="2"></path>
-<path class="m15-flow" d="M306,252 Q180,248 150,178" fill="none" marker-end="url(#m15-ahc)" stroke="#38bdf8" stroke-width="2"></path>
-<path class="m15-flow" d="M150,122 Q180,60 306,52" fill="none" marker-end="url(#m15-ahc)" stroke="#38bdf8" stroke-width="2"></path>
+<path class="m15-flow" d="M306,252 Q180,248 150,178" fill="none" marker-end="url(#m15-ahc)" stroke="#697B93" stroke-width="2"></path>
+<path class="m15-flow" d="M150,122 Q180,60 306,52" fill="none" marker-end="url(#m15-ahc)" stroke="#697B93" stroke-width="2"></path>
 <rect fill="#0f1f18" height="50" rx="10" stroke="#34d399" stroke-width="2" width="180" x="310" y="26"></rect>
 <text fill="#ecfdf5" font-size="14" font-weight="700" text-anchor="middle" x="400" y="48">1 · Generar variaciones</text>
 <text fill="#a7f3d0" font-size="11" text-anchor="middle" x="400" y="65">4 opciones del mismo pedido</text>
 <rect fill="#0f1f18" height="50" rx="10" stroke="#34d399" stroke-width="2" width="180" x="560" y="125"></rect>
 <text fill="#ecfdf5" font-size="14" font-weight="700" text-anchor="middle" x="650" y="147">2 · Elegir</text>
 <text fill="#a7f3d0" font-size="11" text-anchor="middle" x="650" y="164">la más cercana a la idea</text>
-<rect fill="#0e1b26" height="50" rx="10" stroke="#38bdf8" stroke-width="2" width="180" x="310" y="226"></rect>
+<rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="2" width="180" x="310" y="226"></rect>
 <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="400" y="248">3 · Editar la región</text>
 <text fill="#bae6fd" font-size="11" text-anchor="middle" x="400" y="265">solo lo que está mal</text>
-<rect fill="#0e1b26" height="50" rx="10" stroke="#38bdf8" stroke-width="2" width="180" x="60" y="125"></rect>
+<rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="2" width="180" x="60" y="125"></rect>
 <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="150" y="147">4 · Ampliar</text>
 <text fill="#bae6fd" font-size="11" text-anchor="middle" x="150" y="164">resolución para publicar</text>
 <circle cx="400" cy="150" fill="#0b1410" filter="url(#m15-glow)" r="62" stroke="#34d399" stroke-width="2.5"></circle>
@@ -897,13 +898,13 @@ Mi idea, tal como se me ocurrió: &lt;descríbela en una o dos frases&gt;
 <text fill="#ecfdf5" font-size="15" font-weight="700" text-anchor="middle" x="340" y="80">2 · Cuadro clave</text>
 <text fill="#a7f3d0" font-size="12" text-anchor="middle" x="340" y="102">una imagen inicial</text>
 <text fill="#a7f3d0" font-size="12" text-anchor="middle" x="340" y="118">por escena</text>
-<path class="m15-flow" d="M432,91 L474,91" fill="none" marker-end="url(#m15-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<rect fill="#0e1b26" height="90" rx="12" stroke="#38bdf8" stroke-width="2" width="180" x="480" y="46"></rect>
+<path class="m15-flow" d="M432,91 L474,91" fill="none" marker-end="url(#m15-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<rect fill="#0e1b26" height="90" rx="12" stroke="#697B93" stroke-width="2" width="180" x="480" y="46"></rect>
 <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="570" y="80">3 · Clip</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="570" y="102">la imagen cobra movimiento</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="570" y="118">y movimiento de cámara</text>
-<path class="m15-flow" d="M662,91 L704,91" fill="none" marker-end="url(#m15-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<rect fill="#0e1b26" height="90" rx="12" stroke="#38bdf8" stroke-width="2.5" width="180" x="710" y="46"></rect>
+<path class="m15-flow" d="M662,91 L704,91" fill="none" marker-end="url(#m15-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<rect fill="#0e1b26" height="90" rx="12" stroke="#697B93" stroke-width="2.5" width="180" x="710" y="46"></rect>
 <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="800" y="80">4 · Montaje</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="800" y="102">narración, banda sonora</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="800" y="118">y subtítulos</text>

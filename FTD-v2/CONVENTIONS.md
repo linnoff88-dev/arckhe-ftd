@@ -33,7 +33,7 @@ Dica/destaque: `primary` (`bg-primary/10 border-primary/30 text-primary`). **Nun
 7. **≥3 SVG** inline `role="img"` com `aria-label` descritivo (≥30 caracteres), cada um dentro de
    `<figure class="svg-frame rounded-2xl border border-COR-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">` com
    `<figcaption>` começando por `<strong class="text-COR-400">Como ler:</strong>` que ENSINA o que olhar.
-   Estilo futurista: fundo de grade de pontos, cor da trilha + ciano `#38bdf8`, glow, Inter. Textos do SVG em
+   Estilo futurista: fundo de grade de pontos, cor da trilha + ciano `#697B93`, glow, Inter. Textos do SVG em
    cores claras (o quadro fica escuro também no tema claro). Animaçêo só com CSS dentro de `<style>` no `<defs>`
    (o build já desliga com `prefers-reduced-motion`). **Todo `id` dentro de SVG começa com `mXY`**
    (ex.: `m25-glow`, `m25-grid`). Rótulos de texto do SVG nêo podem se sobrepor a linhas nem sair do viewBox.

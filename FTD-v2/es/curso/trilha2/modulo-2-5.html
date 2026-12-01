@@ -2,6 +2,7 @@
 
 <html class="dark" lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="ftd-v2-es" name="ARCKHÉ-course"/>
@@ -268,30 +269,30 @@
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#FACC15', dark: { 900: '#0c0c10', 800: '#16161e', 700: '#1e1e28', 600: '#272730', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
+    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
   </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
     body { font-family: 'Inter', sans-serif; }
     h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0c0c10; }
-    .dark .text-neutral-100 { color: #e9e9ee; }
+    .dark body { background-color: #0a0a14; }
+    .dark .text-neutral-100 { color: #e8e6e0; }
     .topic-explanation { display: none; }
     .topic-explanation.active { display: block; }
     pre { white-space: pre-wrap; word-break: break-word; }
     pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
     /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #f6f7f9; }
+    html:not(.dark) body { background-color: #0a0a14; }
     html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
     html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #f6f7f9; }
-    html:not(.dark) .bg-dark-700 { background-color: #eceef2; }
+    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
+    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
     html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
     html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
     html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
     html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #eceef2; }
+    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
     html:not(.dark) .text-neutral-100 { color: #1a1a22; }
     html:not(.dark) .text-neutral-200 { color: #26262f; }
     html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
@@ -301,7 +302,7 @@
     html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
     html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
     html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e9e9ee; }
+    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
 
     /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
     html:not(.dark) .text-emerald-400 { color: #047857; }
@@ -340,15 +341,15 @@
 
     /* Light mode — Parte 3: gradientes + especiais */
     html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #854d0e; }
-    html:not(.dark) .text-yellow-400 { color: #854d0e; }
+    html:not(.dark) .text-primary { color: #6C67BD; }
+    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
     html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #FEF9C3; }
-    html:not(.dark) .border-primary\/30 { border-color: #EAB308; }
+    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
+    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
     html:not(.dark) .text-red-400 { color: #b91c1c; }
     html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
     html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #0369a1; }
+    html:not(.dark) .text-sky-400 { color: #697B93; }
     html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
     html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
     html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
@@ -365,7 +366,7 @@
     @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
   </style>
 <link href="../../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/ rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body class="bg-dark-900 text-neutral-100 min-h-screen">
 <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
@@ -395,7 +396,7 @@
 </a>
 <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
 <!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha2/modulo-2-5.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../../../en/curso/trilha2/modulo-2-5.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="modulo-2-5.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#1a1206;background:#FACC15">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
+<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../../../curso/trilha2/modulo-2-5.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../../../en/curso/trilha2/modulo-2-5.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="modulo-2-5.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
 <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
 <span class="hidden md:inline">Mi recorrido</span>
 <span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
@@ -546,7 +547,7 @@
 <filter height="160%" id="m25-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="2"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
 <pattern height="28" id="m25-grid" patternunits="userSpaceOnUse" width="28"><circle cx="1.2" cy="1.2" fill="#3b82f6" opacity="0.14" r="1.2"></circle></pattern>
 <marker id="m25-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker>
-<marker id="m25-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#38bdf8"></path></marker>
+<marker id="m25-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
 <style>@keyframes m25dash{to{stroke-dashoffset:-24}} .m25-flow{stroke-dasharray:6 6;animation:m25dash 1.6s linear infinite}</style>
 </defs>
 <rect fill="url(#m25-grid)" height="340" width="860"></rect>
@@ -554,18 +555,18 @@
 <rect fill="#0d1729" filter="url(#m25-glow)" height="64" rx="12" stroke="#60a5fa" stroke-width="2.5" width="200" x="230" y="20"></rect>
 <text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="330" y="47">1 · El modelo decide</text>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="330" y="67">¿herramienta o respuesta?</text>
-<rect fill="#0e1b26" height="64" rx="12" stroke="#38bdf8" stroke-width="2.5" width="200" x="500" y="138"></rect>
+<rect fill="#0e1b26" height="64" rx="12" stroke="#697B93" stroke-width="2.5" width="200" x="500" y="138"></rect>
 <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="600" y="165">2 · El código ejecuta</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="600" y="185">ejecuta la función solicitada</text>
-<rect fill="#0e1b26" height="64" rx="12" stroke="#38bdf8" stroke-width="2.5" width="200" x="230" y="256"></rect>
+<rect fill="#0e1b26" height="64" rx="12" stroke="#697B93" stroke-width="2.5" width="200" x="230" y="256"></rect>
 <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="330" y="283">3 · Observación</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="330" y="303">resultado → mensaje</text>
 <rect fill="#0d1729" height="64" rx="12" stroke="#60a5fa" stroke-width="2.5" width="200" x="20" y="138"></rect>
 <text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="120" y="165">4 · Historial</text>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="120" y="185">la conversación crece</text>
 <path class="m25-flow" d="M432,60 C520,70 590,95 598,134" fill="none" marker-end="url(#m25-ah)" stroke="#60a5fa" stroke-width="2.5"></path>
-<path class="m25-flow" d="M598,204 C590,250 520,282 434,286" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
-<path class="m25-flow" d="M228,288 C150,280 122,250 120,206" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path class="m25-flow" d="M598,204 C590,250 520,282 434,286" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.5"></path>
+<path class="m25-flow" d="M228,288 C150,280 122,250 120,206" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.5"></path>
 <path class="m25-flow" d="M120,136 C122,90 150,62 226,54" fill="none" marker-end="url(#m25-ah)" stroke="#60a5fa" stroke-width="2.5"></path>
 <rect fill="#0d1729" height="64" rx="12" stroke="#93c5fd" stroke-dasharray="5 4" stroke-width="2" width="190" x="650" y="20"></rect>
 <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="745" y="47">Salida del ciclo</text>
@@ -636,12 +637,12 @@
 <rect fill="url(#m25-grid)" height="360" width="860"></rect>
 <g font-family="Inter,sans-serif">
 <rect fill="#0d1729" height="40" rx="10" stroke="#60a5fa" stroke-width="2" width="170" x="45" y="16"></rect><text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="130" y="41">Tu código</text>
-<rect fill="#0e1b26" height="40" rx="10" stroke="#38bdf8" stroke-width="2" width="170" x="345" y="16"></rect><text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="430" y="41">Modelo</text>
+<rect fill="#0e1b26" height="40" rx="10" stroke="#697B93" stroke-width="2" width="170" x="345" y="16"></rect><text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="430" y="41">Modelo</text>
 <rect fill="#111827" height="40" rx="10" stroke="#94a3b8" stroke-width="2" width="170" x="645" y="16"></rect><text fill="#e2e8f0" font-size="14" font-weight="700" text-anchor="middle" x="730" y="41">Herramienta</text>
 <path d="M130,58 L130,345 M430,58 L430,345 M730,58 L730,345" fill="none" stroke="#475569" stroke-dasharray="3 5" stroke-width="1.5"></path>
 <path d="M132,95 L424,95" fill="none" marker-end="url(#m25-ah)" stroke="#60a5fa" stroke-width="2.2"></path>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="280" y="86">messages + tools (JSON Schema)</text>
-<path d="M428,140 L136,140" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.2"></path>
+<path d="M428,140 L136,140" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.2"></path>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="280" y="131">tool_calls: calcular({"expressao": "..."})</text>
 <path d="M132,185 L724,185" fill="none" marker-end="url(#m25-ah)" stroke="#94a3b8" stroke-width="2.2"></path>
 <text fill="#e2e8f0" font-size="12" text-anchor="middle" x="580" y="176">ejecuta la función de verdad</text>
@@ -649,7 +650,7 @@
 <text fill="#e2e8f0" font-size="12" text-anchor="middle" x="580" y="216">resultado: "1350.0"</text>
 <path d="M132,270 L424,270" fill="none" marker-end="url(#m25-ah)" stroke="#60a5fa" stroke-width="2.2"></path>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="280" y="261">role: "tool" + tool_call_id</text>
-<path d="M428,315 L136,315" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.2"></path>
+<path d="M428,315 L136,315" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.2"></path>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="280" y="306">respuesta final en texto</text>
 </g>
 </svg>
@@ -840,15 +841,15 @@ if __name__ == "__main__":
 <rect fill="#0b1220" height="60" rx="10" stroke="#93c5fd" stroke-width="1.8" width="190" x="40" y="210"></rect>
 <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="135" y="236">cliente MCP</text>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="135" y="255">conexión 2</text>
-<path class="m25-flow" d="M232,130 L384,130" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path class="m25-flow" d="M232,130 L384,130" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.5"></path>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="308" y="120">stdio (local)</text>
-<path class="m25-flow" d="M232,240 L384,240" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.5"></path>
+<path class="m25-flow" d="M232,240 L384,240" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.5"></path>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="308" y="230">HTTP (remoto)</text>
-<rect fill="#0e1b26" height="80" rx="12" stroke="#38bdf8" stroke-width="2.5" width="200" x="390" y="90"></rect>
+<rect fill="#0e1b26" height="80" rx="12" stroke="#697B93" stroke-width="2.5" width="200" x="390" y="90"></rect>
 <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="490" y="116">servidor «notas»</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="490" y="136">tools · resources</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="490" y="154">prompts</text>
-<rect fill="#0e1b26" height="80" rx="12" stroke="#38bdf8" stroke-width="2.5" width="200" x="390" y="200"></rect>
+<rect fill="#0e1b26" height="80" rx="12" stroke="#697B93" stroke-width="2.5" width="200" x="390" y="200"></rect>
 <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="490" y="226">servidor «crm»</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="490" y="246">tools · resources</text>
 <text fill="#bae6fd" font-size="12" text-anchor="middle" x="490" y="264">prompts</text>
@@ -959,16 +960,16 @@ if __name__ == "__main__":
 <rect fill="#0d1729" filter="url(#m25-glow)" height="80" rx="14" stroke="#60a5fa" stroke-width="2.5" width="170" x="200" y="125"></rect>
 <text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="285" y="158">Orquestador</text>
 <text fill="#bfdbfe" font-size="12" text-anchor="middle" x="285" y="178">divide y reúne</text>
-<path class="m25-flow" d="M372,145 C410,100 420,60 446,58" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.2"></path>
-<path class="m25-flow" d="M372,165 L446,165" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.2"></path>
-<path class="m25-flow" d="M372,185 C410,230 420,270 446,272" fill="none" marker-end="url(#m25-ahc)" stroke="#38bdf8" stroke-width="2.2"></path>
-<rect fill="#0e1b26" height="50" rx="10" stroke="#38bdf8" stroke-width="2" width="170" x="450" y="33"></rect>
+<path class="m25-flow" d="M372,145 C410,100 420,60 446,58" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.2"></path>
+<path class="m25-flow" d="M372,165 L446,165" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.2"></path>
+<path class="m25-flow" d="M372,185 C410,230 420,270 446,272" fill="none" marker-end="url(#m25-ahc)" stroke="#697B93" stroke-width="2.2"></path>
+<rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="2" width="170" x="450" y="33"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle" x="535" y="55">subagente A</text>
 <text fill="#bae6fd" font-size="11" text-anchor="middle" x="535" y="72">investigación</text>
-<rect fill="#0e1b26" height="50" rx="10" stroke="#38bdf8" stroke-width="2" width="170" x="450" y="140"></rect>
+<rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="2" width="170" x="450" y="140"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle" x="535" y="162">subagente B</text>
 <text fill="#bae6fd" font-size="11" text-anchor="middle" x="535" y="179">código</text>
-<rect fill="#0e1b26" height="50" rx="10" stroke="#38bdf8" stroke-width="2" width="170" x="450" y="247"></rect>
+<rect fill="#0e1b26" height="50" rx="10" stroke="#697B93" stroke-width="2" width="170" x="450" y="247"></rect>
 <text fill="#e0f2fe" font-size="13" font-weight="700" text-anchor="middle" x="535" y="269">subagente C</text>
 <text fill="#bae6fd" font-size="11" text-anchor="middle" x="535" y="286">pruebas</text>
 <path d="M622,58 C660,60 670,120 686,150" fill="none" marker-end="url(#m25-ah)" stroke="#60a5fa" stroke-opacity="0.8" stroke-width="2"></path>

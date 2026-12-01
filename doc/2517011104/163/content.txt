@@ -13,7 +13,7 @@ MENSAGEM 1
 Autor: ARCKHÉ
 Data: 2025-11-04T10:27:10+00:00
 Texto:
-https://linnoff88-dev.github.io/
+https://linnoff88-dev.github.io/arckhe-ftd/
 Midia: MessageMediaWebPage
 
 ------------------------------

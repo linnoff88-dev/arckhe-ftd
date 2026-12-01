@@ -5,6 +5,6 @@ Nêo é estado da tarefa (isso vai em state/plan/progress). Preencha cedo — o 
 
 Formato: `- AAAA-MM-DD HH:MM · fato|aprendizado|glossário|armadilha · texto`
 
-- 16/10: oscoach (12/10) é o precedente v2 trilíngue; ainda usa paleta antiga #111827 — aqui usamos V2 #0c0c10 + Sora.
+- 16/10: oscoach (12/10) é o precedente v2 trilíngue; ainda usa paleta antiga #111827 — aqui usamos V2 #0a0a14 + Sora.
 - learn.js nêo tem i18n: EN/ES usam cópia traduzida em <lang>/assets/learn.js (traduz-js-codex.py repõe o src).
 - render-locales põe ARCKHÉ-course ftd-v2-<lang> (progresso separado por idioma).

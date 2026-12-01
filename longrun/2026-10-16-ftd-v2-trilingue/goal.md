@@ -1,9 +1,9 @@
 # Goal — FTD refeito no formato v2, PT/EN/ES
 
-Pedido (16/10/2026): "refaça este curso em 3 línguas e formato v2 https://linnoff88-dev.github.io/
+Pedido (16/10/2026): "refaça este curso em 3 línguas e formato v2 https://linnoff88-dev.github.io/arckhe-ftd/
 
 ## Escopo
-- Novo curso em `~/projetos/arckhe-ftd/FTD-v2/` (FTD-Base fica intacto). URL: https://linnoff88-dev.github.io/
+- Novo curso em `~/projetos/arckhe-ftd/FTD-v2/` (FTD-Base fica intacto). URL: https://linnoff88-dev.github.io/arckhe-ftd/
 - 3 trilhas (Iniciante=emerald, Técnico=blue, Masterclass=purple) × 9 módulos = 27 módulos, mesmos títulos do original.
 - courseId `ftd-v2`. PT na raiz de FTD-v2, EN em `FTD-v2/en/`, ES em `FTD-v2/es/`.
 - Traduçêo só por `codex exec -m gpt-6-luna` (assinatura). Nenhuma API.
