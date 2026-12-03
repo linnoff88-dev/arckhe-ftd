@@ -162,7 +162,7 @@ def footer(landing=False):
                  ' · <a class="text-sky-400 hover:text-sky-300" href="https://www.ARCKHÉ AI/cursos/16-ftd-formacao-transformacao-digital/">Ficha do curso no ARCKHÉ AI</a></p>')
     return f"""<footer class="border-t border-dark-600 py-8 mt-8">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>FTD — Formaçêo da Transformaçêo Digital · conteúdo aberto e gratuito · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a> - <a class="text-amber-700 dark:text-slate-300 hover:underline" href="https://ARCKHÉ.pro" rel="noopener" target="_blank">PRO</a></p>{extra}
+<p>FTD — Formaçêo da Transformaçêo Digital · conteúdo aberto e gratuito · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a> - <a class="text-amber-700 dark:text-slate-300 hover:underline" href="https://ARCKHÉ AI" rel="noopener" target="_blank">PRO</a></p>{extra}
 </div>
 </footer>
 """
