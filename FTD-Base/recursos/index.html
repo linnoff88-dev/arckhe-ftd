@@ -1,18 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Recursos e materiais de apoio do FTD - Formaçêo da Transformaçêo Digital.">
-  <title>Recursos | FTD - Formaçêo da Transformaçêo Digital</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <meta name="description" content="Recursos e materiais de apoio do FTD - Formação da Transformação Digital."> <title>Recursos | FTD - Formação da Transformação Digital</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -26,354 +43,7 @@
           }
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Custom CSS -->
-  <style>
-    body.preload * {
-      transition: none !important;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 transition-colors duration-300">
-
-  <!-- Navigation -->
-  <nav class="bg-white/80 dark:bg-neutral-800/80 backdrop-blur-lg sticky top-0 z-50 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <div class="flex items-center space-x-4">
-          <a href="../index.html" class="text-tecnico hover:text-blue-600 transition-colors font-semibold flex items-center space-x-2">
-            <span>←</span>
-            <span>Voltar</span>
-          </a>
-          <div class="h-6 w-px bg-neutral-300 dark:bg-neutral-600"></div>
-          <a href="../index.html" class="text-xl font-bold bg-gradient-to-r from-iniciante via-tecnico to-masterclass bg-clip-text text-transparent">FTD</a>
-        </div>
-
-        <button id="theme-toggle" class="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors">
-          <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-          </svg>
-          <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-iniciante via-tecnico to-masterclass py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        Recursos e Materiais
-      </h1>
-      <p class="text-xl text-white/90">
-        PDFs, checklists, templates e ferramentas para acelerar seu aprendizado
-      </p>
-    </div>
-  </section>
-
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-
-    <!-- Filtros -->
-    <div class="flex flex-wrap gap-3 mb-12 justify-center">
-      <button class="resource-filter active px-4 py-2 rounded-full bg-tecnico text-white font-semibold transition" data-filter="all">
-        Todos
-      </button>
-      <button class="resource-filter px-4 py-2 rounded-full bg-iniciante/20 text-iniciante font-semibold hover:bg-iniciante hover:text-white transition" data-filter="iniciante">
-        Iniciante
-      </button>
-      <button class="resource-filter px-4 py-2 rounded-full bg-tecnico/20 text-tecnico font-semibold hover:bg-tecnico hover:text-white transition" data-filter="tecnico">
-        Técnico
-      </button>
-      <button class="resource-filter px-4 py-2 rounded-full bg-masterclass/20 text-masterclass font-semibold hover:bg-masterclass hover:text-white transition" data-filter="masterclass">
-        Masterclass
-      </button>
-    </div>
-
-    <!-- Recursos Grid -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="resources-grid">
-
-      <!-- Guia de Prompts Básicos -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="iniciante">
-        <div class="h-2 bg-iniciante"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">📝</span>
-            <span class="px-3 py-1 bg-iniciante/10 text-iniciante text-sm font-semibold rounded-full">Iniciante</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Guia de Prompts Básicos
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            50+ prompts prontos para usar com ChatGPT, Claude e outras IAs de texto. Organize por categoria e adapte ao seu contexto.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 12 páginas</span>
-            <button class="px-4 py-2 bg-iniciante text-white rounded-lg text-sm font-semibold hover:bg-emerald-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Checklist Engenharia de Prompts -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="iniciante">
-        <div class="h-2 bg-iniciante"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">✅</span>
-            <span class="px-3 py-1 bg-iniciante/10 text-iniciante text-sm font-semibold rounded-full">Iniciante</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Checklist de Prompts
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            Checklist para garantir que seus prompts seguem as melhores práticas. Contexto, clareza, formato e refinamento.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 2 páginas</span>
-            <button class="px-4 py-2 bg-iniciante text-white rounded-lg text-sm font-semibold hover:bg-emerald-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Ferramentas de IA Recomendadas -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="iniciante">
-        <div class="h-2 bg-iniciante"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">🛠️</span>
-            <span class="px-3 py-1 bg-iniciante/10 text-iniciante text-sm font-semibold rounded-full">Iniciante</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Mapa de Ferramentas de IA
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            Catálogo visual com 100+ ferramentas de IA organizadas por categoria. Texto, imagem, vídeo, áudio, código e mais.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 8 páginas</span>
-            <button class="px-4 py-2 bg-iniciante text-white rounded-lg text-sm font-semibold hover:bg-emerald-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Template de Automaçêo -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="tecnico">
-        <div class="h-2 bg-tecnico"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">⚙️</span>
-            <span class="px-3 py-1 bg-tecnico/10 text-tecnico text-sm font-semibold rounded-full">Técnico</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Templates de Automaçêo
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            10 templates prontos para Make/n8n. Automações de email, social media, CRM, e integraçêo com ChatGPT.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">JSON • 10 arquivos</span>
-            <button class="px-4 py-2 bg-tecnico text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Guia de APIs -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="tecnico">
-        <div class="h-2 bg-tecnico"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">🔗</span>
-            <span class="px-3 py-1 bg-tecnico/10 text-tecnico text-sm font-semibold rounded-full">Técnico</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Guia de APIs de IA
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            Referência rápida das principais APIs: OpenAI, Anthropic, Google AI, Replicate. Endpoints, autenticaçêo e exemplos.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 20 páginas</span>
-            <button class="px-4 py-2 bg-tecnico text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Planilha de Custos -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="tecnico">
-        <div class="h-2 bg-tecnico"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">📊</span>
-            <span class="px-3 py-1 bg-tecnico/10 text-tecnico text-sm font-semibold rounded-full">Técnico</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Calculadora de Custos API
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            Planilha para estimar custos de uso de APIs de IA. Compare preços entre provedores e planeje seu orçamento.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">Excel • 1 arquivo</span>
-            <button class="px-4 py-2 bg-tecnico text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Framework de Arquitetura -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="masterclass">
-        <div class="h-2 bg-masterclass"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">🏗️</span>
-            <span class="px-3 py-1 bg-masterclass/10 text-masterclass text-sm font-semibold rounded-full">Masterclass</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Framework de Arquitetura IA
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            Guia completo para arquitetar sistemas de IA em produçêo. Padrões, decisões técnicas e melhores práticas.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 35 páginas</span>
-            <button class="px-4 py-2 bg-masterclass text-white rounded-lg text-sm font-semibold hover:bg-purple-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Checklist de Ética -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="masterclass">
-        <div class="h-2 bg-masterclass"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">⚖️</span>
-            <span class="px-3 py-1 bg-masterclass/10 text-masterclass text-sm font-semibold rounded-full">Masterclass</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Checklist de Ética em IA
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            Framework para avaliar implicações éticas de projetos de IA. Bias, privacidade, transparência e responsabilidade.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 6 páginas</span>
-            <button class="px-4 py-2 bg-masterclass text-white rounded-lg text-sm font-semibold hover:bg-purple-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Roadmap de Transformaçêo -->
-      <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="masterclass">
-        <div class="h-2 bg-masterclass"></div>
-        <div class="p-6">
-          <div class="flex items-start justify-between mb-4">
-            <span class="text-4xl">🗺️</span>
-            <span class="px-3 py-1 bg-masterclass/10 text-masterclass text-sm font-semibold rounded-full">Masterclass</span>
-          </div>
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2">
-            Roadmap de Transformaçêo Digital
-          </h3>
-          <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4">
-            Template para planejar a jornada de transformaçêo digital da sua empresa. Fases, métricas e milestones.
-          </p>
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF + Excel • 2 arquivos</span>
-            <button class="px-4 py-2 bg-masterclass text-white rounded-lg text-sm font-semibold hover:bg-purple-600 transition" onclick="alert('Download disponível no FTD PRO')">
-              Download
-            </button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- CTA para PRO -->
-    <section class="mt-16">
-      <div class="bg-gradient-to-r from-tecnico to-masterclass rounded-2xl p-8 text-center text-white">
-        <h2 class="text-2xl font-bold mb-4">
-          Quer acesso a todos os recursos?
-        </h2>
-        <p class="text-lg text-white/90 mb-6">
-          No FTD PRO você terá acesso a 50+ PDFs, templates, planilhas e uma biblioteca com 500+ prompts prontos.
-        </p>
-        <a href="../index.html#lead-form" class="inline-block bg-white text-tecnico px-6 py-3 rounded-lg font-semibold hover:bg-neutral-100 transition">
-          Entrar na Lista de Espera
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-white dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="text-center">
-        <p class="text-neutral-600 dark:text-neutral-400">
-          © 2025 FTD - Formaçêo da Transformaçêo Digital | ARCKHÉ TDS
-        </p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- JavaScript -->
-  <script src="../js/app.js"></script>
-
-  <!-- Filter Script -->
-  <script>
-    document.querySelectorAll('.resource-filter').forEach(button => {
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body.preload *{transition:none!important}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 transition-colors duration-300"> <nav class="bg-white/80 dark:bg-neutral-800/80 backdrop-blur-lg sticky top-0 z-50 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex items-center justify-between h-16"> <div class="flex items-center space-x-4"> <a href="../index.html" class="text-tecnico hover:text-blue-600 transition-colors font-semibold flex items-center space-x-2"> <span>←</span> <span>Voltar</span> </a> <div class="h-6 w-px bg-neutral-300 dark:bg-neutral-600"></div> <a href="../index.html" class="text-xl font-bold bg-gradient-to-r from-iniciante via-tecnico to-masterclass bg-clip-text text-transparent">FTD</a> </div> <button id="theme-toggle" class="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"> <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </nav> <section class="bg-gradient-to-r from-iniciante via-tecnico to-masterclass py-16"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white"> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> Recursos e Materiais </h1> <p class="text-xl text-white/90"> PDFs, checklists, templates e ferramentas para acelerar seu aprendizado </p> </div> </section> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16"> <div class="flex flex-wrap gap-3 mb-12 justify-center"> <button class="resource-filter active px-4 py-2 rounded-full bg-tecnico text-white font-semibold transition" data-filter="all"> Todos </button> <button class="resource-filter px-4 py-2 rounded-full bg-iniciante/20 text-iniciante font-semibold hover:bg-iniciante hover:text-white transition" data-filter="iniciante"> Iniciante </button> <button class="resource-filter px-4 py-2 rounded-full bg-tecnico/20 text-tecnico font-semibold hover:bg-tecnico hover:text-white transition" data-filter="tecnico"> Técnico </button> <button class="resource-filter px-4 py-2 rounded-full bg-masterclass/20 text-masterclass font-semibold hover:bg-masterclass hover:text-white transition" data-filter="masterclass"> Masterclass </button> </div> <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="resources-grid"> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="iniciante"> <div class="h-2 bg-iniciante"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">📝</span> <span class="px-3 py-1 bg-iniciante/10 text-iniciante text-sm font-semibold rounded-full">Iniciante</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Guia de Prompts Básicos </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> 50+ prompts prontos para usar com ChatGPT, Claude e outras IAs de texto. Organize por categoria e adapte ao seu contexto. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 12 páginas</span> <button class="px-4 py-2 bg-iniciante text-white rounded-lg text-sm font-semibold hover:bg-emerald-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="iniciante"> <div class="h-2 bg-iniciante"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">✅</span> <span class="px-3 py-1 bg-iniciante/10 text-iniciante text-sm font-semibold rounded-full">Iniciante</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Checklist de Prompts </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> Checklist para garantir que seus prompts seguem as melhores práticas. Contexto, clareza, formato e refinamento. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 2 páginas</span> <button class="px-4 py-2 bg-iniciante text-white rounded-lg text-sm font-semibold hover:bg-emerald-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="iniciante"> <div class="h-2 bg-iniciante"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">🛠️</span> <span class="px-3 py-1 bg-iniciante/10 text-iniciante text-sm font-semibold rounded-full">Iniciante</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Mapa de Ferramentas de IA </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> Catálogo visual com 100+ ferramentas de IA organizadas por categoria. Texto, imagem, vídeo, áudio, código e mais. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 8 páginas</span> <button class="px-4 py-2 bg-iniciante text-white rounded-lg text-sm font-semibold hover:bg-emerald-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="tecnico"> <div class="h-2 bg-tecnico"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">⚙️</span> <span class="px-3 py-1 bg-tecnico/10 text-tecnico text-sm font-semibold rounded-full">Técnico</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Templates de Automação </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> 10 templates prontos para Make/n8n. Automações de email, social media, CRM, e integração com ChatGPT. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">JSON • 10 arquivos</span> <button class="px-4 py-2 bg-tecnico text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="tecnico"> <div class="h-2 bg-tecnico"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">🔗</span> <span class="px-3 py-1 bg-tecnico/10 text-tecnico text-sm font-semibold rounded-full">Técnico</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Guia de APIs de IA </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> Referência rápida das principais APIs: OpenAI, Anthropic, Google AI, Replicate. Endpoints, autenticação e exemplos. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 20 páginas</span> <button class="px-4 py-2 bg-tecnico text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="tecnico"> <div class="h-2 bg-tecnico"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">📊</span> <span class="px-3 py-1 bg-tecnico/10 text-tecnico text-sm font-semibold rounded-full">Técnico</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Calculadora de Custos API </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> Planilha para estimar custos de uso de APIs de IA. Compare preços entre provedores e planeje seu orçamento. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">Excel • 1 arquivo</span> <button class="px-4 py-2 bg-tecnico text-white rounded-lg text-sm font-semibold hover:bg-blue-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="masterclass"> <div class="h-2 bg-masterclass"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">🏗️</span> <span class="px-3 py-1 bg-masterclass/10 text-masterclass text-sm font-semibold rounded-full">Masterclass</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Framework de Arquitetura IA </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> Guia completo para arquitetar sistemas de IA em produção. Padrões, decisões técnicas e melhores práticas. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 35 páginas</span> <button class="px-4 py-2 bg-masterclass text-white rounded-lg text-sm font-semibold hover:bg-purple-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="masterclass"> <div class="h-2 bg-masterclass"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">⚖️</span> <span class="px-3 py-1 bg-masterclass/10 text-masterclass text-sm font-semibold rounded-full">Masterclass</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Checklist de Ética em IA </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> Framework para avaliar implicações éticas de projetos de IA. Bias, privacidade, transparência e responsabilidade. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF • 6 páginas</span> <button class="px-4 py-2 bg-masterclass text-white rounded-lg text-sm font-semibold hover:bg-purple-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> <div class="resource-card bg-white dark:bg-neutral-800 rounded-2xl shadow-lg overflow-hidden" data-level="masterclass"> <div class="h-2 bg-masterclass"></div> <div class="p-6"> <div class="flex items-start justify-between mb-4"> <span class="text-4xl">🗺️</span> <span class="px-3 py-1 bg-masterclass/10 text-masterclass text-sm font-semibold rounded-full">Masterclass</span> </div> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-2"> Roadmap de Transformação Digital </h3> <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4"> Template para planejar a jornada de transformação digital da sua empresa. Fases, métricas e milestones. </p> <div class="flex items-center justify-between"> <span class="text-xs text-neutral-500 dark:text-neutral-400">PDF + Excel • 2 arquivos</span> <button class="px-4 py-2 bg-masterclass text-white rounded-lg text-sm font-semibold hover:bg-purple-600 transition" onclick="alert('Download disponível no FTD PRO')"> Download </button> </div> </div> </div> </div> <section class="mt-16"> <div class="bg-gradient-to-r from-tecnico to-masterclass rounded-2xl p-8 text-center text-white"> <h2 class="text-2xl font-bold mb-4"> Quer acesso a todos os recursos? </h2> <p class="text-lg text-white/90 mb-6"> No FTD PRO você terá acesso a 50+ PDFs, templates, planilhas e uma biblioteca com 500+ prompts prontos. </p> <a href="../index.html#lead-form" class="inline-block bg-white text-tecnico px-6 py-3 rounded-lg font-semibold hover:bg-neutral-100 transition"> Entrar na Lista de Espera </a> </div> </section> </main> <footer class="bg-white dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 mt-20"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="text-center"> <p class="text-neutral-600 dark:text-neutral-400"> © 2025 FTD - Formação da Transformação Digital | ARCKHÉ TDS </p> </div> </div> </footer> <script src="../js/app.js"></script> <script> document.querySelectorAll('.resource-filter').forEach(button => {
       button.addEventListener('click', () => {
         const filter = button.dataset.filter;
         const cards = document.querySelectorAll('.resource-card');
@@ -396,8 +66,45 @@
           }
         });
       });
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

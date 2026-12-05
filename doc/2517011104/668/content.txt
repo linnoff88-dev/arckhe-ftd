@@ -69,13 +69,13 @@ Texto:
 **Hacks:**
 - Escolha o modelo certo (realista, 3D, arte digital, pintura).
 - Use descrições visuais ricas: luz, cor, emoçêo, cenário.
-- Aplique comandos específicos: "portrait", "cARCKHÉtic lighting", "hyper detailed".
+- Aplique comandos específicos: "portrait", "cinematic lighting", "hyper detailed".
 - Escreva de forma direta: sujeito + contexto + estilo.
 - Explore estilos como "Pixar style", "oil painting", "steampunk".
 
 **Exemplos:**
 - "Portrait of a woman smiling in a sunflower field, golden hour, hyper realistic"
-- "Fantasy village on a mountain, birds flying, misty morning, cARCKHÉtic style"
+- "Fantasy village on a mountain, birds flying, misty morning, cinematic style"
 
 ---
 

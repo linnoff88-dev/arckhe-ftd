@@ -1,18 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="ftd-v2" name="ARCKHÉ-course"/>
-<title>Módulo 2.7 · NLP e Text Processing | FTD v2</title>
-<meta content="Tokenizaçêo, classificaçêo, extraçêo de entidades, resumo, busca semântica e pipelines de texto com LLMs." name="description"/>
-<meta content="Módulo 2.7 · NLP e Text Processing | FTD v2" property="og:title"/>
-<meta content="Tokenizaçêo, classificaçêo, extraçêo de entidades, resumo, busca semântica e pipelines de texto com LLMs." property="og:description"/>
-<!-- ANTI-FOUC (Erro #18) — primeiro script do head -->
-<script>
-(function () {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="ftd-v2" name="ARCKHÉ-course"> <title>Módulo 2.7 · NLP e Text Processing | FTD v2</title> <meta content="Tokenização, classificação, extração de entidades, resumo, busca semântica e pipelines de texto com LLMs." name="description"> <meta content="Módulo 2.7 · NLP e Text Processing | FTD v2" property="og:title"> <meta content="Tokenização, classificação, extração de entidades, resumo, busca semântica e pipelines de texto com LLMs." property="og:description"> <script> (function () {
   try {
     var html = document.documentElement;
     var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -77,11 +94,7 @@
   } catch (err) {
     try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {}
   }
-})();
-</script>
-<!-- MANIFESTO do curso (Erro #28) — idêntico em todas as páginas -->
-<script data-ARCKHÉ-manifest="" type="application/json">
-{
+})(); </script> <script data-arckhé-manifest="" type="application/json"> {
   "course": "ftd-v2",
   "tracks": [
     {
@@ -126,7 +139,7 @@
         },
         {
           "id": "1-7",
-          "title": "Automaçêo de Processos",
+          "title": "Automação de Processos",
           "topics": 7,
           "href": "curso/trilha1/modulo-1-7.html"
         },
@@ -138,7 +151,7 @@
         },
         {
           "id": "1-9",
-          "title": "Negócios e Monetizaçêo com IA",
+          "title": "Negócios e Monetização com IA",
           "topics": 7,
           "href": "curso/trilha1/modulo-1-9.html"
         }
@@ -168,7 +181,7 @@
         },
         {
           "id": "2-4",
-          "title": "Fine-tuning e Customizaçêo",
+          "title": "Fine-tuning e Customização",
           "topics": 7,
           "href": "curso/trilha2/modulo-2-4.html"
         },
@@ -192,7 +205,7 @@
         },
         {
           "id": "2-8",
-          "title": "MLOps e Produçêo",
+          "title": "MLOps e Produção",
           "topics": 7,
           "href": "curso/trilha2/modulo-2-8.html"
         },
@@ -246,7 +259,7 @@
         },
         {
           "id": "3-7",
-          "title": "IA em Produçêo — Escala Enterprise",
+          "title": "IA em Produção — Escala Enterprise",
           "topics": 7,
           "href": "curso/trilha3/modulo-3-7.html"
         },
@@ -265,405 +278,7 @@
       ]
     }
   ]
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0a0a14; }
-    .dark .text-neutral-100 { color: #e8e6e0; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    pre { white-space: pre-wrap; word-break: break-word; }
-    pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-
-    /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #0a0a14; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
-    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
-    html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
-    html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
-    html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
-    html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
-    html:not(.dark) .text-neutral-100 { color: #1a1a22; }
-    html:not(.dark) .text-neutral-200 { color: #26262f; }
-    html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
-    html:not(.dark) .text-neutral-400 { color: #5b5b68; }
-    html:not(.dark) .text-neutral-500 { color: #62626e; }
-    html:not(.dark) .border-dark-600 { border-color: #e1e3ea; }
-    html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
-    html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
-    html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
-
-    /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
-    html:not(.dark) .text-emerald-400 { color: #047857; }
-    html:not(.dark) .text-emerald-300 { color: #047857; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #047857; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(4,120,87,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(4,120,87,0.08); }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(4,120,87,0.08); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(4,120,87,0.07); }
-    html:not(.dark) .bg-emerald-900\/30 { background-color: rgba(4,120,87,0.08); }
-    html:not(.dark) .bg-emerald-900\/40 { background-color: rgba(4,120,87,0.09); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(4,120,87,0.28); }
-    html:not(.dark) .hover\:border-emerald-500\/30:hover { border-color: rgba(4,120,87,0.4); }
-    html:not(.dark) .text-blue-400 { color: #1d4ed8; }
-    html:not(.dark) .text-blue-300 { color: #1d4ed8; }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #1d4ed8; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(29,78,216,0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(29,78,216,0.08); }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(29,78,216,0.08); }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(29,78,216,0.07); }
-    html:not(.dark) .bg-blue-900\/30 { background-color: rgba(29,78,216,0.08); }
-    html:not(.dark) .bg-blue-900\/40 { background-color: rgba(29,78,216,0.09); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(29,78,216,0.28); }
-    html:not(.dark) .hover\:border-blue-500\/30:hover { border-color: rgba(29,78,216,0.4); }
-    html:not(.dark) .text-purple-400 { color: #6d28d9; }
-    html:not(.dark) .text-purple-300 { color: #6d28d9; }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #6d28d9; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(109,40,217,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(109,40,217,0.08); }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(109,40,217,0.08); }
-    html:not(.dark) .bg-purple-900\/20 { background-color: rgba(109,40,217,0.07); }
-    html:not(.dark) .bg-purple-900\/30 { background-color: rgba(109,40,217,0.08); }
-    html:not(.dark) .bg-purple-900\/40 { background-color: rgba(109,40,217,0.09); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(109,40,217,0.28); }
-    html:not(.dark) .hover\:border-purple-500\/30:hover { border-color: rgba(109,40,217,0.4); }
-
-    /* Light mode — Parte 3: gradientes + especiais */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
-    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
-    html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
-    html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
-
-    /* Light mode — Parte 4: nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    /* Parte 5: bordas suavizadas no DARK (Erro #15) */
-    .dark .border-dark-600 { border-color: #2a2a35; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #2a2a35; }
-
-    /* SVG: no claro, um fundo escuro emoldurado mantém o contraste do desenho */
-    html:not(.dark) .svg-frame { background-color: #12121a; }
-    @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
-  </style>
-<link href="../../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/" rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14 gap-2">
-<!-- Logo + ARCKHÉ AI -->
-<div class="flex items-center space-x-3 flex-shrink-0">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🚀</span>
-<span class="font-display font-bold text-lg hidden sm:inline">FTD</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-<span class="text-neutral-600 hidden sm:inline">-</span>
-<a class="text-amber-700 dark:text-slate-300 hover:underline text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">PRO</a>
-</div>
-<!-- Trilhas + controles de aprendizagem + theme toggle -->
-<div class="flex items-center gap-1 sm:gap-1.5">
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html">
-<span class="lg:hidden">T1</span><span class="hidden lg:inline">Iniciante</span>
-</a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10 whitespace-nowrap" href="index.html">
-<span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnico</span>
-</a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors whitespace-nowrap" href="../trilha3/index.html">
-<span class="lg:hidden">T3</span><span class="hidden lg:inline">Masterclass</span>
-</a>
-<span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="modulo-2-7.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha2/modulo-2-7.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha2/modulo-2-7.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
-<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-<span class="hidden md:inline">Minha jornada</span>
-<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<!-- Aparência (gatilho + painel obrigatório) -->
-<div class="relative">
-<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
-<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"></path></svg>
-<span class="hidden md:inline">Aparência</span>
-</button>
-<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Tema</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Escuro</button>
-<button data-ARCKHÉ-set-theme="claro" type="button">Claro</button>
-<button data-ARCKHÉ-set-theme="sepia" type="button">Sépia</button>
-</div>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-theme="foco" type="button">Foco</button>
-<button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Fonte</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-font="inter" type="button">Inter</button>
-<button data-ARCKHÉ-set-font="system" type="button">Sistema</button>
-<button data-ARCKHÉ-set-font="leitura" type="button">Leitura</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Tamanho</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-fontscale="100" type="button">A</button>
-<button data-ARCKHÉ-set-fontscale="112" type="button">A+</button>
-<button data-ARCKHÉ-set-fontscale="125" type="button">A++</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Largura</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-linewidth="60" type="button">Estreito</button>
-<button data-ARCKHÉ-set-linewidth="68" type="button">Médio</button>
-<button data-ARCKHÉ-set-linewidth="75" type="button">Largo</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Entrelinha</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button>
-<button data-ARCKHÉ-set-leading="1.7" type="button">Confortável</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Acento</span>
-<div class="ARCKHÉ-accent-grid">
-<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
-<button aria-label="Acento roxo" data-ARCKHÉ-set-accent="purple" type="button"></button>
-<button aria-label="Acento âmbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
-<button aria-label="Acento teal" data-ARCKHÉ-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
-</div>
-</div>
-</div>
-</div>
-<!-- Theme toggle sol/lua (núcleo v1; o JS o mantém coerente com o tema) -->
-<button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20">
-<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-</svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20">
-<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main data-ARCKHÉ-module="2-7" data-ARCKHÉ-track="2" id="conteudo">
-<!-- BREADCRUMB -->
-<nav aria-label="Trilha de navegaçêo" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span>
-<a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span>
-<span class="text-blue-400">Módulo 2.7</span>
-</div>
-</nav>
-<!-- HEADER do módulo -->
-<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.7</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">📝 NLP e Text Processing</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Como transformar texto solto — e-mails, chamados, contratos, avaliações — em <strong class="text-blue-400">dado que um programa consegue usar</strong>. Você vai tokenizar, classificar, extrair entidades, resumir, buscar por significado e, principalmente, medir se o seu pipeline acerta, tudo com código Python que roda na sua máquina.</p>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">7</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~55</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Técnico</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-<div class="flex items-center gap-3 mt-8">
-<div aria-label="Progresso do módulo 2.7" class="ARCKHÉ-ring" data-ARCKHÉ-meter="modulo:2-7"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="modulo:2-7"><strong data-ARCKHÉ-meter-frac="">0 de 0</strong> tópicos lidos · <span data-ARCKHÉ-section-counter="">Seçêo 1 de 7</span></div>
-</div>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-<div class="lg:flex lg:gap-10">
-<!-- TOC sticky + scrollspy -->
-<aside class="hidden lg:block lg:w-56 flex-shrink-0">
-<nav aria-label="Índice da página" class="sticky top-20 self-start" data-ARCKHÉ-toc="">
-<p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p>
-<ol class="space-y-1 text-sm">
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-1">1. Texto vira dado</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-2">2. Classificar texto</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-3">3. Extrair entidades</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-4">4. Resumir textos longos</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-5">5. Busca semântica</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-6">6. Português e idiomas</a></li>
-<li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-7">7. Pipeline e avaliaçêo</a></li>
-</ol>
-</nav>
-</aside>
-<!-- ARTIGO -->
-<article class="ARCKHÉ-prose flex-1 min-w-0">
-<h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2>
-<!-- TÓPICO 1 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-7#topico-1" id="topico-1" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold pt-1" data-sub="tokens, normalizaçêo e vocabulário">🔤 Texto vira dado</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t1-p1"><strong class="text-blue-400">NLP</strong> (<em>Natural Language Processing</em>, processamento de linguagem natural) é o conjunto de técnicas para um programa ler, organizar e produzir texto humano. O problema de partida é sempre o mesmo: o computador só opera números. Antes de classificar uma reclamaçêo ou resumir um contrato, o texto precisa virar uma sequência de números — e cada escolha feita nessa conversêo afeta o resultado lá na frente.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t1-p2">Até por volta de 2018, o trabalho de NLP era dominado por regras e por modelos pequenos treinados para uma tarefa só. Hoje, um LLM faz quase tudo com uma instruçêo bem escrita. Mas os fundamentos continuam valendo: <strong class="text-neutral-100">tokens custam dinheiro e cabem numa janela limitada</strong>, texto sujo gera resposta suja e a mesma palavra pode significar coisas diferentes conforme o contexto.</p>
-<div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t1-p3"><strong>Tokenizaçêo</strong> é cortar o texto em pedaços (tokens) que estêo no vocabulário do modelo. Os modelos atuais usam <strong>subpalavras</strong>, geradas por algoritmos como BPE (<em>Byte Pair Encoding</em>): palavras comuns viram um token; palavras raras sêo quebradas em partes. <strong>Normalizaçêo</strong> é padronizar o texto antes de processar — espaços, quebras de linha, caixa, caracteres invisíveis.</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3>
-<p class="text-neutral-300">É o caminho texto → tokens → IDs numéricos → vetores. Os vetores (embeddings) carregam o significado que o modelo aprendeu; tudo o que vem depois — classificar, extrair, buscar — opera sobre eles.</p>
-</div>
-<!-- SVG 1: pipeline de tokenizaçêo -->
-<figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
-<svg aria-label="Pipeline em quatro caixas: o texto bruto 'Nêo gostei do frete' vira tokens de subpalavra, os tokens viram IDs numéricos do vocabulário e os IDs viram vetores de embedding com o significado." class="w-full h-auto" role="img" viewbox="0 0 900 240">
-<defs>
-<filter height="160%" id="m27-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="2"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<pattern height="28" id="m27-grid" patternunits="userSpaceOnUse" width="28"><circle cx="1.2" cy="1.2" fill="#3b82f6" opacity="0.14" r="1.2"></circle></pattern>
-<marker id="m27-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker>
-<style>@keyframes m27dash{to{stroke-dashoffset:-24}} .m27-flow{stroke-dasharray:6 6;animation:m27dash 1.6s linear infinite}</style>
-</defs>
-<rect fill="url(#m27-grid)" height="240" width="900"></rect>
-<g font-family="Inter,sans-serif">
-<g filter="url(#m27-glow)">
-<rect fill="#0e1626" height="100" rx="14" stroke="#60a5fa" stroke-width="2" width="185" x="20" y="60"></rect>
-<rect fill="#0e1626" height="100" rx="14" stroke="#60a5fa" stroke-width="2" width="185" x="245" y="60"></rect>
-<rect fill="#0e1b26" height="100" rx="14" stroke="#697B93" stroke-width="2" width="185" x="470" y="60"></rect>
-<rect fill="#0e1b26" height="100" rx="14" stroke="#697B93" stroke-width="2.5" width="185" x="695" y="60"></rect>
-</g>
-<text fill="#93c5fd" font-size="12" text-anchor="middle" x="112" y="86">texto bruto</text>
-<text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="112" y="118">"Nêo gostei</text>
-<text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="112" y="138">do frete"</text>
-<text fill="#93c5fd" font-size="12" text-anchor="middle" x="337" y="86">tokens</text>
-<text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="337" y="118">Nêo · gost · ei</text>
-<text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="337" y="138">do · frete</text>
-<text fill="#bae6fd" font-size="12" text-anchor="middle" x="562" y="86">IDs</text>
-<text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="562" y="124">[812, 4471, 91, …]</text>
-<text fill="#bae6fd" font-size="12" text-anchor="middle" x="787" y="86">embeddings</text>
-<text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="787" y="118">[0.12, −0.48,</text>
-<text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="787" y="138">0.07, …]</text>
-<path class="m27-flow" d="M207,110 L238,110" fill="none" marker-end="url(#m27-ah)" stroke="#60a5fa" stroke-width="2.5"></path>
-<path class="m27-flow" d="M432,110 L463,110" fill="none" marker-end="url(#m27-ah)" stroke="#60a5fa" stroke-width="2.5"></path>
-<path class="m27-flow" d="M657,110 L688,110" fill="none" marker-end="url(#m27-ah)" stroke="#60a5fa" stroke-width="2.5"></path>
-<text fill="#94a3b8" font-size="12" text-anchor="middle" x="112" y="190">o que você lê</text>
-<text fill="#94a3b8" font-size="12" text-anchor="middle" x="337" y="190">o que o modelo lê</text>
-<text fill="#94a3b8" font-size="12" text-anchor="middle" x="562" y="190">posiçêo no vocabulário</text>
-<text fill="#94a3b8" font-size="12" text-anchor="middle" x="787" y="190">significado em números</text>
-<text fill="#7dd3fc" font-size="12" text-anchor="middle" x="450" y="30">cortes e números ilustrativos — cada modelo tem o próprio vocabulário</text>
-</g>
-</svg>
-<figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-blue-400">Como ler:</strong> siga da esquerda para a direita. Os dois primeiros quadros ainda sêo texto; os dois últimos já sêo números. Repare que "gostei" virou dois tokens: palavras flexionadas do português costumam render mais tokens que o equivalente em inglês, o que pesa no custo e na janela de contexto.</figcaption>
-</figure>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">✓ Normalize sempre</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Unicode em forma NFC (acentos compostos e decompostos viram a mesma coisa).</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Espaços repetidos, tabulações e quebras de linha extras.</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Assinaturas de e-mail, rodapés e HTML que nêo carregam significado.</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Dados pessoais que nêo precisam ir para o modelo (LGPD, módulo 2.9).</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Nêo destrua o sinal</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Remover acentos: "pais" e "país" deixam de ser diferentes.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Tirar "nêo" como palavra vazia: a frase inverte de sentido.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Converter tudo para minúsculas quando siglas e nomes importam.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Apagar emojis em avaliações: eles costumam carregar o sentimento.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-primary font-semibold mb-1">💡 Dica</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t1-p4">Com LLMs, a limpeza agressiva das técnicas antigas (radicalizaçêo, remoçêo de palavras vazias) atrapalha mais do que ajuda. Limpe ruído de formato e dados pessoais; deixe a linguagem como ela é.</p>
-</div>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t1-p5" data-sum="porque">Entender tokens explica a conta que chega no fim do mês, o motivo de um documento "nêo caber" no contexto e por que um texto mal limpo confunde o modelo. É a base para dimensionar qualquer pipeline de texto antes de escrever a primeira linha de código.</p>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Token</div><div class="text-xs text-neutral-400">pedaço do vocabulário</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Subpalavra (BPE)</div><div class="text-xs text-neutral-400">palavra rara vira partes</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Normalizaçêo</div><div class="text-xs text-neutral-400">padronizar sem perder sentido</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Embedding</div><div class="text-xs text-neutral-400">significado como vetor</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 2 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-7#topico-2" id="topico-2" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold pt-1" data-sub="do TF-IDF ao LLM com rótulos fixos">🏷️ Classificar texto</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t2-p1"><strong class="text-blue-400">Classificaçêo de texto</strong> é atribuir a cada texto um rótulo de uma lista fechada: o assunto de um chamado, o sentimento de uma avaliaçêo, a urgência de um e-mail, se uma mensagem é spam. É a tarefa de NLP mais comum em empresas, porque permite rotear, contar e priorizar sem ninguém ler tudo.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t2-p2">Existem três caminhos. O <strong class="text-neutral-100">clássico</strong> transforma o texto em contagens de palavras (TF-IDF) e treina um modelo simples, como regressêo logística no scikit-learn — rápido e barato, mas precisa de centenas de exemplos rotulados. O <strong class="text-neutral-100">ajuste fino</strong> de um modelo pequeno (da família BERT) dá alta qualidade, com custo de treino. E o <strong class="text-neutral-100">zero-shot com LLM</strong> classifica só com a lista de rótulos e uma instruçêo, sem treino nenhum.</p>
-<div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t2-p3"><strong>TF-IDF</strong> pesa cada palavra pela frequência no texto e pela raridade no conjunto todo. <strong>Zero-shot</strong> é fazer a tarefa sem exemplos; <strong>few-shot</strong> é incluir alguns exemplos no próprio prompt. <strong>Saída estruturada</strong> é obrigar o modelo a responder num formato legível por máquina, como JSON.</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3>
-<p class="text-neutral-300">Uma funçêo que recebe texto e devolve um rótulo de uma lista definida por você, de preferência com uma justificativa curta e num formato que o resto do sistema consegue validar.</p>
-</div>
-<div class="overflow-x-auto mb-6">
-<table class="w-full text-sm border border-dark-600 rounded-xl overflow-hidden">
-<thead><tr class="bg-dark-700"><th class="text-left p-3 text-blue-400">Caminho</th><th class="text-left p-3 text-blue-400">Precisa de</th><th class="text-left p-3 text-blue-400">Bom quando</th><th class="text-left p-3 text-blue-400">Cuidado</th></tr></thead>
-<tbody class="divide-y divide-dark-600">
-<tr><td class="p-3 font-semibold">TF-IDF + modelo linear</td><td class="p-3 text-neutral-300">Centenas de exemplos rotulados</td><td class="p-3 text-neutral-300">Volume alto, rótulos estáveis, custo mínimo</td><td class="p-3 text-neutral-300">Nêo entende sinônimo nem ironia</td></tr>
-<tr><td class="p-3 font-semibold">Ajuste fino (BERT e similares)</td><td class="p-3 text-neutral-300">Exemplos rotulados e uma GPU</td><td class="p-3 text-neutral-300">Qualidade alta com latência baixa</td><td class="p-3 text-neutral-300">Retreinar a cada rótulo novo</td></tr>
-<tr><td class="p-3 font-semibold">LLM zero/few-shot</td><td class="p-3 text-neutral-300">Lista de rótulos e uma boa instruçêo</td><td class="p-3 text-neutral-300">Começar hoje, rótulos que mudam</td><td class="p-3 text-neutral-300">Custo e latência por item; validar a saída</td></tr>
-</tbody>
-</table>
-</div>
-<!-- COPY-RUN: classificador com Ollama /v1 -->
-<div class="bg-black/40 rounded-xl border border-dark-600 mb-6 overflow-hidden" data-copy-box="">
-<div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-dark-600">
-<p class="text-sm"><strong class="text-blue-400">Experimente:</strong> <span class="text-neutral-300">classificador zero-shot local, salvo como <code>classificador.py</code>.</span></p>
-<button class="px-3 py-1 text-xs bg-dark-600 hover:bg-dark-500 rounded-md" data-label-ok="Copiado" onclick="copyCode(this)" type="button">Copiar</button>
-</div>
-<pre class="code-dark p-4 text-sm text-neutral-200 bg-dark-900"># Instalaçêo: pip install openai   |   ollama pull qwen2.5:7b
+} </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.font-display,h1,h2,h3,h4{font-family:Sora,Inter,sans-serif}.dark body{background-color:#0a0a14}.dark .text-neutral-100{color:#e8e6e0}.topic-explanation{display:none}.topic-explanation.active{display:block}pre{white-space:pre-wrap;word-break:break-word}.font-mono,code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}html:not(.dark) body{background-color:#0a0a14}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#fff}html:not(.dark) .bg-dark-800\/50{background-color:#0a0a14}html:not(.dark) .bg-dark-700{background-color:#14141f}html:not(.dark) .bg-dark-700\/50{background-color:#f1f2f5}html:not(.dark) .bg-dark-700\/30{background-color:#f4f5f7}html:not(.dark) .bg-dark-600{background-color:#e1e3ea}html:not(.dark) .hover\:bg-dark-600:hover{background-color:#d6d9e1}html:not(.dark) .hover\:bg-dark-700\/50:hover{background-color:#14141f}html:not(.dark) .text-neutral-100{color:#1a1a22}html:not(.dark) .text-neutral-200{color:#26262f}html:not(.dark) .text-neutral-300{color:#3f3f4a}html:not(.dark) .text-neutral-400{color:#5b5b68}html:not(.dark) .text-neutral-500{color:#62626e}html:not(.dark) .border-dark-600{border-color:#e1e3ea}html:not(.dark) .border-dark-700{border-color:#e8e9ee}html:not(.dark) .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#e1e3ea}html:not(.dark) .bg-black\/40{background-color:#f1f2f5}html:not(.dark) pre.code-dark{background-color:#1a1a22;color:#e8e6e0}html:not(.dark) .text-emerald-400{color:#047857}html:not(.dark) .text-emerald-300{color:#047857}html:not(.dark) .hover\:text-emerald-400:hover{color:#047857}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(4,120,87,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(4,120,87,.08)}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(4,120,87,.08)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(4,120,87,.07)}html:not(.dark) .bg-emerald-900\/30{background-color:rgba(4,120,87,.08)}html:not(.dark) .bg-emerald-900\/40{background-color:rgba(4,120,87,.09)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(4,120,87,.28)}html:not(.dark) .hover\:border-emerald-500\/30:hover{border-color:rgba(4,120,87,.4)}html:not(.dark) .text-blue-400{color:#1d4ed8}html:not(.dark) .text-blue-300{color:#1d4ed8}html:not(.dark) .hover\:text-blue-400:hover{color:#1d4ed8}html:not(.dark) .bg-blue-500\/20{background-color:rgba(29,78,216,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(29,78,216,.08)}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(29,78,216,.08)}html:not(.dark) .bg-blue-900\/20{background-color:rgba(29,78,216,.07)}html:not(.dark) .bg-blue-900\/30{background-color:rgba(29,78,216,.08)}html:not(.dark) .bg-blue-900\/40{background-color:rgba(29,78,216,.09)}html:not(.dark) .border-blue-500\/30{border-color:rgba(29,78,216,.28)}html:not(.dark) .hover\:border-blue-500\/30:hover{border-color:rgba(29,78,216,.4)}html:not(.dark) .text-purple-400{color:#6d28d9}html:not(.dark) .text-purple-300{color:#6d28d9}html:not(.dark) .hover\:text-purple-400:hover{color:#6d28d9}html:not(.dark) .bg-purple-500\/20{background-color:rgba(109,40,217,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(109,40,217,.08)}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(109,40,217,.08)}html:not(.dark) .bg-purple-900\/20{background-color:rgba(109,40,217,.07)}html:not(.dark) .bg-purple-900\/30{background-color:rgba(109,40,217,.08)}html:not(.dark) .bg-purple-900\/40{background-color:rgba(109,40,217,.09)}html:not(.dark) .border-purple-500\/30{border-color:rgba(109,40,217,.28)}html:not(.dark) .hover\:border-purple-500\/30:hover{border-color:rgba(109,40,217,.4)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-yellow-300:hover{color:#713f12}html:not(.dark) .bg-primary\/10{background-color:#6c67bd}html:not(.dark) .border-primary\/30{border-color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.07)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .hover\:text-sky-300:hover{color:#075985}html:not(.dark) .bg-sky-900\/20{background-color:rgba(3,105,161,.07)}html:not(.dark) .border-sky-500\/30{border-color:rgba(3,105,161,.25)}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#2a2a35}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#2a2a35}html:not(.dark) .svg-frame{background-color:#12121a}@media (prefers-reduced-motion:reduce){svg *{animation:none!important;transition:none!important}}</style> <link href="../../assets/learn.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="es" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="x-default" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ftd/" rel="canonical"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14 gap-2"> <div class="flex items-center space-x-3 flex-shrink-0"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🚀</span> <span class="font-display font-bold text-lg hidden sm:inline">FTD</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> <span class="text-neutral-600 hidden sm:inline">-</span>  </div> <div class="flex items-center gap-1 sm:gap-1.5"> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="../trilha1/index.html"> <span class="lg:hidden">T1</span><span class="hidden lg:inline">Iniciante</span> </a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/10 whitespace-nowrap" href="index.html"> <span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnico</span> </a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors whitespace-nowrap" href="../trilha3/index.html"> <span class="lg:hidden">T3</span><span class="hidden lg:inline">Masterclass</span> </a> <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span> <div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="modulo-2-7.html" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha2/modulo-2-7.html" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="../../es/curso/trilha2/modulo-2-7.html" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-arckhé-journey-open="" type="button"> <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> <span class="hidden md:inline">Minha jornada</span> <span class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-arckhé-appearance-toggle="#ARCKHÉ-appearance-panel" type="button"> <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"></path></svg> <span class="hidden md:inline">Aparência</span> </button> <div class="ARCKHÉ-appearance-pop right-0" data-arckhé-appearance="" id="ARCKHÉ-appearance-panel"> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Tema</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Escuro</button> <button data-arckhé-set-theme="claro" type="button">Claro</button> <button data-arckhé-set-theme="sepia" type="button">Sépia</button> </div> <div class="ARCKHÉ-segment"> <button data-arckhé-set-theme="foco" type="button">Foco</button> <button data-arckhé-set-theme="contraste" type="button">Alto contraste</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Fonte</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-font="inter" type="button">Inter</button> <button data-arckhé-set-font="system" type="button">Sistema</button> <button data-arckhé-set-font="leitura" type="button">Leitura</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Tamanho</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-fontscale="100" type="button">A</button> <button data-arckhé-set-fontscale="112" type="button">A+</button> <button data-arckhé-set-fontscale="125" type="button">A++</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Largura</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-linewidth="60" type="button">Estreito</button> <button data-arckhé-set-linewidth="68" type="button">Médio</button> <button data-arckhé-set-linewidth="75" type="button">Largo</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Entrelinha</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-leading="1.45" type="button">Compacto</button> <button data-arckhé-set-leading="1.7" type="button">Confortável</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Acento</span> <div class="ARCKHÉ-accent-grid"> <button aria-label="Acento esmeralda" data-arckhé-set-accent="emerald" type="button"></button> <button aria-label="Acento azul" data-arckhé-set-accent="blue" type="button"></button> <button aria-label="Acento roxo" data-arckhé-set-accent="purple" type="button"></button> <button aria-label="Acento âmbar" data-arckhé-set-accent="amber" type="button"></button> <button aria-label="Acento teal" data-arckhé-set-accent="teal" type="button"></button> <button aria-label="Acento rosa" data-arckhé-set-accent="rose" type="button"></button> </div> </div> </div> </div> <button aria-label="Alternar tema claro/escuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"> <path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <main data-arckhé-module="2-7" data-arckhé-track="2" id="conteudo"> <nav aria-label="Trilha de navegação" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span> <a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span> <span class="text-blue-400">Módulo 2.7</span> </div> </nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.7</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">📝 NLP e Text Processing</h1> <p class="text-lg text-neutral-400 max-w-3xl">Como transformar texto solto — e-mails, chamados, contratos, avaliações — em <strong class="text-blue-400">dado que um programa consegue usar</strong>. Você vai tokenizar, classificar, extrair entidades, resumir, buscar por significado e, principalmente, medir se o seu pipeline acerta, tudo com código Python que roda na sua máquina.</p> <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">7</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">~55</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Técnico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> <div class="flex items-center gap-3 mt-8"> <div aria-label="Progresso do módulo 2.7" class="ARCKHÉ-ring" data-arckhé-meter="modulo:2-7"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> <div class="ARCKHÉ-meter-label" data-arckhé-meter="modulo:2-7"><strong data-arckhé-meter-frac="">0 de 0</strong> tópicos lidos · <span data-arckhé-section-counter="">Seção 1 de 7</span></div> </div> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10"> <div class="lg:flex lg:gap-10"> <aside class="hidden lg:block lg:w-56 flex-shrink-0"> <nav aria-label="Índice da página" class="sticky top-20 self-start" data-arckhé-toc=""> <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-3">Neste módulo</p> <ol class="space-y-1 text-sm"> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-1">1. Texto vira dado</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-2">2. Classificar texto</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-3">3. Extrair entidades</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-4">4. Resumir textos longos</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-5">5. Busca semântica</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-6">6. Português e idiomas</a></li> <li><a class="ARCKHÉ-toc-link block py-1 text-neutral-400 hover:text-blue-400" href="#topico-7">7. Pipeline e avaliação</a></li> </ol> </nav> </aside> <article class="ARCKHÉ-prose flex-1 min-w-0"> <h2 class="text-2xl font-bold mb-8">Conteúdo detalhado</h2> <section class="mb-16" data-arckhé-topic="modulo-2-7#topico-1" id="topico-1" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold pt-1" data-sub="tokens, normalização e vocabulário">🔤 Texto vira dado</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t1-p1"><strong class="text-blue-400">NLP</strong> (<em>Natural Language Processing</em>, processamento de linguagem natural) é o conjunto de técnicas para um programa ler, organizar e produzir texto humano. O problema de partida é sempre o mesmo: o computador só opera números. Antes de classificar uma reclamação ou resumir um contrato, o texto precisa virar uma sequência de números — e cada escolha feita nessa conversão afeta o resultado lá na frente.</p> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t1-p2">Até por volta de 2018, o trabalho de NLP era dominado por regras e por modelos pequenos treinados para uma tarefa só. Hoje, um LLM faz quase tudo com uma instrução bem escrita. Mas os fundamentos continuam valendo: <strong class="text-neutral-100">tokens custam dinheiro e cabem numa janela limitada</strong>, texto sujo gera resposta suja e a mesma palavra pode significar coisas diferentes conforme o contexto.</p> <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t1-p3"><strong>Tokenização</strong> é cortar o texto em pedaços (tokens) que estão no vocabulário do modelo. Os modelos atuais usam <strong>subpalavras</strong>, geradas por algoritmos como BPE (<em>Byte Pair Encoding</em>): palavras comuns viram um token; palavras raras são quebradas em partes. <strong>Normalização</strong> é padronizar o texto antes de processar — espaços, quebras de linha, caixa, caracteres invisíveis.</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque"> <h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3> <p class="text-neutral-300">É o caminho texto → tokens → IDs numéricos → vetores. Os vetores (embeddings) carregam o significado que o modelo aprendeu; tudo o que vem depois — classificar, extrair, buscar — opera sobre eles.</p> </div> <figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6"> <svg aria-label="Pipeline em quatro caixas: o texto bruto 'Não gostei do frete' vira tokens de subpalavra, os tokens viram IDs numéricos do vocabulário e os IDs viram vetores de embedding com o significado." class="w-full h-auto" role="img" viewbox="0 0 900 240"> <defs> <filter height="160%" id="m27-glow" width="160%" x="-30%" y="-30%"><fegaussianblur result="b" stddeviation="2"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <pattern height="28" id="m27-grid" patternunits="userSpaceOnUse" width="28"><circle cx="1.2" cy="1.2" fill="#3b82f6" opacity="0.14" r="1.2"></circle></pattern> <marker id="m27-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#60a5fa"></path></marker> <style>@keyframes m27dash{to{stroke-dashoffset:-24}}.m27-flow{stroke-dasharray:6 6;animation:m27dash 1.6s linear infinite}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </defs> <rect fill="url(#m27-grid)" height="240" width="900"></rect> <g font-family="Inter,sans-serif"> <g filter="url(#m27-glow)"> <rect fill="#0e1626" height="100" rx="14" stroke="#60a5fa" stroke-width="2" width="185" x="20" y="60"></rect> <rect fill="#0e1626" height="100" rx="14" stroke="#60a5fa" stroke-width="2" width="185" x="245" y="60"></rect> <rect fill="#0e1b26" height="100" rx="14" stroke="#697B93" stroke-width="2" width="185" x="470" y="60"></rect> <rect fill="#0e1b26" height="100" rx="14" stroke="#697B93" stroke-width="2.5" width="185" x="695" y="60"></rect> </g> <text fill="#93c5fd" font-size="12" text-anchor="middle" x="112" y="86">texto bruto</text> <text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="112" y="118">"Não gostei</text> <text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="112" y="138">do frete"</text> <text fill="#93c5fd" font-size="12" text-anchor="middle" x="337" y="86">tokens</text> <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="337" y="118">Não · gost · ei</text> <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="337" y="138">do · frete</text> <text fill="#bae6fd" font-size="12" text-anchor="middle" x="562" y="86">IDs</text> <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="562" y="124">[812, 4471, 91, …]</text> <text fill="#bae6fd" font-size="12" text-anchor="middle" x="787" y="86">embeddings</text> <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="787" y="118">[0.12, −0.48,</text> <text fill="#e0f2fe" font-size="14" font-weight="700" text-anchor="middle" x="787" y="138">0.07, …]</text> <path class="m27-flow" d="M207,110 L238,110" fill="none" marker-end="url(#m27-ah)" stroke="#60a5fa" stroke-width="2.5"></path> <path class="m27-flow" d="M432,110 L463,110" fill="none" marker-end="url(#m27-ah)" stroke="#60a5fa" stroke-width="2.5"></path> <path class="m27-flow" d="M657,110 L688,110" fill="none" marker-end="url(#m27-ah)" stroke="#60a5fa" stroke-width="2.5"></path> <text fill="#94a3b8" font-size="12" text-anchor="middle" x="112" y="190">o que você lê</text> <text fill="#94a3b8" font-size="12" text-anchor="middle" x="337" y="190">o que o modelo lê</text> <text fill="#94a3b8" font-size="12" text-anchor="middle" x="562" y="190">posição no vocabulário</text> <text fill="#94a3b8" font-size="12" text-anchor="middle" x="787" y="190">significado em números</text> <text fill="#7dd3fc" font-size="12" text-anchor="middle" x="450" y="30">cortes e números ilustrativos — cada modelo tem o próprio vocabulário</text> </g> </svg> <figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-blue-400">Como ler:</strong> siga da esquerda para a direita. Os dois primeiros quadros ainda são texto; os dois últimos já são números. Repare que "gostei" virou dois tokens: palavras flexionadas do português costumam render mais tokens que o equivalente em inglês, o que pesa no custo e na janela de contexto.</figcaption> </figure> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">✓ Normalize sempre</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Unicode em forma NFC (acentos compostos e decompostos viram a mesma coisa).</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Espaços repetidos, tabulações e quebras de linha extras.</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Assinaturas de e-mail, rodapés e HTML que não carregam significado.</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Dados pessoais que não precisam ir para o modelo (LGPD, módulo 2.9).</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Não destrua o sinal</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Remover acentos: "pais" e "país" deixam de ser diferentes.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Tirar "não" como palavra vazia: a frase inverte de sentido.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Converter tudo para minúsculas quando siglas e nomes importam.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Apagar emojis em avaliações: eles costumam carregar o sentimento.</span></li> </ul> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6"> <p class="text-sm text-primary font-semibold mb-1">💡 Dica</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t1-p4">Com LLMs, a limpeza agressiva das técnicas antigas (radicalização, remoção de palavras vazias) atrapalha mais do que ajuda. Limpe ruído de formato e dados pessoais; deixe a linguagem como ela é.</p> </div> <h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t1-p5" data-sum="porque">Entender tokens explica a conta que chega no fim do mês, o motivo de um documento "não caber" no contexto e por que um texto mal limpo confunde o modelo. É a base para dimensionar qualquer pipeline de texto antes de escrever a primeira linha de código.</p> <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Token</div><div class="text-xs text-neutral-400">pedaço do vocabulário</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Subpalavra (BPE)</div><div class="text-xs text-neutral-400">palavra rara vira partes</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Normalização</div><div class="text-xs text-neutral-400">padronizar sem perder sentido</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Embedding</div><div class="text-xs text-neutral-400">significado como vetor</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-7#topico-2" id="topico-2" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold pt-1" data-sub="do TF-IDF ao LLM com rótulos fixos">🏷️ Classificar texto</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t2-p1"><strong class="text-blue-400">Classificação de texto</strong> é atribuir a cada texto um rótulo de uma lista fechada: o assunto de um chamado, o sentimento de uma avaliação, a urgência de um e-mail, se uma mensagem é spam. É a tarefa de NLP mais comum em empresas, porque permite rotear, contar e priorizar sem ninguém ler tudo.</p> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t2-p2">Existem três caminhos. O <strong class="text-neutral-100">clássico</strong> transforma o texto em contagens de palavras (TF-IDF) e treina um modelo simples, como regressão logística no scikit-learn — rápido e barato, mas precisa de centenas de exemplos rotulados. O <strong class="text-neutral-100">ajuste fino</strong> de um modelo pequeno (da família BERT) dá alta qualidade, com custo de treino. E o <strong class="text-neutral-100">zero-shot com LLM</strong> classifica só com a lista de rótulos e uma instrução, sem treino nenhum.</p> <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t2-p3"><strong>TF-IDF</strong> pesa cada palavra pela frequência no texto e pela raridade no conjunto todo. <strong>Zero-shot</strong> é fazer a tarefa sem exemplos; <strong>few-shot</strong> é incluir alguns exemplos no próprio prompt. <strong>Saída estruturada</strong> é obrigar o modelo a responder num formato legível por máquina, como JSON.</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque"> <h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3> <p class="text-neutral-300">Uma função que recebe texto e devolve um rótulo de uma lista definida por você, de preferência com uma justificativa curta e num formato que o resto do sistema consegue validar.</p> </div> <div class="overflow-x-auto mb-6"> <table class="w-full text-sm border border-dark-600 rounded-xl overflow-hidden"> <thead><tr class="bg-dark-700"><th class="text-left p-3 text-blue-400">Caminho</th><th class="text-left p-3 text-blue-400">Precisa de</th><th class="text-left p-3 text-blue-400">Bom quando</th><th class="text-left p-3 text-blue-400">Cuidado</th></tr></thead> <tbody class="divide-y divide-dark-600"> <tr><td class="p-3 font-semibold">TF-IDF + modelo linear</td><td class="p-3 text-neutral-300">Centenas de exemplos rotulados</td><td class="p-3 text-neutral-300">Volume alto, rótulos estáveis, custo mínimo</td><td class="p-3 text-neutral-300">Não entende sinônimo nem ironia</td></tr> <tr><td class="p-3 font-semibold">Ajuste fino (BERT e similares)</td><td class="p-3 text-neutral-300">Exemplos rotulados e uma GPU</td><td class="p-3 text-neutral-300">Qualidade alta com latência baixa</td><td class="p-3 text-neutral-300">Retreinar a cada rótulo novo</td></tr> <tr><td class="p-3 font-semibold">LLM zero/few-shot</td><td class="p-3 text-neutral-300">Lista de rótulos e uma boa instrução</td><td class="p-3 text-neutral-300">Começar hoje, rótulos que mudam</td><td class="p-3 text-neutral-300">Custo e latência por item; validar a saída</td></tr> </tbody> </table> </div> <div class="bg-black/40 rounded-xl border border-dark-600 mb-6 overflow-hidden" data-copy-box=""> <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-dark-600"> <p class="text-sm"><strong class="text-blue-400">Experimente:</strong> <span class="text-neutral-300">classificador zero-shot local, salvo como <code>classificador.py</code>.</span></p> <button class="px-3 py-1 text-xs bg-dark-600 hover:bg-dark-500 rounded-md" data-label-ok="Copiado" onclick="copyCode(this)" type="button">Copiar</button> </div> <pre class="code-dark p-4 text-sm text-neutral-200 bg-dark-900"># Instalação: pip install openai   |   ollama pull qwen2.5:7b
 # classificador.py — usa a rota compatível com OpenAI do Ollama (local e grátis)
 import json
 from openai import OpenAI
@@ -692,94 +307,7 @@ def classificar(texto: str) -&gt; dict:
     return dado
 
 if __name__ == "__main__":
-    print(classificar("&lt;cole aqui uma mensagem real de cliente, sem dados pessoais&gt;"))</pre>
-<p class="px-4 py-3 border-t border-dark-600 text-xs text-neutral-400"><strong class="text-neutral-300">Como verificar:</strong> rode <code>python3 classificador.py</code>. A saída deve ser um dicionário como <code>{'rotulo': 'entrega', 'motivo': '...'}</code>. Teste cinco mensagens de rótulos diferentes e uma que nêo tem nada a ver com a loja: ela precisa cair em "outro". Para usar uma API paga, troque só <code>base_url</code>, <code>api_key</code> e <code>model</code>.</p>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-primary font-semibold mb-1">💡 Dica</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t2-p4">Comece pelo LLM para descobrir os rótulos certos e juntar exemplos. Quando o volume crescer e os rótulos estabilizarem, use as respostas revisadas por pessoas para treinar um classificador pequeno e barato. É um caminho comum para reduzir custo sem perder qualidade.</p>
-</div>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t2-p5" data-sum="porque">Quase todo sistema de atendimento, triagem ou análise de opiniêo começa com uma classificaçêo. Saber escolher entre o caminho clássico, o ajuste fino e o LLM — e validar a saída — evita tanto o projeto caro demais quanto o que quebra na primeira resposta fora do formato.</p>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Lista fechada</div><div class="text-xs text-neutral-400">rótulos definidos por você</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Zero-shot</div><div class="text-xs text-neutral-400">sem exemplos de treino</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Saída em JSON</div><div class="text-xs text-neutral-400">o sistema consegue ler</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Validaçêo</div><div class="text-xs text-neutral-400">rótulo fora da lista vira "outro"</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 3 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-7#topico-3" id="topico-3" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold pt-1" data-sub="NER e saída com esquema JSON">🧾 Extrair entidades</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t3-p1"><strong class="text-blue-400">NER</strong> (<em>Named Entity Recognition</em>, reconhecimento de entidades nomeadas) é encontrar no texto os nomes de pessoas, empresas, lugares, datas e valores, e dizer o tipo de cada um. Com isso, um contrato vira uma linha de planilha: partes, valor, prazo, foro. Uma notícia vira uma lista de empresas citadas.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t3-p2">Há duas famílias de ferramentas. Bibliotecas como o <strong class="text-neutral-100">spaCy</strong> trazem modelos prontos para português (<code>pt_core_news_sm</code>) que marcam pessoa, local e organizaçêo com rapidez e custo zero. Para campos do seu negócio (número do pedido, nome do produto, cláusula de multa), um <strong class="text-neutral-100">LLM com esquema JSON</strong> costuma ser mais flexível: você descreve os campos e o modelo preenche.</p>
-<div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t3-p3"><strong>JSON Schema</strong> é uma descriçêo formal dos campos, tipos e obrigatoriedades de um JSON. O Ollama aceita esse esquema no parâmetro <code>format</code> e restringe a geraçêo para que a resposta caiba nele. <strong>Etiquetas BIO</strong> (Begin, Inside, Outside) sêo o jeito clássico de marcar entidades palavra por palavra no treino de modelos de NER.</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3>
-<p class="text-neutral-300">Extraçêo de informaçêo: localizar trechos com significado específico dentro do texto livre e devolvê-los organizados por tipo, prontos para ir a um banco de dados ou a outra etapa do pipeline.</p>
-</div>
-<!-- SVG 2: entidades extraídas -->
-<figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
-<svg aria-label="Uma frase sobre contrataçêo é decomposta em cinco cartões de entidade: organizaçêo Loja Sol, pessoa Ana Lima, local Sêo Paulo, valor R$ 4.000 e data 03/02/2026, que seguem para um registro estruturado em JSON." class="w-full h-auto" role="img" viewbox="0 0 900 250">
-<defs>
-<marker id="m27-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-</defs>
-<rect fill="url(#m27-grid)" height="250" width="900"></rect>
-<g font-family="Inter,sans-serif">
-<text fill="#94a3b8" font-size="12" text-anchor="middle" x="450" y="28">texto de entrada</text>
-<text fill="#eff6ff" font-size="16" font-weight="600" text-anchor="middle" x="450" y="54">"A Loja Sol contratou Ana Lima em Sêo Paulo por R$ 4.000 em 03/02/2026."</text>
-<g filter="url(#m27-glow)">
-<rect fill="#0e1626" height="64" rx="12" stroke="#60a5fa" stroke-width="2" width="160" x="20" y="90"></rect>
-<rect fill="#0e1626" height="64" rx="12" stroke="#60a5fa" stroke-width="2" width="160" x="196" y="90"></rect>
-<rect fill="#0e1b26" height="64" rx="12" stroke="#697B93" stroke-width="2" width="160" x="372" y="90"></rect>
-<rect fill="#0e1b26" height="64" rx="12" stroke="#697B93" stroke-width="2" width="160" x="548" y="90"></rect>
-<rect fill="#0e1626" height="64" rx="12" stroke="#60a5fa" stroke-width="2" width="160" x="724" y="90"></rect>
-</g>
-<text fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle" x="100" y="112">ORGANIZAÇêO</text>
-<text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="100" y="136">Loja Sol</text>
-<text fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle" x="276" y="112">PESSOA</text>
-<text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="276" y="136">Ana Lima</text>
-<text fill="#bae6fd" font-size="11" font-weight="700" text-anchor="middle" x="452" y="112">LOCAL</text>
-<text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="452" y="136">Sêo Paulo</text>
-<text fill="#bae6fd" font-size="11" font-weight="700" text-anchor="middle" x="628" y="112">VALOR</text>
-<text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="628" y="136">R$ 4.000</text>
-<text fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle" x="804" y="112">DATA</text>
-<text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="804" y="136">03/02/2026</text>
-<path d="M100,156 L100,176 L804,176 L804,156 M276,156 L276,176 M452,156 L452,176 M628,156 L628,176" fill="none" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.5"></path>
-<path class="m27-flow" d="M450,176 L450,198" fill="none" marker-end="url(#m27-ahc)" stroke="#697B93" stroke-width="2"></path>
-<rect fill="#0e1b26" height="34" rx="10" stroke="#697B93" stroke-width="2" width="340" x="280" y="204"></rect>
-<text fill="#e0f2fe" font-size="13" font-weight="600" text-anchor="middle" x="450" y="226">registro JSON → banco ou planilha</text>
-</g>
-</svg>
-<figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-blue-400">Como ler:</strong> a frase de cima é o que chega; cada cartêo é um trecho copiado da frase com o seu tipo. Repare que nenhum cartêo contém informaçêo que nêo estava no texto — essa é a regra que o seu código precisa conferir, porque um LLM pode "completar" um campo vazio com algo plausível.</figcaption>
-</figure>
-<!-- COPY-RUN: NER com esquema -->
-<div class="bg-black/40 rounded-xl border border-dark-600 mb-6 overflow-hidden" data-copy-box="">
-<div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-dark-600">
-<p class="text-sm"><strong class="text-blue-400">Objetivo:</strong> <span class="text-neutral-300">extrair entidades com esquema JSON e checar se nada foi inventado.</span></p>
-<button class="px-3 py-1 text-xs bg-dark-600 hover:bg-dark-500 rounded-md" data-label-ok="Copiado" onclick="copyCode(this)" type="button">Copiar</button>
-</div>
-<pre class="code-dark p-4 text-sm text-neutral-200 bg-dark-900"># Instalaçêo: pip install requests   |   ollama pull qwen2.5:7b
+    print(classificar("&lt;cole aqui uma mensagem real de cliente, sem dados pessoais&gt;"))</pre> <p class="px-4 py-3 border-t border-dark-600 text-xs text-neutral-400"><strong class="text-neutral-300">Como verificar:</strong> rode <code>python3 classificador.py</code>. A saída deve ser um dicionário como <code>{'rotulo': 'entrega', 'motivo': '...'}</code>. Teste cinco mensagens de rótulos diferentes e uma que não tem nada a ver com a loja: ela precisa cair em "outro". Para usar uma API paga, troque só <code>base_url</code>, <code>api_key</code> e <code>model</code>.</p> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6"> <p class="text-sm text-primary font-semibold mb-1">💡 Dica</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t2-p4">Comece pelo LLM para descobrir os rótulos certos e juntar exemplos. Quando o volume crescer e os rótulos estabilizarem, use as respostas revisadas por pessoas para treinar um classificador pequeno e barato. É um caminho comum para reduzir custo sem perder qualidade.</p> </div> <h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t2-p5" data-sum="porque">Quase todo sistema de atendimento, triagem ou análise de opinião começa com uma classificação. Saber escolher entre o caminho clássico, o ajuste fino e o LLM — e validar a saída — evita tanto o projeto caro demais quanto o que quebra na primeira resposta fora do formato.</p> <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Lista fechada</div><div class="text-xs text-neutral-400">rótulos definidos por você</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Zero-shot</div><div class="text-xs text-neutral-400">sem exemplos de treino</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Saída em JSON</div><div class="text-xs text-neutral-400">o sistema consegue ler</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Validação</div><div class="text-xs text-neutral-400">rótulo fora da lista vira "outro"</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-7#topico-3" id="topico-3" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold pt-1" data-sub="NER e saída com esquema JSON">🧾 Extrair entidades</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t3-p1"><strong class="text-blue-400">NER</strong> (<em>Named Entity Recognition</em>, reconhecimento de entidades nomeadas) é encontrar no texto os nomes de pessoas, empresas, lugares, datas e valores, e dizer o tipo de cada um. Com isso, um contrato vira uma linha de planilha: partes, valor, prazo, foro. Uma notícia vira uma lista de empresas citadas.</p> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t3-p2">Há duas famílias de ferramentas. Bibliotecas como o <strong class="text-neutral-100">spaCy</strong> trazem modelos prontos para português (<code>pt_core_news_sm</code>) que marcam pessoa, local e organização com rapidez e custo zero. Para campos do seu negócio (número do pedido, nome do produto, cláusula de multa), um <strong class="text-neutral-100">LLM com esquema JSON</strong> costuma ser mais flexível: você descreve os campos e o modelo preenche.</p> <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t3-p3"><strong>JSON Schema</strong> é uma descrição formal dos campos, tipos e obrigatoriedades de um JSON. O Ollama aceita esse esquema no parâmetro <code>format</code> e restringe a geração para que a resposta caiba nele. <strong>Etiquetas BIO</strong> (Begin, Inside, Outside) são o jeito clássico de marcar entidades palavra por palavra no treino de modelos de NER.</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque"> <h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3> <p class="text-neutral-300">Extração de informação: localizar trechos com significado específico dentro do texto livre e devolvê-los organizados por tipo, prontos para ir a um banco de dados ou a outra etapa do pipeline.</p> </div> <figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6"> <svg aria-label="Uma frase sobre contratação é decomposta em cinco cartões de entidade: organização Loja Sol, pessoa Ana Lima, local São Paulo, valor R$ 4.000 e data 03/02/2026, que seguem para um registro estruturado em JSON." class="w-full h-auto" role="img" viewbox="0 0 900 250"> <defs> <marker id="m27-ahc" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> </defs> <rect fill="url(#m27-grid)" height="250" width="900"></rect> <g font-family="Inter,sans-serif"> <text fill="#94a3b8" font-size="12" text-anchor="middle" x="450" y="28">texto de entrada</text> <text fill="#eff6ff" font-size="16" font-weight="600" text-anchor="middle" x="450" y="54">"A Loja Sol contratou Ana Lima em São Paulo por R$ 4.000 em 03/02/2026."</text> <g filter="url(#m27-glow)"> <rect fill="#0e1626" height="64" rx="12" stroke="#60a5fa" stroke-width="2" width="160" x="20" y="90"></rect> <rect fill="#0e1626" height="64" rx="12" stroke="#60a5fa" stroke-width="2" width="160" x="196" y="90"></rect> <rect fill="#0e1b26" height="64" rx="12" stroke="#697B93" stroke-width="2" width="160" x="372" y="90"></rect> <rect fill="#0e1b26" height="64" rx="12" stroke="#697B93" stroke-width="2" width="160" x="548" y="90"></rect> <rect fill="#0e1626" height="64" rx="12" stroke="#60a5fa" stroke-width="2" width="160" x="724" y="90"></rect> </g> <text fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle" x="100" y="112">ORGANIZAÇão</text> <text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="100" y="136">Loja Sol</text> <text fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle" x="276" y="112">PESSOA</text> <text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="276" y="136">Ana Lima</text> <text fill="#bae6fd" font-size="11" font-weight="700" text-anchor="middle" x="452" y="112">LOCAL</text> <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="452" y="136">São Paulo</text> <text fill="#bae6fd" font-size="11" font-weight="700" text-anchor="middle" x="628" y="112">VALOR</text> <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="628" y="136">R$ 4.000</text> <text fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle" x="804" y="112">DATA</text> <text fill="#eff6ff" font-size="15" font-weight="700" text-anchor="middle" x="804" y="136">03/02/2026</text> <path d="M100,156 L100,176 L804,176 L804,156 M276,156 L276,176 M452,156 L452,176 M628,156 L628,176" fill="none" stroke="#60a5fa" stroke-opacity="0.6" stroke-width="1.5"></path> <path class="m27-flow" d="M450,176 L450,198" fill="none" marker-end="url(#m27-ahc)" stroke="#697B93" stroke-width="2"></path> <rect fill="#0e1b26" height="34" rx="10" stroke="#697B93" stroke-width="2" width="340" x="280" y="204"></rect> <text fill="#e0f2fe" font-size="13" font-weight="600" text-anchor="middle" x="450" y="226">registro JSON → banco ou planilha</text> </g> </svg> <figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-blue-400">Como ler:</strong> a frase de cima é o que chega; cada cartão é um trecho copiado da frase com o seu tipo. Repare que nenhum cartão contém informação que não estava no texto — essa é a regra que o seu código precisa conferir, porque um LLM pode "completar" um campo vazio com algo plausível.</figcaption> </figure> <div class="bg-black/40 rounded-xl border border-dark-600 mb-6 overflow-hidden" data-copy-box=""> <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-dark-600"> <p class="text-sm"><strong class="text-blue-400">Objetivo:</strong> <span class="text-neutral-300">extrair entidades com esquema JSON e checar se nada foi inventado.</span></p> <button class="px-3 py-1 text-xs bg-dark-600 hover:bg-dark-500 rounded-md" data-label-ok="Copiado" onclick="copyCode(this)" type="button">Copiar</button> </div> <pre class="code-dark p-4 text-sm text-neutral-200 bg-dark-900"># Instalação: pip install requests   |   ollama pull qwen2.5:7b
 import json, requests
 
 CAMPOS = ["pessoas", "organizacoes", "locais", "datas", "valores"]
@@ -797,7 +325,7 @@ def extrair(texto: str) -&gt; dict:
         "options": {"temperature": 0},
         "messages": [
             {"role": "system", "content": "Extraia as entidades do texto. Copie cada trecho "
-             "exatamente como aparece. Nêo invente: use lista vazia quando nêo houver."},
+             "exatamente como aparece. Não invente: use lista vazia quando não houver."},
             {"role": "user", "content": texto},
         ],
     }, timeout=120)
@@ -808,189 +336,11 @@ texto = "&lt;cole um parágrafo de contrato, notícia ou e-mail&gt;"
 ents = extrair(texto)
 print(json.dumps(ents, ensure_ascii=False, indent=2))
 
-# Checagem anti-invençêo: todo trecho precisa existir literalmente no texto
+# Checagem anti-invenção: todo trecho precisa existir literalmente no texto
 for tipo, itens in ents.items():
     for item in itens:
         if item not in texto:
-            print(f"ATENÇêO [{tipo}] nêo está no texto: {item!r}")</pre>
-<p class="px-4 py-3 border-t border-dark-600 text-xs text-neutral-400"><strong class="text-neutral-300">Como verificar:</strong> com a frase do diagrama, a saída deve ter as cinco listas preenchidas e nenhuma linha "ATENÇêO". Depois cole um texto sem datas: <code>datas</code> deve voltar vazia. Se aparecer um aviso, o modelo reescreveu ou inventou um trecho — trate como erro, nêo como acerto.</p>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-primary font-semibold mb-1">💡 Dica</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t3-p4">Para entidades padrêo em grande volume, teste o spaCy antes: <code>pip install spacy</code> e <code>python -m spacy download pt_core_news_sm</code>. Ele roda em CPU, sem GPU, e serve de base de comparaçêo para o LLM.</p>
-</div>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t3-p5" data-sum="porque">Boa parte do valor de NLP em empresas está em tirar dados de documentos: notas, contratos, laudos, currículos, e-mails. Saber extrair com esquema e verificar contra o texto original é o que separa uma demonstraçêo de um processo em que se pode confiar.</p>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">NER</div><div class="text-xs text-neutral-400">nomes com tipo</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">JSON Schema</div><div class="text-xs text-neutral-400">o formato obrigatório</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Ancoragem</div><div class="text-xs text-neutral-400">trecho existe no texto</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">spaCy</div><div class="text-xs text-neutral-400">NER pronto, em CPU</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 4 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-7#topico-4" id="topico-4" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold pt-1" data-sub="dividir, resumir e juntar sem perder o fio">📄 Resumir textos longos</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t4-p1">Resumir parece simples até o documento passar de algumas dezenas de páginas. Mesmo com janelas de contexto grandes, modelos tendem a dar menos atençêo ao miolo de textos muito longos, e um resumo único esconde de onde veio cada afirmaçêo. O método robusto é <strong class="text-neutral-100">dividir, resumir as partes e depois juntar</strong>, guardando a referência de cada trecho.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t4-p2">Há dois tipos de resumo. O <strong class="text-blue-400">extrativo</strong> escolhe frases do original e as copia — seguro, porque nada é reescrito. O <strong class="text-blue-400">abstrativo</strong> reescreve com outras palavras — mais fluido, mas pode distorcer. Em textos jurídicos, médicos ou financeiros, um meio-termo funciona bem: resumo abstrativo com citaçêo literal dos trechos que sustentam cada ponto.</p>
-<div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t4-p3"><strong>Chunking</strong> é dividir o documento em trechos (chunks) de tamanho controlado, de preferência respeitando seções e parágrafos. <strong>Sobreposiçêo</strong> (<em>overlap</em>) é repetir um pedaço do fim de um trecho no começo do próximo para nêo cortar uma ideia ao meio. <strong>Map-reduce</strong> é aplicar a mesma operaçêo em cada trecho (map) e depois combinar os resultados (reduce).</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3>
-<p class="text-neutral-300">Resumo em etapas: o documento é dividido em trechos, cada trecho recebe um resumo parcial com referência à origem e, no fim, um resumo final combina os parciais seguindo o formato que o leitor precisa.</p>
-</div>
-<!-- SVG 3: map-reduce -->
-<figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
-<svg aria-label="Diagrama map-reduce: um documento longo é dividido em quatro trechos; cada trecho gera um resumo parcial com referência; os quatro resumos parciais convergem para um resumo final." class="w-full h-auto" role="img" viewbox="0 0 900 270">
-<rect fill="url(#m27-grid)" height="270" width="900"></rect>
-<g font-family="Inter,sans-serif">
-<text fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle" x="90" y="24">ENTRADA</text>
-<text fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle" x="295" y="24">1 · DIVIDIR</text>
-<text fill="#bae6fd" font-size="12" font-weight="700" text-anchor="middle" x="525" y="24">2 · MAP</text>
-<text fill="#bae6fd" font-size="12" font-weight="700" text-anchor="middle" x="785" y="24">3 · REDUCE</text>
-<rect fill="#0e1626" filter="url(#m27-glow)" height="120" rx="12" stroke="#60a5fa" stroke-width="2" width="140" x="20" y="90"></rect>
-<text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="90" y="142">documento</text>
-<text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="90" y="162">longo</text>
-<g fill="#0e1626" stroke="#60a5fa" stroke-width="1.8">
-<rect height="36" rx="8" width="150" x="220" y="44"></rect>
-<rect height="36" rx="8" width="150" x="220" y="100"></rect>
-<rect height="36" rx="8" width="150" x="220" y="156"></rect>
-<rect height="36" rx="8" width="150" x="220" y="212"></rect>
-</g>
-<g fill="#dbeafe" font-size="13" text-anchor="middle">
-<text x="295" y="67">trecho 1 · p. 1–8</text>
-<text x="295" y="123">trecho 2 · p. 8–16</text>
-<text x="295" y="179">trecho 3 · p. 16–24</text>
-<text x="295" y="235">trecho 4 · p. 24–30</text>
-</g>
-<g fill="#0e1b26" stroke="#697B93" stroke-width="1.8">
-<rect height="36" rx="8" width="150" x="450" y="44"></rect>
-<rect height="36" rx="8" width="150" x="450" y="100"></rect>
-<rect height="36" rx="8" width="150" x="450" y="156"></rect>
-<rect height="36" rx="8" width="150" x="450" y="212"></rect>
-</g>
-<g fill="#e0f2fe" font-size="13" text-anchor="middle">
-<text x="525" y="67">resumo 1 + fonte</text>
-<text x="525" y="123">resumo 2 + fonte</text>
-<text x="525" y="179">resumo 3 + fonte</text>
-<text x="525" y="235">resumo 4 + fonte</text>
-</g>
-<g fill="none" stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.6">
-<path d="M162,150 L218,62 M162,150 L218,118 M162,150 L218,174 M162,150 L218,230"></path>
-<path class="m27-flow" d="M372,62 L446,62 M372,118 L446,118 M372,174 L446,174 M372,230 L446,230"></path>
-</g>
-<g fill="none" stroke="#697B93" stroke-opacity="0.8" stroke-width="1.6">
-<path d="M602,62 L688,140 M602,118 L688,145 M602,174 L688,150 M602,230 L688,155"></path>
-</g>
-<rect fill="#0e1b26" filter="url(#m27-glow)" height="80" rx="14" stroke="#697B93" stroke-width="2.5" width="190" x="690" y="108"></rect>
-<text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="785" y="142">resumo final</text>
-<text fill="#bae6fd" font-size="12" text-anchor="middle" x="785" y="162">no formato do leitor</text>
-</g>
-</svg>
-<figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-blue-400">Como ler:</strong> as colunas sêo etapas. Cada resumo parcial carrega a página de onde veio, e o resumo final só pode usar o que está nos parciais. Quando alguém perguntar "de onde saiu isso?", você segue as linhas de volta até o trecho. As etapas de map podem rodar em paralelo.</figcaption>
-</figure>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-4"><p class="text-blue-400 font-semibold text-sm mb-1">Para quem decide</p><p class="text-xs text-neutral-300" data-ARCKHÉ-block="m2-7-t4-p4">Cinco pontos, riscos primeiro, cada um com a página de origem. Termine com "o que falta decidir".</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-4"><p class="text-blue-400 font-semibold text-sm mb-1">Para quem executa</p><p class="text-xs text-neutral-300" data-ARCKHÉ-block="m2-7-t4-p5">Lista de obrigações, prazos e responsáveis em tabela. Nada de parágrafos longos.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-4"><p class="text-blue-400 font-semibold text-sm mb-1">Para o sistema</p><p class="text-xs text-neutral-300" data-ARCKHÉ-block="m2-7-t4-p6">JSON com campos fixos (tema, partes, datas, valores) para indexar e filtrar depois.</p></div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-primary font-semibold mb-1">💡 Dica</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t4-p7">Divida por estrutura (títulos, cláusulas, seções), nêo por número fixo de caracteres. Um corte no meio de uma cláusula gera dois resumos parciais errados.</p>
-</div>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t4-p8" data-sum="porque">Relatórios, atas, processos e manuais sêo longos e lidos com pressa. Um resumo rastreável economiza horas de leitura sem esconder de onde veio cada conclusêo — e o mesmo padrêo de dividir, processar e juntar serve para traduçêo, extraçêo e revisêo de documentos grandes.</p>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Extrativo</div><div class="text-xs text-neutral-400">copia frases do original</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Abstrativo</div><div class="text-xs text-neutral-400">reescreve com outras palavras</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Chunking</div><div class="text-xs text-neutral-400">trechos pela estrutura</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Map-reduce</div><div class="text-xs text-neutral-400">resumir partes, depois juntar</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 5 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-7#topico-5" id="topico-5" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold pt-1" data-sub="embeddings e similaridade de cosseno">🔎 Busca semântica</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t5-p1">A busca por palavra-chave só acha o que tem a mesma palavra. Quem pergunta "minha encomenda nêo chegou" nêo encontra o texto "prazo de entrega" — embora seja exatamente o que procura. A <strong class="text-blue-400">busca semântica</strong> compara significados: transforma pergunta e documentos em vetores e devolve os documentos cujos vetores estêo mais próximos.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t5-p2">Essa é a peça central do RAG (geraçêo aumentada por recuperaçêo), visto no módulo sobre bases de conhecimento: antes de responder, o sistema busca os trechos relevantes e os entrega ao LLM. Em produçêo, os vetores ficam num banco próprio — <strong class="text-neutral-100">pgvector</strong> no Postgres, <strong class="text-neutral-100">Qdrant</strong> ou <strong class="text-neutral-100">Chroma</strong>. Para aprender, um array do NumPy basta.</p>
-<div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t5-p3"><strong>Similaridade de cosseno</strong> mede o ângulo entre dois vetores: perto de 1, apontam para o mesmo lado (significados parecidos); perto de 0, nêo têm relaçêo. Se os vetores forem <strong>normalizados</strong> (comprimento 1), o cosseno vira um simples produto escalar. <strong>Busca híbrida</strong> combina palavra-chave e vetor, útil quando códigos e nomes exatos importam.</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3>
-<p class="text-neutral-300">Busca por proximidade de significado: um modelo de embeddings converte textos em vetores, e a consulta devolve os textos mais próximos da pergunta pelo cosseno, mesmo sem palavras em comum.</p>
-</div>
-<!-- SVG 4: espaço vetorial -->
-<figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6">
-<svg aria-label="Mapa bidimensional de embeddings com três grupos de pontos: entrega, pagamento e elogios. A pergunta 'minha encomenda nêo chegou' aparece como estrela ao lado do grupo de entrega, ligada ao ponto mais próximo." class="w-full h-auto" role="img" viewbox="0 0 900 300">
-<rect fill="url(#m27-grid)" height="300" width="900"></rect>
-<g font-family="Inter,sans-serif">
-<path d="M60,270 L860,270 M60,270 L60,30" fill="none" stroke="#475569" stroke-width="1.5"></path>
-<text fill="#94a3b8" font-size="11" x="70" y="290">projeçêo em 2D de vetores com centenas de dimensões (ilustrativo)</text>
-<g fill="#60a5fa" filter="url(#m27-glow)">
-<circle cx="170" cy="90" r="7"></circle><circle cx="205" cy="70" r="7"></circle><circle cx="200" cy="115" r="7"></circle><circle cx="240" cy="95" r="7"></circle>
-</g>
-<text fill="#bfdbfe" font-size="13" font-weight="700" x="150" y="148">entrega e frete</text>
-<g fill="#697B93" filter="url(#m27-glow)">
-<circle cx="520" cy="200" r="7"></circle><circle cx="555" cy="180" r="7"></circle><circle cx="560" cy="225" r="7"></circle><circle cx="595" cy="205" r="7"></circle>
-</g>
-<text fill="#bae6fd" font-size="13" font-weight="700" x="505" y="256">pagamento e boleto</text>
-<g fill="#93c5fd" filter="url(#m27-glow)">
-<circle cx="720" cy="70" r="7"></circle><circle cx="755" cy="55" r="7"></circle><circle cx="760" cy="95" r="7"></circle><circle cx="795" cy="75" r="7"></circle>
-</g>
-<text fill="#dbeafe" font-size="13" font-weight="700" x="715" y="128">elogios</text>
-<path d="M310,150 L318,166 L336,168 L322,180 L326,198 L310,188 L294,198 L298,180 L284,168 L302,166 Z" fill="#f0f9ff" filter="url(#m27-glow)"></path>
-<path class="m27-flow" d="M300,165 L246,104" fill="none" stroke="#f0f9ff" stroke-width="2"></path>
-<text fill="#f8fafc" font-size="13" font-weight="700" x="345" y="186">pergunta: "minha encomenda</text>
-<text fill="#f8fafc" font-size="13" font-weight="700" x="345" y="204">nêo chegou"</text>
-<text fill="#f0f9ff" font-size="12" x="290" y="128">mais próximo</text>
-</g>
-</svg>
-<figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-blue-400">Como ler:</strong> cada ponto é um texto; textos sobre o mesmo assunto ficam juntos, mesmo usando palavras diferentes. A estrela é a pergunta: a busca devolve os pontos do grupo mais próximo. A projeçêo em 2D é só para visualizar — a distância real é calculada em todas as dimensões.</figcaption>
-</figure>
-<!-- COPY-RUN: busca semântica -->
-<div class="bg-black/40 rounded-xl border border-dark-600 mb-6 overflow-hidden" data-copy-box="">
-<div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-dark-600">
-<p class="text-sm"><strong class="text-blue-400">Experimente:</strong> <span class="text-neutral-300">busca semântica local com <code>nomic-embed-text</code>.</span></p>
-<button class="px-3 py-1 text-xs bg-dark-600 hover:bg-dark-500 rounded-md" data-label-ok="Copiado" onclick="copyCode(this)" type="button">Copiar</button>
-</div>
-<pre class="code-dark p-4 text-sm text-neutral-200 bg-dark-900"># Instalaçêo: pip install requests numpy   |   ollama pull nomic-embed-text
+            print(f"ATENÇão [{tipo}] não está no texto: {item!r}")</pre> <p class="px-4 py-3 border-t border-dark-600 text-xs text-neutral-400"><strong class="text-neutral-300">Como verificar:</strong> com a frase do diagrama, a saída deve ter as cinco listas preenchidas e nenhuma linha "ATENÇão". Depois cole um texto sem datas: <code>datas</code> deve voltar vazia. Se aparecer um aviso, o modelo reescreveu ou inventou um trecho — trate como erro, não como acerto.</p> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6"> <p class="text-sm text-primary font-semibold mb-1">💡 Dica</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t3-p4">Para entidades padrão em grande volume, teste o spaCy antes: <code>pip install spacy</code> e <code>python -m spacy download pt_core_news_sm</code>. Ele roda em CPU, sem GPU, e serve de base de comparação para o LLM.</p> </div> <h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t3-p5" data-sum="porque">Boa parte do valor de NLP em empresas está em tirar dados de documentos: notas, contratos, laudos, currículos, e-mails. Saber extrair com esquema e verificar contra o texto original é o que separa uma demonstração de um processo em que se pode confiar.</p> <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">NER</div><div class="text-xs text-neutral-400">nomes com tipo</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">JSON Schema</div><div class="text-xs text-neutral-400">o formato obrigatório</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Ancoragem</div><div class="text-xs text-neutral-400">trecho existe no texto</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">spaCy</div><div class="text-xs text-neutral-400">NER pronto, em CPU</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-7#topico-4" id="topico-4" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold pt-1" data-sub="dividir, resumir e juntar sem perder o fio">📄 Resumir textos longos</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t4-p1">Resumir parece simples até o documento passar de algumas dezenas de páginas. Mesmo com janelas de contexto grandes, modelos tendem a dar menos atenção ao miolo de textos muito longos, e um resumo único esconde de onde veio cada afirmação. O método robusto é <strong class="text-neutral-100">dividir, resumir as partes e depois juntar</strong>, guardando a referência de cada trecho.</p> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t4-p2">Há dois tipos de resumo. O <strong class="text-blue-400">extrativo</strong> escolhe frases do original e as copia — seguro, porque nada é reescrito. O <strong class="text-blue-400">abstrativo</strong> reescreve com outras palavras — mais fluido, mas pode distorcer. Em textos jurídicos, médicos ou financeiros, um meio-termo funciona bem: resumo abstrativo com citação literal dos trechos que sustentam cada ponto.</p> <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t4-p3"><strong>Chunking</strong> é dividir o documento em trechos (chunks) de tamanho controlado, de preferência respeitando seções e parágrafos. <strong>Sobreposição</strong> (<em>overlap</em>) é repetir um pedaço do fim de um trecho no começo do próximo para não cortar uma ideia ao meio. <strong>Map-reduce</strong> é aplicar a mesma operação em cada trecho (map) e depois combinar os resultados (reduce).</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque"> <h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3> <p class="text-neutral-300">Resumo em etapas: o documento é dividido em trechos, cada trecho recebe um resumo parcial com referência à origem e, no fim, um resumo final combina os parciais seguindo o formato que o leitor precisa.</p> </div> <figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6"> <svg aria-label="Diagrama map-reduce: um documento longo é dividido em quatro trechos; cada trecho gera um resumo parcial com referência; os quatro resumos parciais convergem para um resumo final." class="w-full h-auto" role="img" viewbox="0 0 900 270"> <rect fill="url(#m27-grid)" height="270" width="900"></rect> <g font-family="Inter,sans-serif"> <text fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle" x="90" y="24">ENTRADA</text> <text fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle" x="295" y="24">1 · DIVIDIR</text> <text fill="#bae6fd" font-size="12" font-weight="700" text-anchor="middle" x="525" y="24">2 · MAP</text> <text fill="#bae6fd" font-size="12" font-weight="700" text-anchor="middle" x="785" y="24">3 · REDUCE</text> <rect fill="#0e1626" filter="url(#m27-glow)" height="120" rx="12" stroke="#60a5fa" stroke-width="2" width="140" x="20" y="90"></rect> <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="90" y="142">documento</text> <text fill="#eff6ff" font-size="14" font-weight="700" text-anchor="middle" x="90" y="162">longo</text> <g fill="#0e1626" stroke="#60a5fa" stroke-width="1.8"> <rect height="36" rx="8" width="150" x="220" y="44"></rect> <rect height="36" rx="8" width="150" x="220" y="100"></rect> <rect height="36" rx="8" width="150" x="220" y="156"></rect> <rect height="36" rx="8" width="150" x="220" y="212"></rect> </g> <g fill="#dbeafe" font-size="13" text-anchor="middle"> <text x="295" y="67">trecho 1 · p. 1–8</text> <text x="295" y="123">trecho 2 · p. 8–16</text> <text x="295" y="179">trecho 3 · p. 16–24</text> <text x="295" y="235">trecho 4 · p. 24–30</text> </g> <g fill="#0e1b26" stroke="#697B93" stroke-width="1.8"> <rect height="36" rx="8" width="150" x="450" y="44"></rect> <rect height="36" rx="8" width="150" x="450" y="100"></rect> <rect height="36" rx="8" width="150" x="450" y="156"></rect> <rect height="36" rx="8" width="150" x="450" y="212"></rect> </g> <g fill="#e0f2fe" font-size="13" text-anchor="middle"> <text x="525" y="67">resumo 1 + fonte</text> <text x="525" y="123">resumo 2 + fonte</text> <text x="525" y="179">resumo 3 + fonte</text> <text x="525" y="235">resumo 4 + fonte</text> </g> <g fill="none" stroke="#60a5fa" stroke-opacity="0.7" stroke-width="1.6"> <path d="M162,150 L218,62 M162,150 L218,118 M162,150 L218,174 M162,150 L218,230"></path> <path class="m27-flow" d="M372,62 L446,62 M372,118 L446,118 M372,174 L446,174 M372,230 L446,230"></path> </g> <g fill="none" stroke="#697B93" stroke-opacity="0.8" stroke-width="1.6"> <path d="M602,62 L688,140 M602,118 L688,145 M602,174 L688,150 M602,230 L688,155"></path> </g> <rect fill="#0e1b26" filter="url(#m27-glow)" height="80" rx="14" stroke="#697B93" stroke-width="2.5" width="190" x="690" y="108"></rect> <text fill="#e0f2fe" font-size="15" font-weight="700" text-anchor="middle" x="785" y="142">resumo final</text> <text fill="#bae6fd" font-size="12" text-anchor="middle" x="785" y="162">no formato do leitor</text> </g> </svg> <figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-blue-400">Como ler:</strong> as colunas são etapas. Cada resumo parcial carrega a página de onde veio, e o resumo final só pode usar o que está nos parciais. Quando alguém perguntar "de onde saiu isso?", você segue as linhas de volta até o trecho. As etapas de map podem rodar em paralelo.</figcaption> </figure> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 border border-dark-600 rounded-xl p-4"><p class="text-blue-400 font-semibold text-sm mb-1">Para quem decide</p><p class="text-xs text-neutral-300" data-arckhé-block="m2-7-t4-p4">Cinco pontos, riscos primeiro, cada um com a página de origem. Termine com "o que falta decidir".</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-4"><p class="text-blue-400 font-semibold text-sm mb-1">Para quem executa</p><p class="text-xs text-neutral-300" data-arckhé-block="m2-7-t4-p5">Lista de obrigações, prazos e responsáveis em tabela. Nada de parágrafos longos.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-4"><p class="text-blue-400 font-semibold text-sm mb-1">Para o sistema</p><p class="text-xs text-neutral-300" data-arckhé-block="m2-7-t4-p6">JSON com campos fixos (tema, partes, datas, valores) para indexar e filtrar depois.</p></div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6"> <p class="text-sm text-primary font-semibold mb-1">💡 Dica</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t4-p7">Divida por estrutura (títulos, cláusulas, seções), não por número fixo de caracteres. Um corte no meio de uma cláusula gera dois resumos parciais errados.</p> </div> <h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t4-p8" data-sum="porque">Relatórios, atas, processos e manuais são longos e lidos com pressa. Um resumo rastreável economiza horas de leitura sem esconder de onde veio cada conclusão — e o mesmo padrão de dividir, processar e juntar serve para tradução, extração e revisão de documentos grandes.</p> <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Extrativo</div><div class="text-xs text-neutral-400">copia frases do original</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Abstrativo</div><div class="text-xs text-neutral-400">reescreve com outras palavras</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Chunking</div><div class="text-xs text-neutral-400">trechos pela estrutura</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Map-reduce</div><div class="text-xs text-neutral-400">resumir partes, depois juntar</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-7#topico-5" id="topico-5" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold pt-1" data-sub="embeddings e similaridade de cosseno">🔎 Busca semântica</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t5-p1">A busca por palavra-chave só acha o que tem a mesma palavra. Quem pergunta "minha encomenda não chegou" não encontra o texto "prazo de entrega" — embora seja exatamente o que procura. A <strong class="text-blue-400">busca semântica</strong> compara significados: transforma pergunta e documentos em vetores e devolve os documentos cujos vetores estão mais próximos.</p> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t5-p2">Essa é a peça central do RAG (geração aumentada por recuperação), visto no módulo sobre bases de conhecimento: antes de responder, o sistema busca os trechos relevantes e os entrega ao LLM. Em produção, os vetores ficam num banco próprio — <strong class="text-neutral-100">pgvector</strong> no Postgres, <strong class="text-neutral-100">Qdrant</strong> ou <strong class="text-neutral-100">Chroma</strong>. Para aprender, um array do NumPy basta.</p> <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t5-p3"><strong>Similaridade de cosseno</strong> mede o ângulo entre dois vetores: perto de 1, apontam para o mesmo lado (significados parecidos); perto de 0, não têm relação. Se os vetores forem <strong>normalizados</strong> (comprimento 1), o cosseno vira um simples produto escalar. <strong>Busca híbrida</strong> combina palavra-chave e vetor, útil quando códigos e nomes exatos importam.</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque"> <h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3> <p class="text-neutral-300">Busca por proximidade de significado: um modelo de embeddings converte textos em vetores, e a consulta devolve os textos mais próximos da pergunta pelo cosseno, mesmo sem palavras em comum.</p> </div> <figure class="svg-frame rounded-2xl border border-blue-500/30 bg-dark-900/40 p-3 sm:p-4 mb-6"> <svg aria-label="Mapa bidimensional de embeddings com três grupos de pontos: entrega, pagamento e elogios. A pergunta 'minha encomenda não chegou' aparece como estrela ao lado do grupo de entrega, ligada ao ponto mais próximo." class="w-full h-auto" role="img" viewbox="0 0 900 300"> <rect fill="url(#m27-grid)" height="300" width="900"></rect> <g font-family="Inter,sans-serif"> <path d="M60,270 L860,270 M60,270 L60,30" fill="none" stroke="#475569" stroke-width="1.5"></path> <text fill="#94a3b8" font-size="11" x="70" y="290">projeção em 2D de vetores com centenas de dimensões (ilustrativo)</text> <g fill="#60a5fa" filter="url(#m27-glow)"> <circle cx="170" cy="90" r="7"></circle><circle cx="205" cy="70" r="7"></circle><circle cx="200" cy="115" r="7"></circle><circle cx="240" cy="95" r="7"></circle> </g> <text fill="#bfdbfe" font-size="13" font-weight="700" x="150" y="148">entrega e frete</text> <g fill="#697B93" filter="url(#m27-glow)"> <circle cx="520" cy="200" r="7"></circle><circle cx="555" cy="180" r="7"></circle><circle cx="560" cy="225" r="7"></circle><circle cx="595" cy="205" r="7"></circle> </g> <text fill="#bae6fd" font-size="13" font-weight="700" x="505" y="256">pagamento e boleto</text> <g fill="#93c5fd" filter="url(#m27-glow)"> <circle cx="720" cy="70" r="7"></circle><circle cx="755" cy="55" r="7"></circle><circle cx="760" cy="95" r="7"></circle><circle cx="795" cy="75" r="7"></circle> </g> <text fill="#dbeafe" font-size="13" font-weight="700" x="715" y="128">elogios</text> <path d="M310,150 L318,166 L336,168 L322,180 L326,198 L310,188 L294,198 L298,180 L284,168 L302,166 Z" fill="#f0f9ff" filter="url(#m27-glow)"></path> <path class="m27-flow" d="M300,165 L246,104" fill="none" stroke="#f0f9ff" stroke-width="2"></path> <text fill="#f8fafc" font-size="13" font-weight="700" x="345" y="186">pergunta: "minha encomenda</text> <text fill="#f8fafc" font-size="13" font-weight="700" x="345" y="204">não chegou"</text> <text fill="#f0f9ff" font-size="12" x="290" y="128">mais próximo</text> </g> </svg> <figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-blue-400">Como ler:</strong> cada ponto é um texto; textos sobre o mesmo assunto ficam juntos, mesmo usando palavras diferentes. A estrela é a pergunta: a busca devolve os pontos do grupo mais próximo. A projeção em 2D é só para visualizar — a distância real é calculada em todas as dimensões.</figcaption> </figure> <div class="bg-black/40 rounded-xl border border-dark-600 mb-6 overflow-hidden" data-copy-box=""> <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-dark-600"> <p class="text-sm"><strong class="text-blue-400">Experimente:</strong> <span class="text-neutral-300">busca semântica local com <code>nomic-embed-text</code>.</span></p> <button class="px-3 py-1 text-xs bg-dark-600 hover:bg-dark-500 rounded-md" data-label-ok="Copiado" onclick="copyCode(this)" type="button">Copiar</button> </div> <pre class="code-dark p-4 text-sm text-neutral-200 bg-dark-900"># Instalação: pip install requests numpy   |   ollama pull nomic-embed-text
 import requests
 import numpy as np
 
@@ -1003,9 +353,9 @@ def embed(textos: list[str]) -&gt; np.ndarray:
 
 # O nomic-embed-text recomenda prefixos diferentes para documento e consulta
 docs = [
-    "O prazo de entrega é de 5 a 10 dias úteis após a confirmaçêo do pagamento.",
+    "O prazo de entrega é de 5 a 10 dias úteis após a confirmação do pagamento.",
     "Boletos vencidos podem ser reemitidos na área do cliente.",
-    "Trocas sêo aceitas em até 7 dias corridos após o recebimento.",
+    "Trocas são aceitas em até 7 dias corridos após o recebimento.",
     "&lt;acrescente aqui trechos da sua própria base, um por item&gt;",
 ]
 D = embed(["search_document: " + d for d in docs])
@@ -1016,132 +366,13 @@ def buscar(pergunta: str, k: int = 2) -&gt; None:
     for i in np.argsort(-notas)[:k]:
         print(f"{notas[i]:.3f}  {docs[i]}")
 
-buscar("minha encomenda ainda nêo chegou")</pre>
-<p class="px-4 py-3 border-t border-dark-600 text-xs text-neutral-400"><strong class="text-neutral-300">Como verificar:</strong> o primeiro resultado deve ser a frase do prazo de entrega, mesmo sem a palavra "encomenda" nela. Troque a pergunta por "posso devolver a camiseta?" — a frase de trocas deve subir para o topo. As notas mudam de modelo para modelo; compare a ordem, nêo o valor absoluto.</p>
-</div>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t5-p4" data-sum="porque">Busca semântica é a base de assistentes que respondem com documentos da empresa, de deduplicaçêo de chamados e de recomendaçêo de conteúdo. Entender o vetor e a métrica permite diagnosticar por que uma busca falha — antes de culpar o LLM pela resposta ruim.</p>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Embedding</div><div class="text-xs text-neutral-400">texto como vetor</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Cosseno</div><div class="text-xs text-neutral-400">proximidade de sentido</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Banco vetorial</div><div class="text-xs text-neutral-400">pgvector, Qdrant, Chroma</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Busca híbrida</div><div class="text-xs text-neutral-400">palavra-chave + vetor</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 6 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-7#topico-6" id="topico-6" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold pt-1" data-sub="detecçêo, traduçêo e armadilhas do PT-BR">🌍 Português e outros idiomas</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t6-p1">A maior parte dos dados de treino dos modelos ainda é em inglês. Os LLMs atuais lidam bem com português, mas aparecem diferenças: mais tokens para o mesmo conteúdo, gírias e regionalismos mal interpretados, confusêo entre português do Brasil e de Portugal e erros em formatos locais — CPF, CEP, datas no formato dia/mês, vírgula decimal, "R$ 1.234,56".</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t6-p2">Para traduçêo, você tem modelos dedicados abertos, como o <strong class="text-neutral-100">NLLB</strong> da Meta, e os LLMs gerais, que traduzem bem e ainda seguem instruções de tom e glossário. Para sistemas que recebem textos em várias línguas, o padrêo é <strong class="text-neutral-100">detectar o idioma primeiro</strong> e decidir: processar no idioma original com um modelo multilíngue ou traduzir antes.</p>
-<div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t6-p3"><strong>Modelo multilíngue</strong> é treinado em vários idiomas ao mesmo tempo e coloca frases equivalentes perto no espaço de embeddings — por isso uma pergunta em português pode achar um documento em espanhol. <strong>Glossário</strong>, em traduçêo, é a lista de termos que devem ser traduzidos sempre do mesmo jeito (ou nêo traduzidos, como nomes de produto).</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3>
-<p class="text-neutral-300">É tratar idioma e formato local como parte do problema: detectar a língua, escolher modelo e prompt adequados, padronizar números, datas e documentos brasileiros e testar com textos reais do seu público.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">✓ Funciona bem</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Pedir explicitamente "português do Brasil" no prompt de sistema.</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Converter "R$ 1.234,56" e "03/02/2026" com código, nêo com o modelo.</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Validar CPF e CNPJ pelo dígito verificador depois da extraçêo.</span></li>
-<li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Glossário fixo no prompt de traduçêo para termos da empresa.</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Armadilhas comuns</h4>
-<ul class="space-y-3 text-neutral-300 text-sm">
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Testar só com textos em inglês e publicar para clientes brasileiros.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Deixar o modelo interpretar "02/03" sem saber o formato de data.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Ignorar textos com erros de digitaçêo e abreviações de WhatsApp.</span></li>
-<li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Traduzir e depois extrair, perdendo nomes e valores originais.</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-primary font-semibold mb-1">💡 Dica</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t6-p4">Monte seu conjunto de testes com mensagens como o seu cliente escreve de verdade — com "vc", "pq", erros e áudio transcrito. Modelos que vêo bem em texto limpo podem cair bastante em texto informal, e só o teste mostra quanto.</p>
-</div>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t6-p5" data-sum="porque">Exemplos, tutoriais e benchmarks costumam ser em inglês. Quem constrói para o público brasileiro precisa conhecer as falhas típicas em português e os formatos locais — é aí que um sistema que "funcionou no teste" quebra com o primeiro cliente real.</p>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Detecçêo de idioma</div><div class="text-xs text-neutral-400">primeiro passo do pipeline</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Multilíngue</div><div class="text-xs text-neutral-400">idiomas no mesmo espaço</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Formato local</div><div class="text-xs text-neutral-400">datas, moeda, CPF</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Glossário</div><div class="text-xs text-neutral-400">termos sempre iguais</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- TÓPICO 7 -->
-<section class="mb-16" data-ARCKHÉ-topic="modulo-2-7#topico-7" id="topico-7" style="scroll-margin-top:5rem">
-<div class="flex items-start gap-4 mb-4">
-<span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">7</span>
-<h2 class="text-2xl font-bold pt-1" data-sub="conjunto de testes antes de confiar">🧪 Pipeline e avaliaçêo</h2>
-</div>
-<div class="ml-0 sm:ml-16">
-<div class="flex justify-start mb-5">
-<button aria-pressed="false" data-ARCKHÉ-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button>
-</div>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t7-p1">Um <strong class="text-blue-400">pipeline de texto</strong> encadeia as etapas deste módulo: normalizar, detectar idioma, classificar, extrair, validar e gravar. Cada etapa tem entrada e saída definidas, e cada uma pode falhar. Sem medir, você nêo sabe qual etapa errou nem se uma troca de modelo ou de prompt melhorou ou piorou o resultado.</p>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t7-p2">A ferramenta para isso é o <strong class="text-neutral-100">conjunto de testes</strong>: algumas dezenas de exemplos reais, anonimizados, com a resposta certa anotada por uma pessoa. Toda mudança roda contra ele. O número que sai nêo precisa ser perfeito; precisa ser comparável entre versões.</p>
-<div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t7-p3"><strong>Acurácia</strong> é a fraçêo de acertos no total. <strong>Precisêo</strong> de um rótulo: dos itens que o modelo marcou com ele, quantos estavam certos. <strong>Revocaçêo</strong> (<em>recall</em>): dos itens que realmente eram daquele rótulo, quantos o modelo encontrou. <strong>F1</strong> combina as duas. Em classes desbalanceadas, olhe precisêo e revocaçêo por rótulo, nêo só a acurácia.</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque">
-<h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3>
-<p class="text-neutral-300">Uma sequência de etapas de texto com contrato de entrada e saída, acompanhada de um conjunto de testes rotulado que mede cada mudança antes de ela chegar aos usuários.</p>
-</div>
-<!-- PASSO A PASSO -->
-<div class="relative border-l-2 border-blue-500/30 ml-3 pl-6 space-y-5 mb-6">
-<div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-blue-500/20 border-2 border-blue-400"></span><p class="text-sm text-neutral-300"><strong class="text-blue-400">Passo 1 · Junte exemplos reais.</strong> Comece com 30 a 50 mensagens, anonimizadas, cobrindo todos os rótulos e os casos difíceis.</p></div>
-<div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-blue-500/20 border-2 border-blue-400"></span><p class="text-sm text-neutral-300"><strong class="text-blue-400">Passo 2 · Anote a resposta certa.</strong> Duas pessoas anotando a mesma amostra revelam onde os próprios rótulos sêo ambíguos.</p></div>
-<div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-sky-500/20 border-2 border-sky-400"></span><p class="text-sm text-neutral-300"><strong class="text-sky-400">Passo 3 · Meça a versêo atual.</strong> Rode o script abaixo e guarde o resultado como linha de base.</p></div>
-<div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-sky-500/20 border-2 border-sky-400"></span><p class="text-sm text-neutral-300"><strong class="text-sky-400">Passo 4 · Mude uma coisa por vez.</strong> Prompt, modelo ou etapa. Meça de novo e compare com a linha de base.</p></div>
-<div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-sky-500/20 border-2 border-sky-400"></span><p class="text-sm text-neutral-300"><strong class="text-sky-400">Passo 5 · Leia os erros.</strong> A lista de erros ensina mais que o número: rótulo ambíguo, texto informal, falta de contexto.</p></div>
-</div>
-<!-- COPY-RUN: avaliaçêo -->
-<div class="bg-black/40 rounded-xl border border-dark-600 mb-6 overflow-hidden" data-copy-box="">
-<div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-dark-600">
-<p class="text-sm"><strong class="text-blue-400">Objetivo:</strong> <span class="text-neutral-300">medir o classificador do tópico 2 com um conjunto de testes (<code>avaliar.py</code>).</span></p>
-<button class="px-3 py-1 text-xs bg-dark-600 hover:bg-dark-500 rounded-md" data-label-ok="Copiado" onclick="copyCode(this)" type="button">Copiar</button>
-</div>
-<pre class="code-dark p-4 text-sm text-neutral-200 bg-dark-900"># avaliar.py — salve na mesma pasta do classificador.py (tópico 2)
+buscar("minha encomenda ainda não chegou")</pre> <p class="px-4 py-3 border-t border-dark-600 text-xs text-neutral-400"><strong class="text-neutral-300">Como verificar:</strong> o primeiro resultado deve ser a frase do prazo de entrega, mesmo sem a palavra "encomenda" nela. Troque a pergunta por "posso devolver a camiseta?" — a frase de trocas deve subir para o topo. As notas mudam de modelo para modelo; compare a ordem, não o valor absoluto.</p> </div> <h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t5-p4" data-sum="porque">Busca semântica é a base de assistentes que respondem com documentos da empresa, de deduplicação de chamados e de recomendação de conteúdo. Entender o vetor e a métrica permite diagnosticar por que uma busca falha — antes de culpar o LLM pela resposta ruim.</p> <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Embedding</div><div class="text-xs text-neutral-400">texto como vetor</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Cosseno</div><div class="text-xs text-neutral-400">proximidade de sentido</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Banco vetorial</div><div class="text-xs text-neutral-400">pgvector, Qdrant, Chroma</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Busca híbrida</div><div class="text-xs text-neutral-400">palavra-chave + vetor</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-7#topico-6" id="topico-6" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold pt-1" data-sub="detecção, tradução e armadilhas do PT-BR">🌍 Português e outros idiomas</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t6-p1">A maior parte dos dados de treino dos modelos ainda é em inglês. Os LLMs atuais lidam bem com português, mas aparecem diferenças: mais tokens para o mesmo conteúdo, gírias e regionalismos mal interpretados, confusão entre português do Brasil e de Portugal e erros em formatos locais — CPF, CEP, datas no formato dia/mês, vírgula decimal, "R$ 1.234,56".</p> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t6-p2">Para tradução, você tem modelos dedicados abertos, como o <strong class="text-neutral-100">NLLB</strong> da Meta, e os LLMs gerais, que traduzem bem e ainda seguem instruções de tom e glossário. Para sistemas que recebem textos em várias línguas, o padrão é <strong class="text-neutral-100">detectar o idioma primeiro</strong> e decidir: processar no idioma original com um modelo multilíngue ou traduzir antes.</p> <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t6-p3"><strong>Modelo multilíngue</strong> é treinado em vários idiomas ao mesmo tempo e coloca frases equivalentes perto no espaço de embeddings — por isso uma pergunta em português pode achar um documento em espanhol. <strong>Glossário</strong>, em tradução, é a lista de termos que devem ser traduzidos sempre do mesmo jeito (ou não traduzidos, como nomes de produto).</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque"> <h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3> <p class="text-neutral-300">É tratar idioma e formato local como parte do problema: detectar a língua, escolher modelo e prompt adequados, padronizar números, datas e documentos brasileiros e testar com textos reais do seu público.</p> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">✓ Funciona bem</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Pedir explicitamente "português do Brasil" no prompt de sistema.</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Converter "R$ 1.234,56" e "03/02/2026" com código, não com o modelo.</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Validar CPF e CNPJ pelo dígito verificador depois da extração.</span></li> <li class="flex items-start gap-2"><span class="text-blue-400">✓</span><span>Glossário fixo no prompt de tradução para termos da empresa.</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Armadilhas comuns</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Testar só com textos em inglês e publicar para clientes brasileiros.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Deixar o modelo interpretar "02/03" sem saber o formato de data.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Ignorar textos com erros de digitação e abreviações de WhatsApp.</span></li> <li class="flex items-start gap-2"><span class="text-red-400">✗</span><span>Traduzir e depois extrair, perdendo nomes e valores originais.</span></li> </ul> </div> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6"> <p class="text-sm text-primary font-semibold mb-1">💡 Dica</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t6-p4">Monte seu conjunto de testes com mensagens como o seu cliente escreve de verdade — com "vc", "pq", erros e áudio transcrito. Modelos que vão bem em texto limpo podem cair bastante em texto informal, e só o teste mostra quanto.</p> </div> <h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t6-p5" data-sum="porque">Exemplos, tutoriais e benchmarks costumam ser em inglês. Quem constrói para o público brasileiro precisa conhecer as falhas típicas em português e os formatos locais — é aí que um sistema que "funcionou no teste" quebra com o primeiro cliente real.</p> <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Detecção de idioma</div><div class="text-xs text-neutral-400">primeiro passo do pipeline</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Multilíngue</div><div class="text-xs text-neutral-400">idiomas no mesmo espaço</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Formato local</div><div class="text-xs text-neutral-400">datas, moeda, CPF</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Glossário</div><div class="text-xs text-neutral-400">termos sempre iguais</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-16" data-arckhé-topic="modulo-2-7#topico-7" id="topico-7" style="scroll-margin-top:5rem"> <div class="flex items-start gap-4 mb-4"> <span class="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">7</span> <h2 class="text-2xl font-bold pt-1" data-sub="conjunto de testes antes de confiar">🧪 Pipeline e avaliação</h2> </div> <div class="ml-0 sm:ml-16"> <div class="flex justify-start mb-5"> <button aria-pressed="false" data-arckhé-doubt-toggle="" title="Marcar dúvida neste tópico" type="button"><span aria-hidden="true">?</span><span>Tenho dúvida</span></button> </div> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t7-p1">Um <strong class="text-blue-400">pipeline de texto</strong> encadeia as etapas deste módulo: normalizar, detectar idioma, classificar, extrair, validar e gravar. Cada etapa tem entrada e saída definidas, e cada uma pode falhar. Sem medir, você não sabe qual etapa errou nem se uma troca de modelo ou de prompt melhorou ou piorou o resultado.</p> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t7-p2">A ferramenta para isso é o <strong class="text-neutral-100">conjunto de testes</strong>: algumas dezenas de exemplos reais, anonimizados, com a resposta certa anotada por uma pessoa. Toda mudança roda contra ele. O número que sai não precisa ser perfeito; precisa ser comparável entre versões.</p> <div class="bg-dark-800 border border-blue-500/30 rounded-xl p-4 mb-6"> <p class="text-sm text-blue-400 font-semibold mb-1">📘 Termos novos</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t7-p3"><strong>Acurácia</strong> é a fração de acertos no total. <strong>Precisão</strong> de um rótulo: dos itens que o modelo marcou com ele, quantos estavam certos. <strong>Revocação</strong> (<em>recall</em>): dos itens que realmente eram daquele rótulo, quantos o modelo encontrou. <strong>F1</strong> combina as duas. Em classes desbalanceadas, olhe precisão e revocação por rótulo, não só a acurácia.</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6" data-sum="oque"> <h3 class="text-lg font-semibold text-blue-400 mb-3">O que é</h3> <p class="text-neutral-300">Uma sequência de etapas de texto com contrato de entrada e saída, acompanhada de um conjunto de testes rotulado que mede cada mudança antes de ela chegar aos usuários.</p> </div> <div class="relative border-l-2 border-blue-500/30 ml-3 pl-6 space-y-5 mb-6"> <div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-blue-500/20 border-2 border-blue-400"></span><p class="text-sm text-neutral-300"><strong class="text-blue-400">Passo 1 · Junte exemplos reais.</strong> Comece com 30 a 50 mensagens, anonimizadas, cobrindo todos os rótulos e os casos difíceis.</p></div> <div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-blue-500/20 border-2 border-blue-400"></span><p class="text-sm text-neutral-300"><strong class="text-blue-400">Passo 2 · Anote a resposta certa.</strong> Duas pessoas anotando a mesma amostra revelam onde os próprios rótulos são ambíguos.</p></div> <div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-sky-500/20 border-2 border-sky-400"></span><p class="text-sm text-neutral-300"><strong class="text-sky-400">Passo 3 · Meça a versão atual.</strong> Rode o script abaixo e guarde o resultado como linha de base.</p></div> <div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-sky-500/20 border-2 border-sky-400"></span><p class="text-sm text-neutral-300"><strong class="text-sky-400">Passo 4 · Mude uma coisa por vez.</strong> Prompt, modelo ou etapa. Meça de novo e compare com a linha de base.</p></div> <div class="relative"><span class="absolute -left-[33px] top-0 w-4 h-4 rounded-full bg-sky-500/20 border-2 border-sky-400"></span><p class="text-sm text-neutral-300"><strong class="text-sky-400">Passo 5 · Leia os erros.</strong> A lista de erros ensina mais que o número: rótulo ambíguo, texto informal, falta de contexto.</p></div> </div> <div class="bg-black/40 rounded-xl border border-dark-600 mb-6 overflow-hidden" data-copy-box=""> <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-dark-600"> <p class="text-sm"><strong class="text-blue-400">Objetivo:</strong> <span class="text-neutral-300">medir o classificador do tópico 2 com um conjunto de testes (<code>avaliar.py</code>).</span></p> <button class="px-3 py-1 text-xs bg-dark-600 hover:bg-dark-500 rounded-md" data-label-ok="Copiado" onclick="copyCode(this)" type="button">Copiar</button> </div> <pre class="code-dark p-4 text-sm text-neutral-200 bg-dark-900"># avaliar.py — salve na mesma pasta do classificador.py (tópico 2)
 from collections import Counter
 from classificador import classificar
 
 TESTE = [  # (texto, rótulo certo) — troque por 30+ exemplos reais e anonimizados
     ("Meu pedido está parado na transportadora há uma semana", "entrega"),
-    ("O boleto venceu e nêo consigo gerar outro", "pagamento"),
+    ("O boleto venceu e não consigo gerar outro", "pagamento"),
     ("A camiseta veio com a costura aberta", "produto"),
     ("Atendimento excelente, resolveram em minutos", "elogio"),
     ("Vocês abrem no feriado?", "outro"),
@@ -1165,66 +396,9 @@ print(f"acurácia: {acertos}/{total} = {acertos / total:.0%}")
 for r in sorted({c for _, c in TESTE}):
     prec = tp[r] / (tp[r] + fp[r]) if tp[r] + fp[r] else 0.0
     rev = tp[r] / (tp[r] + fn[r]) if tp[r] + fn[r] else 0.0
-    print(f"{r:10s} precisêo={prec:.2f}  revocaçêo={rev:.2f}")
+    print(f"{r:10s} precisão={prec:.2f}  revocação={rev:.2f}")
 for texto, certo, previsto in erros:
-    print(f"ERRO  esperado={certo:10s} veio={previsto:10s} | {texto}")</pre>
-<p class="px-4 py-3 border-t border-dark-600 text-xs text-neutral-400"><strong class="text-neutral-300">Como verificar:</strong> rode <code>python3 avaliar.py</code> (apague antes a linha de exemplo com &lt; &gt;). Você deve ver a acurácia, uma linha por rótulo e a lista de erros. Mude o prompt em <code>classificador.py</code>, rode de novo e compare: se a acurácia subiu mas um rótulo caiu, a mudança nêo é uma vitória completa.</p>
-</div>
-<div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6">
-<p class="text-sm text-primary font-semibold mb-1">💡 Dica</p>
-<p class="text-sm text-neutral-300" data-ARCKHÉ-block="m2-7-t7-p4">Guarde o conjunto de testes no repositório, junto do código. No módulo 2.8 ele vira um portêo automático: nenhuma versêo vai para produçêo se o resultado cair abaixo da linha de base.</p>
-</div>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3>
-<p class="text-neutral-300 leading-relaxed mb-6" data-ARCKHÉ-block="m2-7-t7-p5" data-sum="porque">Sem conjunto de testes, cada ajuste de prompt é um palpite e cada troca de modelo é um risco. Com ele, você troca o modelo por um mais barato sabendo quanto perde, prova a melhoria para o time e encontra os erros antes do cliente.</p>
-<h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos">
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Conjunto de testes</div><div class="text-xs text-neutral-400">exemplos com resposta certa</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Linha de base</div><div class="text-xs text-neutral-400">o número a superar</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Precisêo × revocaçêo</div><div class="text-xs text-neutral-400">acerto por rótulo</div></div>
-<div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Análise de erros</div><div class="text-xs text-neutral-400">ler o que falhou</div></div>
-</div>
-<div class="flex justify-start mt-6">
-<button aria-pressed="false" data-ARCKHÉ-read-toggle="" type="button">
-<span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span>
-<span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span>
-<span class="ARCKHÉ-label-todo">Marcar como lido</span>
-<span class="ARCKHÉ-label-done">Lido</span>
-</button>
-</div>
-</div>
-</section>
-<!-- RESUMO -->
-<section class="mb-8">
-<div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-6 sm:p-8">
-<h2 class="text-2xl font-bold mb-6">✅ Resumo do módulo</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start gap-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Texto vira tokens, IDs e vetores</strong><span class="text-neutral-400"> — normalize o formato, preserve a linguagem.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Classifique e extraia com saída estruturada</strong><span class="text-neutral-400"> — valide rótulo e confira cada trecho contra o texto.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Resuma em etapas e busque por significado</strong><span class="text-neutral-400"> — map-reduce com fonte e embeddings normalizados.</span></div></div>
-<div class="flex items-start gap-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Teste em português real e meça tudo</strong><span class="text-neutral-400"> — conjunto de testes, linha de base e leitura dos erros.</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3>
-<p class="text-neutral-300">2.8 — MLOps e Produçêo 🛠️</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para a Trilha</a>
-<a class="flex-1 text-center px-6 py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors" href="modulo-2-8.html">Próximo módulo →</a>
-</div>
-</div>
-</section>
-</article>
-</div>
-</div>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>FTD — Formaçêo da Transformaçêo Digital · conteúdo aberto e gratuito · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a> - <a class="text-amber-700 dark:text-slate-300 hover:underline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">PRO</a></p>
-</div>
-</footer>
-<!-- SCRIPTS NÚCLEO v1 -->
-<script>
-    function toggleTopic(button) {
+    print(f"ERRO  esperado={certo:10s} veio={previsto:10s} | {texto}")</pre> <p class="px-4 py-3 border-t border-dark-600 text-xs text-neutral-400"><strong class="text-neutral-300">Como verificar:</strong> rode <code>python3 avaliar.py</code> (apague antes a linha de exemplo com &lt; &gt;). Você deve ver a acurácia, uma linha por rótulo e a lista de erros. Mude o prompt em <code>classificador.py</code>, rode de novo e compare: se a acurácia subiu mas um rótulo caiu, a mudança não é uma vitória completa.</p> </div> <div class="bg-primary/10 border border-primary/30 rounded-xl p-4 mb-6"> <p class="text-sm text-primary font-semibold mb-1">💡 Dica</p> <p class="text-sm text-neutral-300" data-arckhé-block="m2-7-t7-p4">Guarde o conjunto de testes no repositório, junto do código. No módulo 2.8 ele vira um portão automático: nenhuma versão vai para produção se o resultado cair abaixo da linha de base.</p> </div> <h3 class="text-lg font-semibold text-blue-400 mb-3">Por que aprender</h3> <p class="text-neutral-300 leading-relaxed mb-6" data-arckhé-block="m2-7-t7-p5" data-sum="porque">Sem conjunto de testes, cada ajuste de prompt é um palpite e cada troca de modelo é um risco. Com ele, você troca o modelo por um mais barato sabendo quanto perde, prova a melhoria para o time e encontra os erros antes do cliente.</p> <h3 class="text-lg font-semibold text-blue-400 mb-3">Conceitos-chave</h3> <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-2" data-sum="conceitos"> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Conjunto de testes</div><div class="text-xs text-neutral-400">exemplos com resposta certa</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Linha de base</div><div class="text-xs text-neutral-400">o número a superar</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Precisão × revocação</div><div class="text-xs text-neutral-400">acerto por rótulo</div></div> <div class="bg-dark-800 border border-dark-600 rounded-lg p-3"><div class="text-blue-400 font-semibold text-sm">Análise de erros</div><div class="text-xs text-neutral-400">ler o que falhou</div></div> </div> <div class="flex justify-start mt-6"> <button aria-pressed="false" data-arckhé-read-toggle="" type="button"> <span aria-hidden="true" class="ARCKHÉ-ico-todo">○</span> <span aria-hidden="true" class="ARCKHÉ-ico-done"><svg fill="none" height="16" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="16"><path d="M5 12l5 5L20 6"></path></svg></span> <span class="ARCKHÉ-label-todo">Marcar como lido</span> <span class="ARCKHÉ-label-done">Lido</span> </button> </div> </div> </section> <section class="mb-8"> <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-6 sm:p-8"> <h2 class="text-2xl font-bold mb-6">✅ Resumo do módulo</h2> <div class="space-y-4 mb-8"> <div class="flex items-start gap-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Texto vira tokens, IDs e vetores</strong><span class="text-neutral-400"> — normalize o formato, preserve a linguagem.</span></div></div> <div class="flex items-start gap-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Classifique e extraia com saída estruturada</strong><span class="text-neutral-400"> — valide rótulo e confira cada trecho contra o texto.</span></div></div> <div class="flex items-start gap-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Resuma em etapas e busque por significado</strong><span class="text-neutral-400"> — map-reduce com fonte e embeddings normalizados.</span></div></div> <div class="flex items-start gap-3"><span class="text-blue-400 mt-1">✓</span><div><strong class="text-neutral-100">Teste em português real e meça tudo</strong><span class="text-neutral-400"> — conjunto de testes, linha de base e leitura dos erros.</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-blue-400 mb-2">Próximo módulo:</h3> <p class="text-neutral-300">2.8 — MLOps e Produção 🛠️</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para a Trilha</a> <a class="flex-1 text-center px-6 py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors" href="modulo-2-8.html">Próximo módulo →</a> </div> </div> </section> </article> </div> </div> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>FTD — Formação da Transformação Digital · conteúdo aberto e gratuito · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> - </p> </div> </footer> <script> function toggleTopic(button) {
       var topicItem = button.closest('.topic-item');
       if (!topicItem) return;
       var explanation = topicItem.querySelector('.topic-explanation');
@@ -1254,12 +428,4 @@ for texto, certo, previsto in erros:
         try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
-    })();
-  </script>
-<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO -->
-<script src="../../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); }
-  </script>
-</body>
-</html>
+    })(); </script> <script src="../../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init({ autoResume: true }); } </script> </body> </html> 

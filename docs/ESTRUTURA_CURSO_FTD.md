@@ -718,12 +718,12 @@ O FTD é uma **ferramenta de formaçêo acelerada e profunda** que prepara as pe
 
 ---
 
-### MÓDULO EXTRA 2: CONSISTÊNCIA, CARCKHÉ, 3D E GAMES
+### MÓDULO EXTRA 2: CONSISTÊNCIA, Cinema, 3D E GAMES
 **Duraçêo:** 2 horas
 
 #### Conteúdo:
 - Criaçêo de personagens consistentes
-- Ferramentas para cARCKHÉ (Runway, Pika)
+- Ferramentas para cinema (Runway, Pika)
 - IA para 3D (Luma AI, TripoSR)
 - Aplicações em gamedev
 

@@ -1,18 +1,35 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="ftd-v2-es" name="ARCKHÉ-course"/>
-<title>FTD — Formación en Transformación Digital | FTD v2 · ARCKHÉ AI</title>
-<meta content="Curso abierto y gratuito en tres niveles — Principiante, Técnico y Masterclass — para entender, usar y construir con inteligencia artificial." name="description"/>
-<meta content="FTD — Formación en Transformación Digital | FTD v2 · ARCKHÉ AI" property="og:title"/>
-<meta content="Curso abierto y gratuito en tres niveles — Principiante, Técnico y Masterclass — para entender, usar y construir con inteligencia artificial." property="og:description"/>
-<!-- ANTI-FOUC (Erro #18) — primeiro script do head -->
-<script>
-(function () {
+<!DOCTYPE html> <html class="dark" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <meta content="ftd-v2-es" name="ARCKHÉ-course"> <title>FTD — Formación en Transformación Digital | FTD v2 · ARCKHÉ AI</title> <meta content="Curso abierto y gratuito en tres niveles — Principiante, Técnico y Masterclass — para entender, usar y construir con inteligencia artificial." name="description"> <meta content="FTD — Formación en Transformación Digital | FTD v2 · ARCKHÉ AI" property="og:title"> <meta content="Curso abierto y gratuito en tres niveles — Principiante, Técnico y Masterclass — para entender, usar y construir con inteligencia artificial." property="og:description"> <script> (function () {
   try {
     var html = document.documentElement;
     var DEF = { theme: 'ARCKHÉ-dark', font: 'inter', fontScale: 100, lineWidth: 68, leading: 1.7, accent: 'emerald' };
@@ -77,11 +94,7 @@
   } catch (err) {
     try { document.documentElement.classList.add('dark'); document.documentElement.style.colorScheme = 'dark'; } catch (e) {}
   }
-})();
-</script>
-<!-- MANIFESTO do curso (Erro #28) — idêntico em todas as páginas -->
-<script data-ARCKHÉ-manifest="" type="application/json">
-{
+})(); </script> <script data-arckhé-manifest="" type="application/json"> {
   "course": "ftd-v2-es",
   "tracks": [
     {
@@ -265,331 +278,7 @@
       ]
     }
   ]
-}
-</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    h1, h2, h3, h4, .font-display { font-family: 'Sora', 'Inter', sans-serif; }
-    .dark body { background-color: #0a0a14; }
-    .dark .text-neutral-100 { color: #e8e6e0; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-    pre { white-space: pre-wrap; word-break: break-word; }
-    pre, code, .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-
-    /* Light mode — Parte 1: base */
-    html:not(.dark) body { background-color: #0a0a14; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800\/50 { background-color: #0a0a14; }
-    html:not(.dark) .bg-dark-700 { background-color: #14141f; }
-    html:not(.dark) .bg-dark-700\/50 { background-color: #f1f2f5; }
-    html:not(.dark) .bg-dark-700\/30 { background-color: #f4f5f7; }
-    html:not(.dark) .bg-dark-600 { background-color: #e1e3ea; }
-    html:not(.dark) .hover\:bg-dark-600:hover { background-color: #d6d9e1; }
-    html:not(.dark) .hover\:bg-dark-700\/50:hover { background-color: #14141f; }
-    html:not(.dark) .text-neutral-100 { color: #1a1a22; }
-    html:not(.dark) .text-neutral-200 { color: #26262f; }
-    html:not(.dark) .text-neutral-300 { color: #3f3f4a; }
-    html:not(.dark) .text-neutral-400 { color: #5b5b68; }
-    html:not(.dark) .text-neutral-500 { color: #62626e; }
-    html:not(.dark) .border-dark-600 { border-color: #e1e3ea; }
-    html:not(.dark) .border-dark-700 { border-color: #e8e9ee; }
-    html:not(.dark) .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e1e3ea; }
-    html:not(.dark) .bg-black\/40 { background-color: #f1f2f5; }
-    html:not(.dark) pre.code-dark { background-color: #1a1a22; color: #e8e6e0; }
-
-    /* Light mode — Parte 2: acento das 3 trilhas (texto -700, nunca -400 no claro) */
-    html:not(.dark) .text-emerald-400 { color: #047857; }
-    html:not(.dark) .text-emerald-300 { color: #047857; }
-    html:not(.dark) .hover\:text-emerald-400:hover { color: #047857; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(4,120,87,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(4,120,87,0.08); }
-    html:not(.dark) .hover\:bg-emerald-500\/10:hover { background-color: rgba(4,120,87,0.08); }
-    html:not(.dark) .bg-emerald-900\/20 { background-color: rgba(4,120,87,0.07); }
-    html:not(.dark) .bg-emerald-900\/30 { background-color: rgba(4,120,87,0.08); }
-    html:not(.dark) .bg-emerald-900\/40 { background-color: rgba(4,120,87,0.09); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(4,120,87,0.28); }
-    html:not(.dark) .hover\:border-emerald-500\/30:hover { border-color: rgba(4,120,87,0.4); }
-    html:not(.dark) .text-blue-400 { color: #1d4ed8; }
-    html:not(.dark) .text-blue-300 { color: #1d4ed8; }
-    html:not(.dark) .hover\:text-blue-400:hover { color: #1d4ed8; }
-    html:not(.dark) .bg-blue-500\/20 { background-color: rgba(29,78,216,0.12); }
-    html:not(.dark) .bg-blue-500\/10 { background-color: rgba(29,78,216,0.08); }
-    html:not(.dark) .hover\:bg-blue-500\/10:hover { background-color: rgba(29,78,216,0.08); }
-    html:not(.dark) .bg-blue-900\/20 { background-color: rgba(29,78,216,0.07); }
-    html:not(.dark) .bg-blue-900\/30 { background-color: rgba(29,78,216,0.08); }
-    html:not(.dark) .bg-blue-900\/40 { background-color: rgba(29,78,216,0.09); }
-    html:not(.dark) .border-blue-500\/30 { border-color: rgba(29,78,216,0.28); }
-    html:not(.dark) .hover\:border-blue-500\/30:hover { border-color: rgba(29,78,216,0.4); }
-    html:not(.dark) .text-purple-400 { color: #6d28d9; }
-    html:not(.dark) .text-purple-300 { color: #6d28d9; }
-    html:not(.dark) .hover\:text-purple-400:hover { color: #6d28d9; }
-    html:not(.dark) .bg-purple-500\/20 { background-color: rgba(109,40,217,0.12); }
-    html:not(.dark) .bg-purple-500\/10 { background-color: rgba(109,40,217,0.08); }
-    html:not(.dark) .hover\:bg-purple-500\/10:hover { background-color: rgba(109,40,217,0.08); }
-    html:not(.dark) .bg-purple-900\/20 { background-color: rgba(109,40,217,0.07); }
-    html:not(.dark) .bg-purple-900\/30 { background-color: rgba(109,40,217,0.08); }
-    html:not(.dark) .bg-purple-900\/40 { background-color: rgba(109,40,217,0.09); }
-    html:not(.dark) .border-purple-500\/30 { border-color: rgba(109,40,217,0.28); }
-    html:not(.dark) .hover\:border-purple-500\/30:hover { border-color: rgba(109,40,217,0.4); }
-
-    /* Light mode — Parte 3: gradientes + especiais */
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #713f12; }
-    html:not(.dark) .bg-primary\/10 { background-color: #6C67BD; }
-    html:not(.dark) .border-primary\/30 { border-color: #6C67BD; }
-    html:not(.dark) .text-red-400 { color: #b91c1c; }
-    html:not(.dark) .bg-red-900\/20 { background-color: rgba(185,28,28,0.07); }
-    html:not(.dark) .border-red-500\/30 { border-color: rgba(185,28,28,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #075985; }
-    html:not(.dark) .bg-sky-900\/20 { background-color: rgba(3,105,161,0.07); }
-    html:not(.dark) .border-sky-500\/30 { border-color: rgba(3,105,161,0.25); }
-
-    /* Light mode — Parte 4: nav */
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-
-    /* Parte 5: bordas suavizadas no DARK (Erro #15) */
-    .dark .border-dark-600 { border-color: #2a2a35; }
-    .dark .divide-dark-600 > :not([hidden]) ~ :not([hidden]) { border-color: #2a2a35; }
-
-    /* SVG: no claro, um fundo escuro emoldurado mantém o contraste do desenho */
-    html:not(.dark) .svg-frame { background-color: #12121a; }
-    @media (prefers-reduced-motion: reduce) { svg * { animation: none !important; transition: none !important; } }
-  </style>
-<link href=".././assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="es" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="x-default" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ftd/" rel="canonical"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14 gap-2">
-<!-- Logo + ARCKHÉ AI -->
-<div class="flex items-center space-x-3 flex-shrink-0">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="index.html">
-<span class="text-2xl">🚀</span>
-<span class="font-display font-bold text-lg hidden sm:inline">FTD</span>
-</a>
-<span class="text-neutral-600 hidden sm:inline">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a>
-<span class="text-neutral-600 hidden sm:inline">-</span>
-<a class="text-amber-700 dark:text-slate-300 hover:underline text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">PRO</a>
-</div>
-<!-- Trilhas + controles de aprendizagem + theme toggle -->
-<div class="flex items-center gap-1 sm:gap-1.5">
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="curso/trilha1/index.html">
-<span class="lg:hidden">T1</span><span class="hidden lg:inline">Principiante</span>
-</a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="curso/trilha2/index.html">
-<span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnico</span>
-</a>
-<a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors whitespace-nowrap" href="curso/trilha3/index.html">
-<span class="lg:hidden">T3</span><span class="hidden lg:inline">Masterclass</span>
-</a>
-<span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span>
-<!-- Minha jornada (abre o painel global; badge = % do curso) -->
-<div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../en/" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="./" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-ARCKHÉ-journey-open="" type="button">
-<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-<span class="hidden md:inline">Mi recorrido</span>
-<span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge=""></span>
-</button>
-<!-- Aparência (gatilho + painel obrigatório) -->
-<div class="relative">
-<button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-ARCKHÉ-appearance-toggle="#ARCKHÉ-appearance-panel" type="button">
-<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"></path></svg>
-<span class="hidden md:inline">Apariencia</span>
-</button>
-<div class="ARCKHÉ-appearance-pop right-0" data-ARCKHÉ-appearance="" id="ARCKHÉ-appearance-panel">
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Tema</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-theme="ARCKHÉ-dark" type="button">Oscuro</button>
-<button data-ARCKHÉ-set-theme="claro" type="button">Claro</button>
-<button data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button>
-</div>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-theme="foco" type="button">Enfoque</button>
-<button data-ARCKHÉ-set-theme="contraste" type="button">Alto contraste</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Fuente</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-font="inter" type="button">Inter</button>
-<button data-ARCKHÉ-set-font="system" type="button">Sistema</button>
-<button data-ARCKHÉ-set-font="leitura" type="button">Lectura</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Tamaño</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-fontscale="100" type="button">A</button>
-<button data-ARCKHÉ-set-fontscale="112" type="button">A+</button>
-<button data-ARCKHÉ-set-fontscale="125" type="button">A++</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Ancho</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-linewidth="60" type="button">Estrecho</button>
-<button data-ARCKHÉ-set-linewidth="68" type="button">Mediano</button>
-<button data-ARCKHÉ-set-linewidth="75" type="button">Ancho</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Interlineado</span>
-<div class="ARCKHÉ-segment">
-<button data-ARCKHÉ-set-leading="1.45" type="button">Compacto</button>
-<button data-ARCKHÉ-set-leading="1.7" type="button">Cómodo</button>
-</div>
-</div>
-<div class="ARCKHÉ-pref-group">
-<span class="ARCKHÉ-pref-group__label">Acento</span>
-<div class="ARCKHÉ-accent-grid">
-<button aria-label="Acento esmeralda" data-ARCKHÉ-set-accent="emerald" type="button"></button>
-<button aria-label="Acento azul" data-ARCKHÉ-set-accent="blue" type="button"></button>
-<button aria-label="Acento violeta" data-ARCKHÉ-set-accent="purple" type="button"></button>
-<button aria-label="Acento ámbar" data-ARCKHÉ-set-accent="amber" type="button"></button>
-<button aria-label="Acento verde azulado" data-ARCKHÉ-set-accent="teal" type="button"></button>
-<button aria-label="Acento rosa" data-ARCKHÉ-set-accent="rose" type="button"></button>
-</div>
-</div>
-</div>
-</div>
-<!-- Theme toggle sol/lua (núcleo v1; o JS o mantém coerente com o tema) -->
-<button aria-label="Alternar tema claro/oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20">
-<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-</svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20">
-<path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path>
-</svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<main id="conteudo">
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-<span class="inline-block px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-semibold rounded-full mb-5 tracking-wide">CURSO ABIERTO Y GRATUITO · 3 NIVELES · 27 MÓDULOS</span>
-<h1 class="text-4xl sm:text-5xl font-extrabold mb-5 leading-tight">FTD — Formación en <span class="text-yellow-400">Transformación Digital</span></h1>
-<p class="text-lg sm:text-xl text-neutral-300 max-w-3xl mb-4">Entiende, usa y construye con inteligencia artificial — desde tu primer pedido bien formulado hasta la arquitectura, la seguridad y la estrategia a gran escala. Un recorrido en tres niveles, con ejemplos para copiar y ejecutar en cada módulo.</p>
-<p class="text-base text-neutral-400 max-w-3xl mb-10">Empieza en el nivel en el que estás: <strong class="text-emerald-400">Principiante</strong> para usar IA en el día a día, <strong class="text-blue-400">Técnico</strong> para construir aplicaciones, <strong class="text-purple-400">Masterclass</strong> para liderar y operar IA a gran escala.</p>
-<!-- HERO SVG: 3 níveis -->
-<figure class="svg-frame rounded-2xl border border-dark-600 bg-dark-900/40 p-3 sm:p-4 mb-10 overflow-hidden">
-<svg aria-label="Tres niveles consecutivos: Principiante, usar IA en el día a día; Técnico, construir con IA; Masterclass, IA a gran escala y estrategia. Cada nivel tiene nueve módulos y se apoya en el anterior." class="w-full h-auto" role="img" viewbox="0 0 1000 300">
-<defs>
-<pattern height="30" id="ld-grid" patternunits="userSpaceOnUse" width="30"><circle cx="1.3" cy="1.3" fill="#6C67BD" opacity="0.1" r="1.3"></circle></pattern>
-<filter height="170%" id="ld-glow" width="170%" x="-35%" y="-35%"><fegaussianblur result="b" stddeviation="2.2"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter>
-<marker id="ld-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker>
-<style>@keyframes ldd{to{stroke-dashoffset:-26}} .ld-f{stroke-dasharray:7 6;animation:ldd 1.8s linear infinite}</style>
-</defs>
-<rect fill="url(#ld-grid)" height="300" width="1000"></rect>
-<g font-family="Inter,sans-serif">
-<g filter="url(#ld-glow)"><rect fill="#0f1f18" height="120" rx="16" stroke="#34d399" stroke-width="2.5" width="260" x="30" y="150"></rect></g>
-<text fill="#34d399" font-size="13" font-weight="700" x="52" y="178">NIVEL 1 · 9 MÓDULOS</text>
-<text fill="#ecfdf5" font-size="24" font-weight="800" x="52" y="212">🌱 Principiante</text>
-<text fill="#a7f3d0" font-size="13" x="52" y="240">usar IA en el día a día</text>
-<path class="ld-f" d="M294,190 C340,190 340,130 386,130" fill="none" marker-end="url(#ld-ah)" stroke="#697B93" stroke-width="2.5"></path>
-<g filter="url(#ld-glow)"><rect fill="#0f172a" height="120" rx="16" stroke="#60a5fa" stroke-width="2.5" width="260" x="370" y="85"></rect></g>
-<text fill="#60a5fa" font-size="13" font-weight="700" x="392" y="113">NIVEL 2 · 9 MÓDULOS</text>
-<text fill="#eff6ff" font-size="24" font-weight="800" x="392" y="147">⚡ Técnico</text>
-<text fill="#bfdbfe" font-size="13" x="392" y="175">construir con IA</text>
-<path class="ld-f" d="M634,125 C680,125 680,65 726,65" fill="none" marker-end="url(#ld-ah)" stroke="#697B93" stroke-width="2.5"></path>
-<g filter="url(#ld-glow)"><rect fill="#1a1330" height="120" rx="16" stroke="#a78bfa" stroke-width="2.5" width="260" x="710" y="20"></rect></g>
-<text fill="#a78bfa" font-size="13" font-weight="700" x="732" y="48">NIVEL 3 · 9 MÓDULOS</text>
-<text fill="#f5f3ff" font-size="24" font-weight="800" x="732" y="82">👑 Masterclass</text>
-<text fill="#ddd6fe" font-size="13" x="732" y="110">IA a gran escala y estrategia</text>
-</g>
-</svg>
-<figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-yellow-400">Cómo leer:</strong> los tres niveles avanzan como una escalera. Si ya usas IA en el trabajo, puedes empezar en Técnico; si lideras un área o una empresa, en Masterclass encontrarás la visión de escala y estrategia.</figcaption>
-</figure>
-<!-- Controles da camada de aprendizagem (landing) -->
-<div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4">
-<a class="inline-flex items-center justify-start px-6 py-3 bg-primary text-neutral-900 hover:bg-yellow-300 rounded-lg font-semibold transition-colors" href="curso/trilha1/index.html" style="color:#0a0a14">Empezar por la Ruta 1 →</a>
-<button class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-dark-800 border border-dark-600 text-neutral-200 hover:bg-dark-700 transition-colors font-semibold" data-ARCKHÉ-journey-open="" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> Mi recorrido</button>
-<a class="hidden inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary/10 border border-primary/30 text-primary transition-colors font-semibold" href="#" id="resume-cta"><span aria-hidden="true">▸</span> Continuar donde me quedé</a>
-<div class="flex items-center gap-3">
-<div aria-label="Progreso del curso" class="ARCKHÉ-ring" data-ARCKHÉ-meter="curso"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-<div class="text-sm">
-<div class="font-semibold text-neutral-200">Tu progreso</div>
-<div class="ARCKHÉ-meter-label" data-ARCKHÉ-meter="curso"><span data-ARCKHÉ-meter-frac="">0 de 0</span> temas</div>
-</div>
-</div>
-</div>
-<p class="text-xs text-neutral-500 mt-4">Tu progreso, tus dudas y tus notas se guardan solo en tu navegador. Usa <strong class="text-neutral-400">Mi recorrido</strong> para exportar o importar.</p>
-</div>
-</header>
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-<!-- AS 3 TRILHAS -->
-<section>
-<h2 class="text-2xl font-bold mb-6">Las 3 rutas</h2>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-<a class="group block bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-6 transition-all" href="curso/trilha1/index.html">
-<div class="flex items-start justify-between gap-4 mb-3">
-<div class="text-xs font-semibold text-emerald-400">RUTA 1 · PRINCIPIANTE</div>
-<div aria-label="Progreso de la Ruta 1" class="ARCKHÉ-ring flex-shrink-0" data-ARCKHÉ-meter="trilha:1" style="--ring-size:2.6rem"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-</div>
-<h3 class="text-xl font-bold mb-2 group-hover:text-emerald-400 transition-colors">🌱 IA en el día a día</h3>
-<p class="text-sm text-neutral-400 mb-4">Qué es realmente la IA, cómo hacer buenos pedidos, asistentes y agentes, creación visual, marketing, automatización y cómo convertir el uso en ingresos.</p>
-<p class="text-xs text-neutral-500">9 módulos · 63 temas · ~7 h</p>
-</a>
-<a class="group block bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-6 transition-all" href="curso/trilha2/index.html">
-<div class="flex items-start justify-between gap-4 mb-3">
-<div class="text-xs font-semibold text-blue-400">RUTA 2 · TÉCNICO</div>
-<div aria-label="Progreso de la Ruta 2" class="ARCKHÉ-ring flex-shrink-0" data-ARCKHÉ-meter="trilha:2" style="--ring-size:2.6rem"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-</div>
-<h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">⚡ Construir con IA</h3>
-<p class="text-sm text-neutral-400 mb-4">APIs, arquitectura, RAG, fine-tuning, agentes con herramientas, visión artificial, procesamiento de texto, producción y gobernanza.</p>
-<p class="text-xs text-neutral-500">9 módulos · 63 temas · ~9 h</p>
-</a>
-<a class="group block bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-6 transition-all" href="curso/trilha3/index.html">
-<div class="flex items-start justify-between gap-4 mb-3">
-<div class="text-xs font-semibold text-purple-400">RUTA 3 · MASTERCLASS</div>
-<div aria-label="Progreso de la Ruta 3" class="ARCKHÉ-ring flex-shrink-0" data-ARCKHÉ-meter="trilha:3" style="--ring-size:2.6rem"><span class="ARCKHÉ-ring__value" data-ARCKHÉ-meter-pct="">0%</span></div>
-</div>
-<h3 class="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors">👑 IA a gran escala y estrategia</h3>
-<p class="text-sm text-neutral-400 mb-4">Arquitectura a gran escala, modelos propios, multimodalidad, investigación, aprendizaje por refuerzo, seguridad, operaciones enterprise, liderazgo y futuro.</p>
-<p class="text-xs text-neutral-500">9 módulos · 63 temas · ~8 h</p>
-</a>
-</div>
-</section>
-<!-- COMO O CURSO FUNCIONA -->
-<section>
-<h2 class="text-2xl font-bold mb-6">Cómo funciona cada módulo</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><p class="text-2xl mb-2">🖼️</p><p class="font-semibold mb-1">Primero, lo visual</p><p class="text-sm text-neutral-400">Cada concepto tiene un diagrama con una leyenda que explica en qué fijarte.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><p class="text-2xl mb-2">📋</p><p class="font-semibold mb-1">Copiar y ejecutar</p><p class="text-sm text-neutral-400">Prompts y códigos listos, con su objetivo y cómo verificar el resultado.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><p class="text-2xl mb-2">🌱</p><p class="font-semibold mb-1">Términos definidos</p><p class="text-sm text-neutral-400">Cada término técnico se explica la primera vez que aparece.</p></div>
-<div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><p class="text-2xl mb-2">◷</p><p class="font-semibold mb-1">Tu recorrido</p><p class="text-sm text-neutral-400">Marca lo que leíste, señala tus dudas, resalta y toma notas en el propio texto.</p></div>
-</div>
-</section>
-<!-- PARA QUEM É -->
-<section>
-<h2 class="text-2xl font-bold mb-6">Por dónde empezar</h2>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6"><p class="font-bold text-emerald-400 mb-2">Nunca he usado IA en serio</p><p class="text-sm text-neutral-300">Empieza por el módulo 1.1 y sigue en orden. En una semana ya usarás IA en tareas reales de tu trabajo.</p></div>
-<div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-6"><p class="font-bold text-blue-400 mb-2">Uso IA y quiero construir</p><p class="text-sm text-neutral-300">Lee 1.3 y 1.4 para familiarizarte con el vocabulario y luego ve a la Ruta 2. Tener conocimientos básicos de programación ayuda.</p></div>
-<div class="bg-purple-900/20 border border-purple-500/30 rounded-xl p-6"><p class="font-bold text-purple-400 mb-2">Lidero un área o una empresa</p><p class="text-sm text-neutral-300">Lee 1.1, 2.2 y 2.9; después, toda la Ruta 3. Los módulos 3.7 y 3.8 son el eje de la toma de decisiones.</p></div>
-</div>
-</section>
-<section class="bg-dark-800 rounded-xl border border-dark-600 p-6 sm:p-8">
-<h2 class="text-xl font-bold mb-3">Acerca de esta versión</h2>
-<p class="text-sm text-neutral-300 mb-2">Esta es la versión 2 de FTD, reescrita en octubre de 2026 con contenido actualizado, una capa de aprendizaje y versiones en portugués, inglés y español. La primera versión sigue disponible en <a class="text-sky-400 hover:text-sky-300" href="../../FTD-Base/index.html">FTD Base</a>.</p>
-<p class="text-sm text-neutral-400">Contenido abierto y gratuito de ARCKHÉ AI. La IA cambia rápido: los nombres de las herramientas y los precios mencionados pueden cambiar; los métodos siguen siendo válidos.</p>
-</section>
-</div>
-<script>
-    (function () {
+} </script> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#0a0a14', 800: '#1a1a2e', 700: '#1e1e28', 600: '#26263a', 500: '#33333f' } }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Sora', 'Inter', 'sans-serif'], mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'] } } } } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Sora:wght@600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.font-display,h1,h2,h3,h4{font-family:Sora,Inter,sans-serif}.dark body{background-color:#0a0a14}.dark .text-neutral-100{color:#e8e6e0}.topic-explanation{display:none}.topic-explanation.active{display:block}pre{white-space:pre-wrap;word-break:break-word}.font-mono,code,pre{font-family:'JetBrains Mono',ui-monospace,monospace}html:not(.dark) body{background-color:#0a0a14}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#fff}html:not(.dark) .bg-dark-800\/50{background-color:#0a0a14}html:not(.dark) .bg-dark-700{background-color:#14141f}html:not(.dark) .bg-dark-700\/50{background-color:#f1f2f5}html:not(.dark) .bg-dark-700\/30{background-color:#f4f5f7}html:not(.dark) .bg-dark-600{background-color:#e1e3ea}html:not(.dark) .hover\:bg-dark-600:hover{background-color:#d6d9e1}html:not(.dark) .hover\:bg-dark-700\/50:hover{background-color:#14141f}html:not(.dark) .text-neutral-100{color:#1a1a22}html:not(.dark) .text-neutral-200{color:#26262f}html:not(.dark) .text-neutral-300{color:#3f3f4a}html:not(.dark) .text-neutral-400{color:#5b5b68}html:not(.dark) .text-neutral-500{color:#62626e}html:not(.dark) .border-dark-600{border-color:#e1e3ea}html:not(.dark) .border-dark-700{border-color:#e8e9ee}html:not(.dark) .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#e1e3ea}html:not(.dark) .bg-black\/40{background-color:#f1f2f5}html:not(.dark) pre.code-dark{background-color:#1a1a22;color:#e8e6e0}html:not(.dark) .text-emerald-400{color:#047857}html:not(.dark) .text-emerald-300{color:#047857}html:not(.dark) .hover\:text-emerald-400:hover{color:#047857}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(4,120,87,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(4,120,87,.08)}html:not(.dark) .hover\:bg-emerald-500\/10:hover{background-color:rgba(4,120,87,.08)}html:not(.dark) .bg-emerald-900\/20{background-color:rgba(4,120,87,.07)}html:not(.dark) .bg-emerald-900\/30{background-color:rgba(4,120,87,.08)}html:not(.dark) .bg-emerald-900\/40{background-color:rgba(4,120,87,.09)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(4,120,87,.28)}html:not(.dark) .hover\:border-emerald-500\/30:hover{border-color:rgba(4,120,87,.4)}html:not(.dark) .text-blue-400{color:#1d4ed8}html:not(.dark) .text-blue-300{color:#1d4ed8}html:not(.dark) .hover\:text-blue-400:hover{color:#1d4ed8}html:not(.dark) .bg-blue-500\/20{background-color:rgba(29,78,216,.12)}html:not(.dark) .bg-blue-500\/10{background-color:rgba(29,78,216,.08)}html:not(.dark) .hover\:bg-blue-500\/10:hover{background-color:rgba(29,78,216,.08)}html:not(.dark) .bg-blue-900\/20{background-color:rgba(29,78,216,.07)}html:not(.dark) .bg-blue-900\/30{background-color:rgba(29,78,216,.08)}html:not(.dark) .bg-blue-900\/40{background-color:rgba(29,78,216,.09)}html:not(.dark) .border-blue-500\/30{border-color:rgba(29,78,216,.28)}html:not(.dark) .hover\:border-blue-500\/30:hover{border-color:rgba(29,78,216,.4)}html:not(.dark) .text-purple-400{color:#6d28d9}html:not(.dark) .text-purple-300{color:#6d28d9}html:not(.dark) .hover\:text-purple-400:hover{color:#6d28d9}html:not(.dark) .bg-purple-500\/20{background-color:rgba(109,40,217,.12)}html:not(.dark) .bg-purple-500\/10{background-color:rgba(109,40,217,.08)}html:not(.dark) .hover\:bg-purple-500\/10:hover{background-color:rgba(109,40,217,.08)}html:not(.dark) .bg-purple-900\/20{background-color:rgba(109,40,217,.07)}html:not(.dark) .bg-purple-900\/30{background-color:rgba(109,40,217,.08)}html:not(.dark) .bg-purple-900\/40{background-color:rgba(109,40,217,.09)}html:not(.dark) .border-purple-500\/30{border-color:rgba(109,40,217,.28)}html:not(.dark) .hover\:border-purple-500\/30:hover{border-color:rgba(109,40,217,.4)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-yellow-300:hover{color:#713f12}html:not(.dark) .bg-primary\/10{background-color:#6c67bd}html:not(.dark) .border-primary\/30{border-color:#6c67bd}html:not(.dark) .text-red-400{color:#b91c1c}html:not(.dark) .bg-red-900\/20{background-color:rgba(185,28,28,.07)}html:not(.dark) .border-red-500\/30{border-color:rgba(185,28,28,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .hover\:text-sky-300:hover{color:#075985}html:not(.dark) .bg-sky-900\/20{background-color:rgba(3,105,161,.07)}html:not(.dark) .border-sky-500\/30{border-color:rgba(3,105,161,.25)}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}.dark .border-dark-600{border-color:#2a2a35}.dark .divide-dark-600>:not([hidden])~:not([hidden]){border-color:#2a2a35}html:not(.dark) .svg-frame{background-color:#12121a}@media (prefers-reduced-motion:reduce){svg *{animation:none!important;transition:none!important}}</style> <link href=".././assets/learn.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="es" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ftd/" hreflang="x-default" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ftd/" rel="canonical"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14 gap-2"> <div class="flex items-center space-x-3 flex-shrink-0"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="index.html"> <span class="text-2xl">🚀</span> <span class="font-display font-bold text-lg hidden sm:inline">FTD</span> </a> <span class="text-neutral-600 hidden sm:inline">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium hidden sm:inline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> <span class="text-neutral-600 hidden sm:inline">-</span>  </div> <div class="flex items-center gap-1 sm:gap-1.5"> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors whitespace-nowrap" href="curso/trilha1/index.html"> <span class="lg:hidden">T1</span><span class="hidden lg:inline">Principiante</span> </a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors whitespace-nowrap" href="curso/trilha2/index.html"> <span class="lg:hidden">T2</span><span class="hidden lg:inline">Técnico</span> </a> <a class="px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors whitespace-nowrap" href="curso/trilha3/index.html"> <span class="lg:hidden">T3</span><span class="hidden lg:inline">Masterclass</span> </a> <span class="w-px h-6 bg-dark-600 mx-1 hidden sm:inline-block"></span> <div aria-label="Idioma" class="ARCKHÉ-lang" style="display:inline-flex;flex-shrink:0;gap:0;padding:2px;border-radius:9px;background:rgba(12,12,16,.82);border:1px solid rgba(250,204,21,.45);font:600 11px/1 Sora,Inter,system-ui,sans-serif" translate="no"><a href="../" hreflang="pt-BR" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../en/" hreflang="en" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="./" hreflang="es" style="padding:5px 5px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div><button class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 hover:bg-dark-700 transition-colors" data-arckhé-journey-open="" type="button"> <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> <span class="hidden md:inline">Mi recorrido</span> <span class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge=""></span> </button> <div class="relative"> <button aria-expanded="false" class="ARCKHÉ-appearance-trigger inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-semibold text-neutral-300 hover:text-neutral-100 transition-colors" data-arckhé-appearance-toggle="#ARCKHÉ-appearance-panel" type="button"> <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18"></path><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"></path></svg> <span class="hidden md:inline">Apariencia</span> </button> <div class="ARCKHÉ-appearance-pop right-0" data-arckhé-appearance="" id="ARCKHÉ-appearance-panel"> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Tema</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-theme="ARCKHÉ-dark" type="button">Oscuro</button> <button data-arckhé-set-theme="claro" type="button">Claro</button> <button data-arckhé-set-theme="sepia" type="button">Sepia</button> </div> <div class="ARCKHÉ-segment"> <button data-arckhé-set-theme="foco" type="button">Enfoque</button> <button data-arckhé-set-theme="contraste" type="button">Alto contraste</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Fuente</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-font="inter" type="button">Inter</button> <button data-arckhé-set-font="system" type="button">Sistema</button> <button data-arckhé-set-font="leitura" type="button">Lectura</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Tamaño</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-fontscale="100" type="button">A</button> <button data-arckhé-set-fontscale="112" type="button">A+</button> <button data-arckhé-set-fontscale="125" type="button">A++</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Ancho</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-linewidth="60" type="button">Estrecho</button> <button data-arckhé-set-linewidth="68" type="button">Mediano</button> <button data-arckhé-set-linewidth="75" type="button">Ancho</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Interlineado</span> <div class="ARCKHÉ-segment"> <button data-arckhé-set-leading="1.45" type="button">Compacto</button> <button data-arckhé-set-leading="1.7" type="button">Cómodo</button> </div> </div> <div class="ARCKHÉ-pref-group"> <span class="ARCKHÉ-pref-group__label">Acento</span> <div class="ARCKHÉ-accent-grid"> <button aria-label="Acento esmeralda" data-arckhé-set-accent="emerald" type="button"></button> <button aria-label="Acento azul" data-arckhé-set-accent="blue" type="button"></button> <button aria-label="Acento violeta" data-arckhé-set-accent="purple" type="button"></button> <button aria-label="Acento ámbar" data-arckhé-set-accent="amber" type="button"></button> <button aria-label="Acento verde azulado" data-arckhé-set-accent="teal" type="button"></button> <button aria-label="Acento rosa" data-arckhé-set-accent="rose" type="button"></button> </div> </div> </div> </div> <button aria-label="Alternar tema claro/oscuro" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"> <path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <main id="conteudo"> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20"> <span class="inline-block px-3 py-1 bg-primary/10 border border-primary/30 text-primary text-xs font-semibold rounded-full mb-5 tracking-wide">CURSO ABIERTO Y GRATUITO · 3 NIVELES · 27 MÓDULOS</span> <h1 class="text-4xl sm:text-5xl font-extrabold mb-5 leading-tight">FTD — Formación en <span class="text-yellow-400">Transformación Digital</span></h1> <p class="text-lg sm:text-xl text-neutral-300 max-w-3xl mb-4">Entiende, usa y construye con inteligencia artificial — desde tu primer pedido bien formulado hasta la arquitectura, la seguridad y la estrategia a gran escala. Un recorrido en tres niveles, con ejemplos para copiar y ejecutar en cada módulo.</p> <p class="text-base text-neutral-400 max-w-3xl mb-10">Empieza en el nivel en el que estás: <strong class="text-emerald-400">Principiante</strong> para usar IA en el día a día, <strong class="text-blue-400">Técnico</strong> para construir aplicaciones, <strong class="text-purple-400">Masterclass</strong> para liderar y operar IA a gran escala.</p> <figure class="svg-frame rounded-2xl border border-dark-600 bg-dark-900/40 p-3 sm:p-4 mb-10 overflow-hidden"> <svg aria-label="Tres niveles consecutivos: Principiante, usar IA en el día a día; Técnico, construir con IA; Masterclass, IA a gran escala y estrategia. Cada nivel tiene nueve módulos y se apoya en el anterior." class="w-full h-auto" role="img" viewbox="0 0 1000 300"> <defs> <pattern height="30" id="ld-grid" patternunits="userSpaceOnUse" width="30"><circle cx="1.3" cy="1.3" fill="#6C67BD" opacity="0.1" r="1.3"></circle></pattern> <filter height="170%" id="ld-glow" width="170%" x="-35%" y="-35%"><fegaussianblur result="b" stddeviation="2.2"></fegaussianblur><femerge><femergenode in="b"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter> <marker id="ld-ah" markerheight="9" markerwidth="9" orient="auto" refx="6.5" refy="4.5"><path d="M0,0 L8,4.5 L0,9 L2.4,4.5 Z" fill="#697B93"></path></marker> <style>@keyframes ldd{to{stroke-dashoffset:-26}}.ld-f{stroke-dasharray:7 6;animation:ldd 1.8s linear infinite}/* arckhe-reading-controls */html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </defs> <rect fill="url(#ld-grid)" height="300" width="1000"></rect> <g font-family="Inter,sans-serif"> <g filter="url(#ld-glow)"><rect fill="#0f1f18" height="120" rx="16" stroke="#34d399" stroke-width="2.5" width="260" x="30" y="150"></rect></g> <text fill="#34d399" font-size="13" font-weight="700" x="52" y="178">NIVEL 1 · 9 MÓDULOS</text> <text fill="#ecfdf5" font-size="24" font-weight="800" x="52" y="212">🌱 Principiante</text> <text fill="#a7f3d0" font-size="13" x="52" y="240">usar IA en el día a día</text> <path class="ld-f" d="M294,190 C340,190 340,130 386,130" fill="none" marker-end="url(#ld-ah)" stroke="#697B93" stroke-width="2.5"></path> <g filter="url(#ld-glow)"><rect fill="#0f172a" height="120" rx="16" stroke="#60a5fa" stroke-width="2.5" width="260" x="370" y="85"></rect></g> <text fill="#60a5fa" font-size="13" font-weight="700" x="392" y="113">NIVEL 2 · 9 MÓDULOS</text> <text fill="#eff6ff" font-size="24" font-weight="800" x="392" y="147">⚡ Técnico</text> <text fill="#bfdbfe" font-size="13" x="392" y="175">construir con IA</text> <path class="ld-f" d="M634,125 C680,125 680,65 726,65" fill="none" marker-end="url(#ld-ah)" stroke="#697B93" stroke-width="2.5"></path> <g filter="url(#ld-glow)"><rect fill="#1a1330" height="120" rx="16" stroke="#a78bfa" stroke-width="2.5" width="260" x="710" y="20"></rect></g> <text fill="#a78bfa" font-size="13" font-weight="700" x="732" y="48">NIVEL 3 · 9 MÓDULOS</text> <text fill="#f5f3ff" font-size="24" font-weight="800" x="732" y="82">👑 Masterclass</text> <text fill="#ddd6fe" font-size="13" x="732" y="110">IA a gran escala y estrategia</text> </g> </svg> <figcaption class="text-xs text-neutral-400 mt-3 px-1"><strong class="text-yellow-400">Cómo leer:</strong> los tres niveles avanzan como una escalera. Si ya usas IA en el trabajo, puedes empezar en Técnico; si lideras un área o una empresa, en Masterclass encontrarás la visión de escala y estrategia.</figcaption> </figure> <div class="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4"> <a class="inline-flex items-center justify-start px-6 py-3 bg-primary text-neutral-900 hover:bg-yellow-300 rounded-lg font-semibold transition-colors" href="curso/trilha1/index.html" style="color:#0a0a14">Empezar por la Ruta 1 →</a> <button class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-dark-800 border border-dark-600 text-neutral-200 hover:bg-dark-700 transition-colors font-semibold" data-arckhé-journey-open="" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> Mi recorrido</button> <a class="hidden inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary/10 border border-primary/30 text-primary transition-colors font-semibold" href="#" id="resume-cta"><span aria-hidden="true">▸</span> Continuar donde me quedé</a> <div class="flex items-center gap-3"> <div aria-label="Progreso del curso" class="ARCKHÉ-ring" data-arckhé-meter="curso"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> <div class="text-sm"> <div class="font-semibold text-neutral-200">Tu progreso</div> <div class="ARCKHÉ-meter-label" data-arckhé-meter="curso"><span data-arckhé-meter-frac="">0 de 0</span> temas</div> </div> </div> </div> <p class="text-xs text-neutral-500 mt-4">Tu progreso, tus dudas y tus notas se guardan solo en tu navegador. Usa <strong class="text-neutral-400">Mi recorrido</strong> para exportar o importar.</p> </div> </header> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16"> <section> <h2 class="text-2xl font-bold mb-6">Las 3 rutas</h2> <div class="grid grid-cols-1 lg:grid-cols-3 gap-5"> <a class="group block bg-dark-800 rounded-xl border border-dark-600 hover:border-emerald-500/30 p-6 transition-all" href="curso/trilha1/index.html"> <div class="flex items-start justify-between gap-4 mb-3"> <div class="text-xs font-semibold text-emerald-400">RUTA 1 · PRINCIPIANTE</div> <div aria-label="Progreso de la Ruta 1" class="ARCKHÉ-ring flex-shrink-0" data-arckhé-meter="trilha:1" style="--ring-size:2.6rem"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> </div> <h3 class="text-xl font-bold mb-2 group-hover:text-emerald-400 transition-colors">🌱 IA en el día a día</h3> <p class="text-sm text-neutral-400 mb-4">Qué es realmente la IA, cómo hacer buenos pedidos, asistentes y agentes, creación visual, marketing, automatización y cómo convertir el uso en ingresos.</p> <p class="text-xs text-neutral-500">9 módulos · 63 temas · ~7 h</p> </a> <a class="group block bg-dark-800 rounded-xl border border-dark-600 hover:border-blue-500/30 p-6 transition-all" href="curso/trilha2/index.html"> <div class="flex items-start justify-between gap-4 mb-3"> <div class="text-xs font-semibold text-blue-400">RUTA 2 · TÉCNICO</div> <div aria-label="Progreso de la Ruta 2" class="ARCKHÉ-ring flex-shrink-0" data-arckhé-meter="trilha:2" style="--ring-size:2.6rem"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> </div> <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">⚡ Construir con IA</h3> <p class="text-sm text-neutral-400 mb-4">APIs, arquitectura, RAG, fine-tuning, agentes con herramientas, visión artificial, procesamiento de texto, producción y gobernanza.</p> <p class="text-xs text-neutral-500">9 módulos · 63 temas · ~9 h</p> </a> <a class="group block bg-dark-800 rounded-xl border border-dark-600 hover:border-purple-500/30 p-6 transition-all" href="curso/trilha3/index.html"> <div class="flex items-start justify-between gap-4 mb-3"> <div class="text-xs font-semibold text-purple-400">RUTA 3 · MASTERCLASS</div> <div aria-label="Progreso de la Ruta 3" class="ARCKHÉ-ring flex-shrink-0" data-arckhé-meter="trilha:3" style="--ring-size:2.6rem"><span class="ARCKHÉ-ring__value" data-arckhé-meter-pct="">0%</span></div> </div> <h3 class="text-xl font-bold mb-2 group-hover:text-purple-400 transition-colors">👑 IA a gran escala y estrategia</h3> <p class="text-sm text-neutral-400 mb-4">Arquitectura a gran escala, modelos propios, multimodalidad, investigación, aprendizaje por refuerzo, seguridad, operaciones enterprise, liderazgo y futuro.</p> <p class="text-xs text-neutral-500">9 módulos · 63 temas · ~8 h</p> </a> </div> </section> <section> <h2 class="text-2xl font-bold mb-6">Cómo funciona cada módulo</h2> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><p class="text-2xl mb-2">🖼️</p><p class="font-semibold mb-1">Primero, lo visual</p><p class="text-sm text-neutral-400">Cada concepto tiene un diagrama con una leyenda que explica en qué fijarte.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><p class="text-2xl mb-2">📋</p><p class="font-semibold mb-1">Copiar y ejecutar</p><p class="text-sm text-neutral-400">Prompts y códigos listos, con su objetivo y cómo verificar el resultado.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><p class="text-2xl mb-2">🌱</p><p class="font-semibold mb-1">Términos definidos</p><p class="text-sm text-neutral-400">Cada término técnico se explica la primera vez que aparece.</p></div> <div class="bg-dark-800 border border-dark-600 rounded-xl p-5"><p class="text-2xl mb-2">◷</p><p class="font-semibold mb-1">Tu recorrido</p><p class="text-sm text-neutral-400">Marca lo que leíste, señala tus dudas, resalta y toma notas en el propio texto.</p></div> </div> </section> <section> <h2 class="text-2xl font-bold mb-6">Por dónde empezar</h2> <div class="grid grid-cols-1 md:grid-cols-3 gap-5"> <div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-6"><p class="font-bold text-emerald-400 mb-2">Nunca he usado IA en serio</p><p class="text-sm text-neutral-300">Empieza por el módulo 1.1 y sigue en orden. En una semana ya usarás IA en tareas reales de tu trabajo.</p></div> <div class="bg-blue-900/20 border border-blue-500/30 rounded-xl p-6"><p class="font-bold text-blue-400 mb-2">Uso IA y quiero construir</p><p class="text-sm text-neutral-300">Lee 1.3 y 1.4 para familiarizarte con el vocabulario y luego ve a la Ruta 2. Tener conocimientos básicos de programación ayuda.</p></div> <div class="bg-purple-900/20 border border-purple-500/30 rounded-xl p-6"><p class="font-bold text-purple-400 mb-2">Lidero un área o una empresa</p><p class="text-sm text-neutral-300">Lee 1.1, 2.2 y 2.9; después, toda la Ruta 3. Los módulos 3.7 y 3.8 son el eje de la toma de decisiones.</p></div> </div> </section> <section class="bg-dark-800 rounded-xl border border-dark-600 p-6 sm:p-8"> <h2 class="text-xl font-bold mb-3">Acerca de esta versión</h2> <p class="text-sm text-neutral-300 mb-2">Esta es la versión 2 de FTD, reescrita en octubre de 2026 con contenido actualizado, una capa de aprendizaje y versiones en portugués, inglés y español. La primera versión sigue disponible en <a class="text-sky-400 hover:text-sky-300" href="../../FTD-Base/index.html">FTD Base</a>.</p> <p class="text-sm text-neutral-400">Contenido abierto y gratuito de ARCKHÉ AI. La IA cambia rápido: los nombres de las herramientas y los precios mencionados pueden cambiar; los métodos siguen siendo válidos.</p> </section> </div> <script> (function () {
       try {
         var meta = JSON.parse(localStorage.getItem('ARCKHÉ.ftd-v2-es.meta') || 'null');
         if (meta && meta.lastModuleHref) {
@@ -597,18 +286,7 @@
           if (cta) { cta.setAttribute('href', meta.lastModuleHref); cta.classList.remove('hidden'); }
         }
       } catch (e) {}
-    })();
-  </script>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>FTD — Formación en Transformación Digital · contenido abierto y gratuito · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ AI</a> - <a class="text-amber-700 dark:text-slate-300 hover:underline" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">PRO</a></p>
-<p class="mt-3"><a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/">Guía: cómo aprender inteligencia artificial</a> · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/">Todos los cursos</a> · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/">Ficha del curso en ARCKHÉ AI</a></p>
-</div>
-</footer>
-<!-- SCRIPTS NÚCLEO v1 -->
-<script>
-    function toggleTopic(button) {
+    })(); </script> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>FTD — Formación en Transformación Digital · contenido abierto y gratuito · 2026 · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">Arckhé</a> - </p> <p class="mt-3"><a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/">Guía: cómo aprender inteligencia artificial</a> · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/">Todos los cursos</a> · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/">Ficha del curso en Arckhé</a></p> </div> </footer> <script> function toggleTopic(button) {
       var topicItem = button.closest('.topic-item');
       if (!topicItem) return;
       var explanation = topicItem.querySelector('.topic-explanation');
@@ -638,12 +316,4 @@
         try { var p = JSON.parse(localStorage.getItem('ARCKHÉ.prefs') || '{}'); p.theme = nowDark ? 'ARCKHÉ-dark' : 'claro'; localStorage.setItem('ARCKHÉ.prefs', JSON.stringify(p)); } catch (e) {}
         sync();
       });
-    })();
-  </script>
-<!-- learn.js + ARCKHÉ.init() POR ÚLTIMO -->
-<script src=".././assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); }
-  </script>
-</body>
-</html>
+    })(); </script> <script src=".././assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === 'function') { window.ARCKHÉ.init(); } </script> </body> </html> 

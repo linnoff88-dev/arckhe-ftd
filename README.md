@@ -84,7 +84,7 @@ Proporcionar um **caminho rápido e profundo** de conhecimento sobre IA, automa�
 
 ### Extras:
 - 🎵 Audio, Música e LipSync
-- 🎬 Consistência, Carckhe, 3D e Games
+- 🎬 Consistência, Cinema, 3D e Games
 - 💻 Programação com IA
 
 **Total:** 30h (Iniciante) | 40h (Técnico) | 50h (Masterclass)
@@ -338,5 +338,5 @@ Conteúdo proprietário - Uso comercial restrito.
 </p>
 
 <p align="center">
-  Criado com 💙 por <strong>ARCKHÉ AI</strong>
+  Criado com 💙 por <strong>Arckhé</strong>
 </p>
