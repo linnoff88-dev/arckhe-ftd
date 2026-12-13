@@ -338,5 +338,5 @@ Conteúdo proprietário - Uso comercial restrito.
 </p>
 
 <p align="center">
-  Criado com 💙 por <strong>Arckhé</strong>
+  Criado com 💙 por <strong>ARCKHÉ</strong>
 </p>
