@@ -1,4 +1,4 @@
-[![arckhe-ftd — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ftd/)
+[![arckhe-ftd — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ftd/guia/)
 
 # 🚀 FTD - FORMAÇÃO DA TRANSFORMAÇÃO DIGITAL
 ### Plataforma Completa de Educação em Inteligência Artificial e Tecnologias Emergentes
